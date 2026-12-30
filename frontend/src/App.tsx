@@ -93,7 +93,7 @@ export default function App() {
   const prefs = user?.preferences ?? { ...guest, locale: guestLocale }
   const accountLocale = user?.preferences.locale
   const locale = isLocale(accountLocale) ? accountLocale : guestLocale
-  const { t, personaLabel } = useMemo(() => localeTools(locale), [locale])
+  const { t, personaLabel } = useMemo(() => localeTools(locale, route.game), [locale, route.game])
   const allRecords = session?.records
   const records = useMemo(() => (allRecords ?? []).filter(e => e.game === route.game), [allRecords, route.game])
   const lookup = useMemo(() => Marks(records), [records])
@@ -374,6 +374,7 @@ export default function App() {
       <button className="button paper" onClick={() => setModal('games')}>{t('nav.chooseGame')}</button>
     </section>
     if (!version || !catalog || !metadata || loadingAccount) return <div className="empty" role="status">{t('nav.opening')}</div>
+    if (version.id === "smt3" && route.page === "build") return <div className="empty" role="status"><p>{t("smt3.buildUnsupported")}</p><button className="button primary" onClick={()=>navigate("tree",selected?.name??"")}>{t("catalog.fusionTree")}</button></div>
     if (isStrikersEdition(version.id) && !['compendium', 'fusion', 'collection'].includes(route.page)) return <div className="empty" role="status">
       <p>{t('p5s.unsupportedMechanic')}</p>
       <button className="button primary" onClick={() => navigate('fusion', selected?.name ?? '')}>{t('p5s.fusionTitle')}</button>
@@ -429,7 +430,7 @@ export default function App() {
       </div>
     }
   }
-  return <LocaleProvider locale={locale}><div className="app" lang={locale} data-theme={prefs.theme ?? 'game'} data-game={route.game}
+  return <LocaleProvider locale={locale} game={route.game}><div className="app" lang={locale} data-theme={prefs.theme ?? 'game'} data-game={route.game}
     onClick={event => { if ((event.target as Element).closest('button')) tap(prefs) }}>
     <a className="skip" href="#main" onClick={e => { e.preventDefault(); document.getElementById('main')?.focus() }}>{t('nav.skip')}</a>
     <header className="masthead">
@@ -485,7 +486,7 @@ export default function App() {
     </Dialog>}
     {modal === 'sources' && version?.available && catalog && <DataSources game={version} catalog={catalog}
       sourceIds={route.page !== 'collection' && selected
-        ? [selected.source_id, selected.name_ja_source_id, metadata?.source_id] : [metadata?.source_id]} onClose={close} />}
+        ? [selected.source_id, selected.name_ja_source_id, ...(selected.condition_source_ids ?? []), metadata?.source_id] : [metadata?.source_id]} onClose={close} />}
     {modal === 'language' && <Dialog title={t('common.languageChoose')} onClose={close}>
       <p className="muted mb-4">{t('common.languageHint')}</p>
       <div className="language-options">{locales.map(code => <button key={code} type="button" className="language-option" lang={code}

@@ -74,18 +74,26 @@ const schoolKeys: Record<string, string> = {
   bless: 'bless', curse: 'curse', almighty: 'almighty', healing: 'healing', heal: 'healing',
   recovery: 'healing', ailment: 'ailment', passive: 'passive', support: 'support', trait: 'trait',
   slash: 'slash', strike: 'strike', pierce: 'pierce', light: 'light', dark: 'dark', special: 'special',
-  thrust: 'thrust', attack: 'attack', water: 'water', earth: 'earth', nerve: 'nerve', mind: 'mind', almighty_special: 'almighty_special',
+  force:'force', negotiation:'negotiation', thrust: 'thrust', attack: 'attack', water: 'water', earth: 'earth', nerve: 'nerve', mind: 'mind', almighty_special: 'almighty_special',
   one_hand_sword:'one_hand_sword', two_hand_sword:'two_hand_sword', spear:'spear', axe:'axe', whip:'whip', thrown:'thrown', arrow:'arrow', fist:'fist', handgun:'handgun', machine_gun:'machine_gun', shotgun:'shotgun', rifle:'rifle', technique:'technique', rush:'rush', blast:'blast', gravity:'gravity', expel:'expel', miracle:'miracle', death:'death', occult:'occult', prayer:'prayer', normal:'normal',
 }
 const canonicalAffinityLabels: Record<string, string> = {
   phys: 'Phys', physical: 'Phys', slash: 'Slash', strike: 'Strike', pierce: 'Pierce', fire: 'Fire', ice: 'Ice', electric: 'Elec',
   wind: 'Wind', light: 'Light', dark: 'Dark', almighty: 'Almighty', nuclear: 'Nuke', psy: 'Psy', bless: 'Bless',
-  thrust: 'Thrust', attack: 'Attack', water: 'Water', earth: 'Earth', nerve: 'Nerve', mind: 'Mind', gun: 'Gun',
+  force:'Force', thrust: 'Thrust', attack: 'Attack', water: 'Water', earth: 'Earth', nerve: 'Nerve', mind: 'Mind', gun: 'Gun',
   one_hand_sword:'OneHandSword', two_hand_sword:'TwoHandSword', spear:'Spear', axe:'Axe', whip:'Whip', thrown:'Thrown', arrow:'Arrow', fist:'Fist', handgun:'Handgun', machine_gun:'MachineGun', shotgun:'Shotgun', rifle:'Rifle', technique:'Technique', rush:'Rush', blast:'Blast', gravity:'Gravity', expel:'Expel', miracle:'Miracle', death:'Death', curse:'Curse',
 }
 
-export function localeTools(locale: Locale) {
-  const t = (value: MessageKey | MessageRef, values?: Values) => translate(locale, value, values)
+const nocturneLabels: Partial<Record<MessageKey,MessageKey>> = {
+  'catalog.arcana':'smt3.race','catalog.allArcana':'smt3.allRaces',
+  'common.persona':'smt3.demon','common.selectPersona':'smt3.selectDemon',
+  'common.countPersonas':'smt3.countDemons','catalog.index':'smt3.index','catalog.indexHeading':'smt3.index',
+  'catalog.search':'smt3.search','catalog.searchPlaceholder':'smt3.searchPlaceholder',
+  'catalog.allPersonas':'smt3.allDemons','catalog.noMatches':'smt3.noMatches','tree.targetPersona':'smt3.targetDemon',
+}
+export function localeTools(locale: Locale, game?: string) {
+  const t = (value: MessageKey | MessageRef, values?: Values) =>
+    translate(locale, game === 'smt3' && typeof value === 'string' ? nocturneLabels[value] ?? value : value, values)
   const term = (prefix: string, value: string) => {
     const key = (prefix + '.' + value) as MessageKey
     return Object.prototype.hasOwnProperty.call(en, key) ? t(key) : value

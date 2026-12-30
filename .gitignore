@@ -47,6 +47,7 @@ backup/
 !/backend/data/checksums_p4g.json
 !/backend/data/checksums_p5.json
 !/backend/data/checksums_p5s.json
+!/backend/data/checksums_smt3.json
 !/backend/data/checksums_accepted_snapshots.json
 # Reviewed small inheritance policy fixture
 !/backend/data/skill_inheritance_reference.json

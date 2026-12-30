@@ -1,5 +1,7 @@
 """Strict edition-specific metadata and source-only boundaries."""
 
+from .smt3_metadata import validate_smt3_content, validate_smt3_metadata, validate_smt3_runtime_rules
+
 from .p5s_metadata import (
     validate_strikers_content, validate_strikers_metadata, validate_strikers_runtime_rules,
 )
@@ -880,6 +882,7 @@ _METADATA_VALIDATORS = {
     "p1-ps1": validate_ps1_metadata,
     "p1-psp": validate_psp_metadata,
     "p5s": validate_strikers_metadata,
+    "smt3": validate_smt3_metadata,
 }
 _CONTENT_VALIDATORS = {
     RELOAD_EDITION: validate_reload_content,
@@ -893,6 +896,7 @@ _CONTENT_VALIDATORS = {
     "p1-ps1": validate_ps1_content,
     "p1-psp": validate_psp_content,
     "p5s": validate_strikers_content,
+    "smt3": validate_smt3_content,
 }
 
 
@@ -906,6 +910,7 @@ _RUNTIME_RULE_VALIDATORS = {
     "p1-ps1": validate_ps1_runtime_rules,
     "p1-psp": validate_psp_runtime_rules,
     "p5s": validate_strikers_runtime_rules,
+    "smt3": validate_smt3_runtime_rules,
 }
 
 

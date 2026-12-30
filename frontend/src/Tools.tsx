@@ -93,6 +93,7 @@ export function Calculator({ game, catalog, metadata, selected }: PageData) {
     <div className="tool-head">
       <h1 className="display">{t('fusion.calculator')}</h1>
       <p className="muted">{game.title}{assumptions && ' · ' + t(assumptions)}</p>
+      {game.id === 'smt3' && <p className="muted">{t('common.smt3Scope')}</p>}
       {currentTripleLevels && <p className="muted">{t('fusion.goldenBaseLevels')}</p>}
       {sourceFallback && <p className="muted">{t('common.sourceFallback')}</p>}
     </div>

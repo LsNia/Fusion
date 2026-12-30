@@ -104,6 +104,7 @@ export function Portrait({ entity, large = false }: { entity: Entity; large?: bo
   if (game === 'p4') return <span aria-hidden="true" className={'portrait p4-screen-mark' + (large ? ' big' : '')}>
     <TvMinimal strokeWidth={1.5} /><span>{large ? arcana(entity.arcana) : entity.arcana.slice(0, 1)}</span>
   </span>
+  if (game === 'smt3') return <span aria-hidden="true" className={'portrait neutral-mark nocturne-mark' + (large ? ' big' : '')}><Orbit strokeWidth={1.4}/><span>{large ? arcana(entity.arcana) : entity.arcana.slice(0,1)}</span></span>
   // Safe neutral fallback for an edition without its own visual profile.
   return <span aria-hidden="true" className={'portrait neutral-mark' + (large ? ' big' : '')}>
     <CircleDot strokeWidth={1.5} /><span>{large ? arcana(entity.arcana) : entity.arcana.slice(0, 1)}</span>

@@ -26,6 +26,7 @@ from .fusion_p4 import Persona4Fusion
 from .fusion_reload import ReloadFusion
 from .fusion_vanilla import VanillaFusion
 from .fusion_strikers import StrikersFusion
+from .fusion_smt3 import NocturneFusion
 from .p1_metadata import validate_p1_content, validate_p1_runtime_rules
 from .p2_metadata import validate_p2_content, validate_p2_runtime_rules
 from .p5s_metadata import validate_strikers_content, validate_strikers_runtime_rules
@@ -48,6 +49,7 @@ ENGINES = {
     "p1-ps1": Persona1PS1SpellFusion, "p1-psp": Persona1PSPSpellFusion,
     # Strikers uses its own target-selected fixed minimum-level recipes.
     "p5s": StrikersFusion,
+    "smt3": NocturneFusion,
 }
 
 
@@ -279,7 +281,12 @@ def read_snapshot(db: Session, game: str) -> Snapshot:
         except (ValueError, KeyError, TypeError):
             raise HTTPException(404, "This edition has no published dataset yet.") from None
     else:
-        adapter = ENGINES[edition.engine](ordered, skills, specials, rules.data)
+        try:
+            adapter = ENGINES[edition.engine](ordered, skills, specials, rules.data)
+        except (ValueError, KeyError, TypeError):
+            if game != "smt3":
+                raise
+            raise HTTPException(404, "This edition has no published dataset yet.") from None
     return Snapshot(public, adapter, capabilities.mechanics)
 
 
@@ -528,6 +535,8 @@ def validate_record(db: Session, game: str, kind: str, entity: str, payload: dic
     if kind not in {"plan", "build"}:
         return
     fusion = require_fusion(data)
+    if kind == "build" and game == "smt3":
+        raise HTTPException(422, "This edition does not support skill build plans.")
     if kind == "plan" and not set(payload["owned"]) <= fusion.by_name.keys():
         raise HTTPException(422, "Unknown ingredient.")
     if kind == "build" and set(payload["skills"]).difference(fusion.allowed[entity]):

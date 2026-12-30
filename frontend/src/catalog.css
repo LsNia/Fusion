@@ -1030,3 +1030,19 @@
   .app[data-game="p5s"][data-theme="game"] .bar { transform:none; background:#3e5659; }
   .app[data-game="p5s"][data-theme="game"] .bar span { background:var(--bright); }
 }
+
+/* Nocturne: an original inverted-world orbital mark; no game artwork. */
+.app[data-game="smt3"][data-theme="game"] {
+  --ink:#101d20; --sheet:#1b2b2c; --plate:#233c3c; --line:#42605a;
+  --paper:#f1efd9; --quiet:#dcdcc7; --muted:#aebfb2;
+  --red:#32795c; --bright:#b8e3a8; --gold:#e5ca87;
+}
+.app[data-game="smt3"][data-theme="game"] .masthead {background:#162b28;border-bottom:2px solid #7da883}
+.app[data-game="smt3"][data-theme="game"] .dossier .poster {background:#365b45;color:#fcf9e4}
+.app[data-game="smt3"][data-theme="game"] .poster:not(.arsene)::before {
+  background:repeating-radial-gradient(circle at 75% 50%,transparent 0 25px,#b6d59e30 26px 28px);
+}
+.app[data-game="smt3"] .portrait.nocturne-mark {border-radius:50%;border:1px solid currentColor}
+.app[data-game="smt3"] .portrait.nocturne-mark.big {border-radius:50%;font-weight:700}
+.app[data-game="smt3"][data-theme="game"] .poster h1 {font-style:normal;text-transform:none;text-shadow:none}
+.app[data-game="smt3"][data-theme="game"] .persona-row.chosen {background:#32644d;border-left:4px solid var(--bright)}

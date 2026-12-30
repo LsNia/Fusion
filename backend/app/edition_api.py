@@ -43,6 +43,7 @@ _EDITION_API_CAPABILITIES = {
     # Strikers uses a target-selected fixed recipe menu with per-material
     # minimum levels; its independent API does not expose standard fusion.
     "p5s": EditionApiCapabilities(0, False, False, False, "strikers_fusion"),
+    "smt3": EditionApiCapabilities(2, False, False, False),
 }
 
 

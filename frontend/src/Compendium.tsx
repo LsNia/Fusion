@@ -266,7 +266,8 @@ export function Stats({ entity }: { entity: Entity }) {
   const maximum = Math.min(99, Math.max(5, Math.ceil(Math.max(...entity.stats) / 5) * 5))
   return <section className="stats">
     <div className="section-heading"><h2>{t('catalog.baseStats')}</h2><span className="muted">{t('catalog.scale', { max: maximum })}</span></div>
-    <dl>{(entity.p2 || entity.p1 ? ['Strength', 'Vitality', 'Dexterity', 'Agility', 'Luck'] as const
+    {entity.smt3 && <p className="muted">HP {entity.smt3.hp} · MP {entity.smt3.mp}</p>}
+    <dl>{(entity.smt3 ? ['Strength','Magic','Vitality','Agility','Luck'] as const : entity.p2 || entity.p1 ? ['Strength', 'Vitality', 'Dexterity', 'Agility', 'Luck'] as const
       : ['Strength', 'Magic', 'Endurance', 'Agility', 'Luck'] as const).map((name, i) =>
       <div key={name}><dt>{t(`stat.${name}`)}</dt><dd>{entity.stats[i]}</dd><span aria-hidden="true" className="bar">
         <span style={{ width: entity.stats[i] * 100 / maximum + '%' }} />
@@ -394,7 +395,7 @@ function Dossier({ selected: entity, catalog, metadata, toggle, lookup, game }: 
             ? <button className="button paper" onClick={() => navigate('summon', entity.name)}><Sparkles size={18} /> {t('p2.summonTitle')}</button>
             : <>
               <button className="button paper" onClick={() => navigate('tree', entity.name)}><GitFork size={18} /> {t('catalog.fusionTree')}</button>
-              <button className="button black" onClick={() => navigate('build', entity.name)}><Swords size={17} /> {t('catalog.planBuild')}</button>
+              {game.id !== 'smt3' && <button className="button black" onClick={() => navigate('build', entity.name)}><Swords size={17} /> {t('catalog.planBuild')}</button>}
             </>}
         </div>
       </div>
@@ -455,6 +456,6 @@ function Dossier({ selected: entity, catalog, metadata, toggle, lookup, game }: 
       </footer>
     </div>
     {info && <SkillInfo skill={info} source={catalog.sources.find(source => source.id === info.source_id)} spellCardEdition={spellCards} comboReference={comboReference} close={() => {setComboReference(false);setInfo(undefined)}} />}
-    {sources && <DataSources game={game} catalog={catalog} sourceIds={[entity.source_id, entity.name_ja_source_id, ...(entity.p2?.extra_skills.map(extra => extra.source_id) ?? []), ...(entity.p5s?.combo_skills.map(extra => extra.source_id) ?? [])]} onClose={() => setSources(false)} />}
+    {sources && <DataSources game={game} catalog={catalog} sourceIds={[entity.source_id, entity.name_ja_source_id, ...(entity.condition_source_ids ?? []), ...(entity.p2?.extra_skills.map(extra => extra.source_id) ?? []), ...(entity.p5s?.combo_skills.map(extra => extra.source_id) ?? [])]} onClose={() => setSources(false)} />}
   </motion.article>
 }

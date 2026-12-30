@@ -141,5 +141,16 @@
     },
     "edition": "p5s",
     "sha256": "ad0224177cb400dbcf36a5c69b5022da9af1ca7623422f714849a81fc0d4d8fe"
+  },
+  "smt3.json": {
+    "bytes": 275745,
+    "counts": {
+      "entities": 183,
+      "skills": 252,
+      "sources": 22,
+      "specials": 3
+    },
+    "edition": "smt3",
+    "sha256": "b43e89d831c540a801280520cf5ba6d48a3274171fd9c4ebe01ff0dc571ba83d"
   }
 }

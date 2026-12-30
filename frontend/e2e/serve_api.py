@@ -42,18 +42,21 @@ if __name__ == "__main__":
             # All calls must share this process and transaction: the SQLite
             # memory database cannot be initialized by a separate subprocess.
             seed(session, edition="p5r")
-            seed(session, edition="p5")
-            seed(session, edition="p3r")
-            seed(session, edition="p4g")
-            seed(session, edition="p4")
-            seed(session, edition="p3")
-            seed(session, edition="p3-fes")
-            seed(session, edition="p3p")
-            seed(session, edition="p2-is")
-            seed(session, edition="p2-ep")
-            seed(session, edition="p1-ps1")
-            seed(session, edition="p1-psp")
-            seed(session, edition="p5s")
+            if os.getenv("FUSION_TEST_SMT3") == "1":
+                seed(session, edition="smt3")
+            else:
+                seed(session, edition="p5")
+                seed(session, edition="p3r")
+                seed(session, edition="p4g")
+                seed(session, edition="p4")
+                seed(session, edition="p3")
+                seed(session, edition="p3-fes")
+                seed(session, edition="p3p")
+                seed(session, edition="p2-is")
+                seed(session, edition="p2-ep")
+                seed(session, edition="p1-ps1")
+                seed(session, edition="p1-psp")
+                seed(session, edition="p5s")
         uvicorn.run(app, host="127.0.0.1", port=api_port, access_log=False)
 
 

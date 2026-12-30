@@ -201,7 +201,7 @@ def test_actual_strikers_thirteen_edition_production_gate(tmp_path, monkeypatch,
                 assert resp.status_code == 200, (game, resp.text[:500])
                 catalogs[game] = resp.json()
             info = catalog._published.cache_info()
-            assert info.currsize == info.maxsize == 13
+            assert info.currsize == 13 and info.maxsize >= 14
             for game in EDITIONS:
                 assert client.get(f"/api/games/{game}/catalog").json() == catalogs[game]
             after = catalog._published.cache_info()

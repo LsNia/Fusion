@@ -1,0 +1,16 @@
+{
+  "comp-config.json": "b2d173d96d195d76bfde8d14e91500d6bc3cbc341aa5bf4ff8edfef451c6312b",
+  "compendium.module.ts": "58714bdbe1d3cd6836a1116b37994906c55fd520f12ab53a45f972bf8f899475",
+  "cursed-chart.json": "b7e991baceb58c1bfd59d09a08bbf02ebd3f4d30b29fa590e6c5d28f387d0059",
+  "demon-data.json": "b672648428e65682bad77c9e2c8ab03e2713dfeb9ab2768fa1c64fa6add05295",
+  "demon-extras.json": "07aa63ded12334a56ce5bac36ee28aa39b09793ea8e87567b1459e6e04bdb7a3",
+  "demon-unlocks.json": "189d18825138b0c3ea75e0bad8d11e36db13d87469e5526adc28717c81ab3114",
+  "element-chart.json": "73cfa32abf764c9cb9b39657fc305228232ae6f1ac6b89568dcd8e47e7dd0f48",
+  "evolutions.json": "afec1dcee96eb9c301e982a99df5def7e611e95c60b86222d39bbade93e40bf0",
+  "fusion-chart.json": "2b3c6cdee5793ddbdd0070cb6d49d5fb08457e8f439c126504c33b35ea560d97",
+  "fusion-prereqs.json": "7e0e440a76e7efe49464d8a51217a79e5777e0daa90262cf66d72e3bf9ce8fb8",
+  "LICENSE.md": "6b0382b16279f26ff69014300541967a356a666eb0b91b422f6862f6b7dad17e",
+  "magatama-data.json": "f37abc973ca3b0deedf3e425a91b297c9cd8ddcab5ba89c2806cdbceabfe3d8a",
+  "skill-data.json": "47c4d10e13a2ef28071805fdc87edc8e18ab0c70dbad34948e0c004f73a5ac01",
+  "special-recipes.json": "fa5c09a61dd267f97bf3c5b975e3ae742294b6aa8e53cd8e6db5ddde3956012d"
+}

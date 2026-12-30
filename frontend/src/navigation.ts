@@ -6,7 +6,8 @@ const summonPages = ['compendium', 'summon', 'collection'] as const
 const spellPages = ['compendium', 'card-fusion', 'collection'] as const
 const strikersPages = ['compendium', 'fusion', 'collection'] as const
 export const pages = [...fusionPages, 'summon', 'card-fusion'] as const
-export const pagesForEdition = (game: string) => isStrikersEdition(game) ? strikersPages : isSpellCardEdition(game) ? spellPages : isTarotEdition(game) ? summonPages : fusionPages
+const nocturnePages = ['compendium', 'fusion', 'tree', 'collection'] as const
+export const pagesForEdition = (game: string) => game === 'smt3' ? nocturnePages : isStrikersEdition(game) ? strikersPages : isSpellCardEdition(game) ? spellPages : isTarotEdition(game) ? summonPages : fusionPages
 export type Page = (typeof pages)[number]
 export type Route = { game: string; page: Page; name: string; record?: string }
 

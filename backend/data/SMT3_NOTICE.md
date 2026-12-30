@@ -1,0 +1,11 @@
+# SMT III: Nocturne shared-core candidate
+
+Local-only factual source snapshot. It uses the pinned aqiu384 Megaten Fusion Tool revision 3f1444fe8760c78ffe58a7c94e60a6a46bf5ef33, source path src/app/smt3/data; the upstream license is retained in raw_smt3/LICENSE.md. Independent chart https://w.atwiki.jp/noctan/pages/124.html, special pairs https://w.atwiki.jp/noctan/pages/93.html, element/mitama reference https://w.atwiki.jp/noctan/pages/91.html, publisher US PS2 manual and Atlus HD website. Normalized data, raw files and reference tables are not public distribution artifacts.
+
+Scope: later Nocturne Maniax/Chronicle shared core, not port-by-port parity. 183 distinct demon species, 252 native skills, 1204 learned-skill links. Excludes ten variant/broker entries and two mutually exclusive guests, Demi-fiend Magatama and enemy-only data. HP/MP and five base stats, categorical affinities. Nonstandard coefficients, ailment-specific effects and borrowed skill inheritance are not simulated.
+
+Uncursed base-level pair calculations: cross-checked 459/465 unordered chart cells, six conflicting cells withheld. Element rank shifts and six Mitama pair calculations; three confirmed fixed two-material special recipes. Fractional-vs-floor threshold disagreements withheld, with manual example Pixie + Sudama resolved. Source-only prerequisites, evolution, Fiend, sacrifice and exceptional acquisition are not simulated. The source formula uses base levels, not trained levels. All modeled recipes assume protagonist is sufficiently leveled, story unlocks satisfied, no Deathstone override and no fusion accident. This is not hardware verification.
+
+Private verifier: python backend/data/verify_smt3_sources.py. Use only a disposable database for QA. The public source release does not include this full snapshot or raw tables.
+
+Independent cross-check: 168 distinct base PS2 rows match all base levels, HP, MP and five stats; HD roster confirms the additional 15 Japanese names. 150 English stat rows match all five stats, 148 levels match; Shiva 95 and Power 33 independently confirmed. Seven categorical affinity conflicts adjudicated conservatively against HD references. Detailed conditional methods are source-only.

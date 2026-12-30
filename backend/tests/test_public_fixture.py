@@ -18,7 +18,7 @@ HEADERS = {"X-Velvet": "1"}
 
 def test_public_manifest_contains_only_sizes_and_hashes():
     expected = {"p5r", "p5", "p3r", "p4g", "p4", "p3", "p3-fes", "p3p",
-                "p2-is", "p2-ep", "p1-ps1", "p1-psp", "p5s"}
+                "p2-is", "p2-ep", "p1-ps1", "p1-psp", "p5s", "smt3"}
     assert set(snapshot_manifest.VERIFIED_SNAPSHOTS) == expected
     for digest in snapshot_manifest.VERIFIED_SNAPSHOTS.values():
         assert 0 < digest.size < 1_000_000
@@ -41,7 +41,7 @@ def test_explicit_folder_gate_rejects_missing_foreign_or_unreviewed_bytes(tmp_pa
 def test_exact_bytes_are_decoded_once_with_a_synthetic_test_only_manifest(tmp_path, monkeypatch):
     # This unit test's invented file is never accepted as a real edition,
     # never seeded and never shipped as game data. The production mapping
-    # remains immutable and contains only the thirteen reviewed hashes.
+    # remains immutable and contains only the fourteen reviewed hashes.
     edition = "unit-synthetic"
     raw = json.dumps({"edition": edition, "example": "not game data"}).encode("utf-8")
     spec = SnapshotDigest(len(raw), sha256(raw).hexdigest())

@@ -33,6 +33,7 @@ def test_exact_api_capabilities_and_registry_failclosed(monkeypatch):
     assert all(edition_api_capabilities(game) == EditionApiCapabilities(0, False, False, False, "spell_card_fusion")
                for game in ("p1-ps1", "p1-psp"))
     assert edition_api_capabilities("p5s") == EditionApiCapabilities(0, False, False, False, "strikers_fusion")
+    assert edition_api_capabilities("smt3") == EditionApiCapabilities(2, False, False, False)
     assert edition_api_capabilities("p3-answer") is None
     assert edition_api_capabilities("p4-future") is None
     assert MAX_API_INGREDIENTS == 12
@@ -125,8 +126,8 @@ def test_paging_does_not_imply_vector_levels(monkeypatch):
     assert denied.value.status_code == 422
 
 
-def test_thirteen_editions_fit_bounded_cache_without_cross_bind_reuse(monkeypatch):
-    editions = ("p5r", "p5", "p3r", "p4g", "p4", "p3", "p3-fes", "p3p", "p2-is", "p2-ep", "p1-ps1", "p1-psp", "p5s")
+def test_fourteen_editions_fit_bounded_cache_without_cross_bind_reuse(monkeypatch):
+    editions = ("p5r", "p5", "p3r", "p4g", "p4", "p3", "p3-fes", "p3p", "p2-is", "p2-ep", "p1-ps1", "p1-psp", "p5s", "smt3")
     assert SNAPSHOT_CACHE_CAPACITY == len(editions)
     one, two = make_engine("sqlite://"), make_engine("sqlite://")
     resolutions = []
@@ -141,10 +142,10 @@ def test_thirteen_editions_fit_bounded_cache_without_cross_bind_reuse(monkeypatc
         cached = {edition: catalog._published(one, edition) for edition in editions}
         assert all(catalog._published(one, edition) is cached[edition] for edition in editions)
         info = catalog._published.cache_info()
-        assert (info.hits, info.misses, info.currsize, info.maxsize) == (13, 13, 13, 13)
+        assert (info.hits, info.misses, info.currsize, info.maxsize) == (14, 14, 14, 14)
         assert [edition for _, edition in resolutions] == list(editions)
         assert catalog._published(two, "p4g") is not cached["p4g"]
-        assert catalog._published.cache_info().currsize == 13
+        assert catalog._published.cache_info().currsize == 14
     finally:
         catalog._published.cache_clear()
         one.dispose()

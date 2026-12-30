@@ -1,6 +1,6 @@
 # Local game reference data (not included in this repository)
 
-Velvet Compendium provides source code for 13 independently modeled game profiles: p1-ps1, p1-psp, p2-is, p2-ep, p3, p3-fes, p3p, p3r, p4, p4g, p5, p5r, p5s.
+Velvet Compendium provides source code for 14 independently modeled game profiles: p1-ps1, p1-psp, p2-is, p2-ep, p3, p3-fes, p3p, p3r, p4, p4g, p5, p5r, p5s, smt3.
 The public source release deliberately excludes all complete game datasets and upstream/raw or guide-derived reference data. A clean checkout is not a full game compendium. An edition becomes usable only after lawful local data has been supplied and explicitly imported. No data downloads or scraping happen automatically.
 
 ## Local data setup
@@ -20,6 +20,7 @@ Use only data you are legally authorized to obtain and use. Prepare a separate n
 - p5.json
 - p5r.json
 - p5s.json
+- smt3.json
 
 Each file must identify the exact matching edition and conform to the corresponding snapshot schema. checksums_accepted_snapshots.json records SHA-256, sizes and counts for the locally validated data version (hashes are not the datasets and do not provide download access). A user already possessing the matching authorized snapshots can place or mount those flat files locally; do not commit them, their archives, source guide captures, or a populated database. The importer accepts game-specific data, not a general substitute from another game.
 

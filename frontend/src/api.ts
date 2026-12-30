@@ -7,7 +7,7 @@ export const editionScope = (game: string) => game === 'p3-fes'
   ? 'common.fesJourneyScope' as const : game === 'p3p' ? 'common.portableScope' as const
   : game === 'p2-is' ? 'common.p2IsScope' as const : game === 'p2-ep' ? 'common.p2EpScope' as const
   : game === 'p1-ps1' ? 'common.p1Ps1Scope' as const : game === 'p1-psp' ? 'common.p1PspScope' as const
-  : game === 'p5s' ? 'common.p5sScope' as const : undefined
+  : game === 'p5s' ? 'common.p5sScope' as const : game === 'smt3' ? 'common.smt3Scope' as const : undefined
 export type P2PartyGrade = 'x' | 'w' | '-' | 's' | 'n'
 export type P2ExtraSkill = { name: string; kind: 'mutation' | 'rumor' | 'fusion_spell'; source_id: string }
 export type P2Details = {
@@ -43,6 +43,8 @@ export type Entity = {
   p2?: P2Details
   p1?: P1Details
   p5s?: StrikersDetails
+  smt3?: { hp: number; mp: number }
+  condition_source_ids?: string[]
   source_id: string
 }
 export type Skill = {
@@ -111,6 +113,7 @@ const exactFusionCapabilities = {
   p3p: { pagedRecipes: true, currentTripleLevels: true, maxIngredients: 6 },
   p4g: { pagedRecipes: true, currentTripleLevels: true, maxIngredients: 12 },
   p4:  { pagedRecipes: true, currentTripleLevels: true, maxIngredients: 12 },
+  smt3: { pagedRecipes: false, currentTripleLevels: false, maxIngredients: 2 },
 } satisfies Record<string, FusionCapabilities>
 // These transport capabilities are independent, even when two editions share
 // the same HTTP shape. Mechanics and data remain edition-specific server-side.
@@ -330,6 +333,21 @@ export function resolveEditionMetadata(game: string, catalog: Catalog): EditionM
   if (game === 'p2-is' || game === 'p2-ep') return resolveTarotMetadata(game, catalog)
   if (game === 'p1-ps1' || game === 'p1-psp') return resolveSpellMetadata(game, catalog)
   if (game === 'p5s') return resolveStrikersMetadata(catalog)
+  if (game === 'smt3') {
+    const spec = catalog.metadata
+    const elements = ['phys','fire','ice','electric','force','expel','death','mind','nerve','curse']
+    if (!spec || spec.default_persona !== 'Pixie' || spec.inheritance_scope !== 'native_level_only' ||
+      spec.source_id !== 'smt3-metadata' || spec.max_ingredients !== 2 ||
+      !exactList(spec.affinity_elements,elements) || !exactList(spec.skill_elements,[...elements,'almighty','healing','support','special','passive','negotiation']) ||
+      Object.keys(spec.affinity_codes).length !== 6 || Object.entries(p5AffinityCodes).some(([k,v])=>spec.affinity_codes[k]!==v) ||
+      featureKeys.some(k=>spec.features[k]!==false) || spec.source_only.length!==0 ||
+      !catalog.sources.some(r=>r.id===spec.source_id) || catalog.entities.length!==183 ||
+      !catalog.entities.some(r=>r.name==='Pixie') || catalog.skills.length!==252 ||
+      catalog.skills.some(r=>r.transferable!==false||!spec.skill_elements.includes(r.element)) ||
+      catalog.entities.some(r=>!r.smt3||!Number.isInteger(r.smt3.hp)||!Number.isInteger(r.smt3.mp)||r.elems.length!==10||
+        r.elems.some(c=>!Object.prototype.hasOwnProperty.call(spec.affinity_codes,c)))) return undefined
+    return spec
+  }
   const capability = fusionCapabilities(game)
   if (!capability) return undefined
   if (catalog.metadata === undefined && isPersonaFive(game)) {
