@@ -775,6 +775,8 @@ export const ja: Messages = {
   "smt3.selectDemon": "悪魔を選択",
   "smt3.countDemons": "悪魔 {count} 体",
   "smt3.index": "悪魔全書",
+  "smt3.searchChoice": "選択肢を検索",
+  "smt3.noChoiceMatches": "一致する選択肢がありません。",
   "smt3.search": "悪魔を検索",
   "smt3.searchPlaceholder": "悪魔・スキルを検索",
   "smt3.allDemons": "全悪魔",

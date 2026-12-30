@@ -1,7 +1,8 @@
-import { createContext, useContext, useEffect, useId, useRef, type ReactNode } from 'react'
+import { Children, isValidElement, createContext, useContext, useEffect, useId, useRef, type ReactNode } from 'react'
 import { Activity, Album, Aperture, Archive, ArrowUpRight, Asterisk, Atom, BookOpen, Brain, ChevronDown, CircleDot, Clock3, Crosshair, Crown, Droplets, Flame, Grid3X3, Hammer, Heart, Layers, MoonStar, Mountain, Navigation, Newspaper, Orbit, Route, Shield, Skull, Snowflake, Sparkles, Sun, Sword, Swords, TvMinimal, Wind, X, Zap } from 'lucide-react'
 import type { Entity, Entry, Mark, RecipePage } from './api'
 import { useI18n } from './i18n'
+import { Smt3Select, type ChoiceOption } from './Smt3Select'
 
 export function Dialog({ title, children, onClose, panel = false }: {
   title: string; children: ReactNode; onClose: () => void; panel?: boolean
@@ -29,6 +30,15 @@ export function Dialog({ title, children, onClose, panel = false }: {
 export function Choice({ value, label, onChange, children, icon }: {
   label: string; value: string; onChange: (value: string) => void; children: ReactNode; icon?: ReactNode
 }) {
+  const game=useContext(EditionArtContext)
+  if(game==='smt3') {
+    const options:ChoiceOption[] = Children.toArray(children).flatMap(node=>{
+      if(!isValidElement<{value?:string;children?:ReactNode;disabled?:boolean}>(node)||node.type!=='option')return []
+      const title=Children.toArray(node.props.children).map(String).join('')
+      return [{value:node.props.value??title,title,disabled:node.props.disabled}]
+    })
+    return <Smt3Select label={label} value={value} onChange={onChange} options={options} icon={icon}/>
+  }
   return <label className="choice">
     {icon}
     <select value={value} aria-label={label} onChange={event => onChange(event.target.value)}>{children}</select>
@@ -39,7 +49,13 @@ export function Choice({ value, label, onChange, children, icon }: {
 export function PersonaChoice({ entities, name, onChange, label, empty = false }: {
   entities: Entity[]; name: string; onChange: (name: string) => void; label?: string; empty?: boolean
 }) {
-  const { t, personaLabel } = useI18n()
+  const { t, personaLabel, arcana } = useI18n()
+  const game=useContext(EditionArtContext)
+  if(game==='smt3') {
+    const options:ChoiceOption[]=entities.map(entity=>({value:entity.name,title:personaLabel(entity),detail:arcana(entity.arcana),level:t('common.level',{level:entity.level}),search:(entity.name_ja??'')+' '+entity.arcana}))
+    if(empty)options.unshift({value:'',title:t('common.selectPersona')})
+    return <Smt3Select label={label??t('common.persona')} value={name} onChange={onChange} options={options} searchable showLabel/>
+  }
   return <Choice value={name} onChange={onChange} label={label ?? t('common.persona')}>
     {empty && <option value="">{t('common.selectPersona')}</option>}
     {entities.map(entity => <option key={entity.name} value={entity.name}>{t('common.personaOption', { name: personaLabel(entity), level: entity.level })}</option>)}

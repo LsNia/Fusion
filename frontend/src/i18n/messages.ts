@@ -89,7 +89,7 @@ const nocturneLabels: Partial<Record<MessageKey,MessageKey>> = {
   'common.persona':'smt3.demon','common.selectPersona':'smt3.selectDemon',
   'common.countPersonas':'smt3.countDemons','catalog.index':'smt3.index','catalog.indexHeading':'smt3.index',
   'catalog.search':'smt3.search','catalog.searchPlaceholder':'smt3.searchPlaceholder',
-  'catalog.allPersonas':'smt3.allDemons','catalog.noMatches':'smt3.noMatches','tree.targetPersona':'smt3.targetDemon',
+  'catalog.allPersonas':'smt3.allDemons','catalog.noMatches':'smt3.noMatches','tree.targetPersona':'smt3.targetDemon','fusion.recipeTarget':'smt3.targetDemon',
 }
 export function localeTools(locale: Locale, game?: string) {
   const t = (value: MessageKey | MessageRef, values?: Values) =>

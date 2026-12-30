@@ -5,6 +5,15 @@ import {ja} from '../src/i18n/ja'
 import {ko} from '../src/i18n/ko'
 
 test.skip(process.env.FUSION_TEST_SMT3!=='1','Authorized SMT III data is required.')
+async function choose(page:Page,label:string,value:string){
+  const trigger=page.getByRole('combobox',{name:label,exact:true})
+  await trigger.click()
+  const list=page.getByRole('listbox',{name:label,exact:true})
+  const search=page.locator('.smt3-choice.is-open input[type=search]')
+  if(await search.count() && !['yes','no','?','natural'].includes(value))await search.fill(value)
+  await list.locator('[data-choice-value="'+value+'"]').click()
+  await expect(trigger).toHaveAttribute('aria-expanded','false')
+}
 const locales={en,ru,ja,ko}
 type Dictionary=typeof en|typeof ru|typeof ja|typeof ko
 const status=(page:Page)=>page.locator('.smt3-result').first()
@@ -33,8 +42,8 @@ for(const [locale,m] of Object.entries(locales)){
     await page.setViewportSize({width:390,height:844})
     await page.goto('/#/smt3/fusion/Matador')
     await button(page,m['smt3.advanced']).click()
-    await page.getByLabel(m['fusion.ingredient'].replace('{number}','1'),{exact:true}).selectOption('Pixie')
-    await page.getByLabel(m['fusion.ingredient'].replace('{number}','2'),{exact:true}).selectOption('Kodama')
+    await choose(page,m['fusion.ingredient'].replace('{number}','1'),'Pixie')
+    await choose(page,m['fusion.ingredient'].replace('{number}','2'),'Kodama')
     await matadorState(page,m)
     const fiendResponse=response(page,'fuse');await button(page,m['fusion.calculate']).click()
     const fiend=await ok(await fiendResponse);expect(fiend.result).toBe('Matador');expect(fiend.deathstones_used).toBe(1)
@@ -53,16 +62,16 @@ for(const [locale,m] of Object.entries(locales)){
     await overflow(page)
     await page.goto('/#/smt3/fusion/High%20Pixie')
     await button(page,m['smt3.evolution']).click()
-    await page.getByLabel(m['smt3.origin'],{exact:true}).selectOption('Pixie')
+    await choose(page,m['smt3.origin'],'Pixie')
     await page.getByLabel(m['smt3.currentLevel'],{exact:true}).fill('6')
     await page.getByLabel(m['smt3.protagonist'],{exact:true}).fill('6')
-    await page.getByLabel(m['smt3.confirmedLevelUp'],{exact:true}).selectOption('yes')
+    await choose(page,m['smt3.confirmedLevelUp'],'yes')
     const evoResponse=response(page,'evolve');await button(page,m['smt3.evolveButton']).click()
     const evo=await ok(await evoResponse);expect(evo.result).toBe('High Pixie');expect(evo.status).toBe('eligible')
     await overflow(page)
     await button(page,m['smt3.enhancement']).click()
-    await page.getByLabel(m['smt3.demon'],{exact:true}).selectOption('Phantom')
-    await page.getByLabel(m['smt3.historyMode'],{exact:true}).selectOption('natural')
+    await choose(page,m['smt3.demon'],'Phantom')
+    await choose(page,m['smt3.historyMode'],'natural')
     const mitamaResponse=response(page,'enhance');await button(page,m['smt3.calculateEnhance']).click()
     const mitama=await ok(await mitamaResponse);expect(mitama.result).toBe('Phantom');expect(mitama.after.length).toBe(5)
     expect(mitama.stat_changes.length).toBe(2)

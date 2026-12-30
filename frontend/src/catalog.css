@@ -1031,22 +1031,105 @@
   .app[data-game="p5s"][data-theme="game"] .bar span { background:var(--bright); }
 }
 
-/* Nocturne: an original inverted-world orbital mark; no game artwork. */
+/* Nocturne: blackened stone, vermilion and antique amber inspired by the
+   official remaster key art. Original Vortex World rings, no game artwork.
+   Reference: https://www.playstation.com/en-us/games/shin-megami-tensei-iii-nocturne-hd-remaster/ */
 .app[data-game="smt3"][data-theme="game"] {
-  --ink:#101d20; --sheet:#1b2b2c; --plate:#233c3c; --line:#42605a;
-  --paper:#f1efd9; --quiet:#dcdcc7; --muted:#aebfb2;
-  --red:#32795c; --bright:#b8e3a8; --gold:#e5ca87;
+  --ink:#151416; --sheet:#211e21; --plate:#2c2528; --line:#504144;
+  --paper:#f6eee7; --quiet:#e3d4c8; --muted:#b7a69d;
+  --red:#a6403b; --bright:#efbe78; --gold:#f2c98b;
 }
-.app[data-game="smt3"][data-theme="game"] .masthead {background:#162b28;border-bottom:2px solid #7da883}
-.app[data-game="smt3"][data-theme="game"] .dossier .poster {background:#365b45;color:#fcf9e4}
+.app[data-game="smt3"][data-theme="game"] .masthead {background:#191619;border-bottom:2px solid #aa514d}
+.app[data-game="smt3"][data-theme="game"] .dossier .poster {
+  background:linear-gradient(115deg,#35242b 0%,#4c2929 58%,#65402e 100%);color:#fff3dc;
+}
 .app[data-game="smt3"][data-theme="game"] .poster:not(.arsene)::before {
-  background:repeating-radial-gradient(circle at 75% 50%,transparent 0 25px,#b6d59e30 26px 28px);
+  background:repeating-radial-gradient(circle at 75% 50%,transparent 0 25px,#efbe7833 26px 28px);
 }
 .app[data-game="smt3"] .portrait.nocturne-mark {border-radius:50%;border:1px solid currentColor}
 .app[data-game="smt3"] .portrait.nocturne-mark.big {border-radius:50%;font-weight:700}
 .app[data-game="smt3"][data-theme="game"] .poster h1 {font-style:normal;text-transform:none;text-shadow:none}
-.app[data-game="smt3"][data-theme="game"] .persona-row.chosen {background:#32644d;border-left:4px solid var(--bright)}
+.app[data-game="smt3"][data-theme="game"] .persona-row.chosen {background:#482a2e;border-left:4px solid var(--bright)}
+.app[data-game="smt3"][data-theme="game"] .smt3-tabs .button[aria-pressed=true] {
+  background:#4d2a2c; border-color:#bf6c5e; color:#fff1df; box-shadow:inset 0 -2px var(--bright);
+}
 
+/* Nocturne selection controls: consistent on touch, mouse and keyboard.
+   Scope all cosmetic changes to this edition, including the neutral theme. */
+.app[data-game="smt3"] .smt3-choice {
+  display:flex; flex-direction:column; align-items:stretch; width:100%; min-width:0; gap:5px;
+}
+.app[data-game="smt3"] .smt3-choice.is-open {z-index:30}
+.app[data-game="smt3"] .smt3-choice-caption {
+  font-size:.82rem; font-weight:600; color:var(--quiet); line-height:1.35; overflow-wrap:anywhere;
+}
+.app[data-game="smt3"] :is(.smt3-choice,.smt3-unlock-picker) svg {
+  position:static; left:auto; right:auto; pointer-events:none; flex:none;
+}
+.app[data-game="smt3"] .smt3-choice-trigger {
+  width:100%; min-width:0; min-height:46px; display:flex; align-items:center; gap:9px;
+  padding:10px 12px; text-align:left; color:var(--paper); background:var(--sheet);
+  border:1px solid var(--line); border-radius:8px; font-size:.94rem; line-height:1.28;
+  touch-action:manipulation;
+}
+.app[data-game="smt3"] .smt3-choice-trigger:hover,.app[data-game="smt3"] .smt3-choice.is-open .smt3-choice-trigger {
+  border-color:var(--bright); background:var(--plate);
+}
+.app[data-game="smt3"] .smt3-choice-value {display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.app[data-game="smt3"] .smt3-choice-value strong {font-weight:650;overflow-wrap:anywhere}
+.app[data-game="smt3"] .smt3-choice-value small,.app[data-game="smt3"] .smt3-unlock-option small {
+  color:var(--muted); font-size:.79rem; font-weight:500; line-height:1.25; display:block; overflow-wrap:anywhere;
+}
+.app[data-game="smt3"] .smt3-choice-level {
+  flex:none; border:1px solid var(--line); background:var(--ink); color:var(--bright);
+  padding:4px 6px; border-radius:5px; font-size:.79rem; line-height:1.1; white-space:nowrap; font-variant-numeric:tabular-nums;
+}
+.app[data-game="smt3"] .smt3-choice-chevron {color:var(--quiet);transition:transform .15s ease}
+.app[data-game="smt3"] .smt3-choice.is-open .smt3-choice-chevron {transform:rotate(180deg)}
+.app[data-game="smt3"] .smt3-choice-popover {
+  position:absolute; inset-inline:0; top:calc(100% + 6px); background:var(--sheet); border:1px solid var(--line);
+  border-radius:9px; padding:5px; box-shadow:0 12px 30px #0009; z-index:31;
+  min-width:0; max-width:100%;
+}
+.app[data-game="smt3"] .smt3-choice-popover.above {top:auto;bottom:calc(100% + 6px)}
+.app[data-game="smt3"] .smt3-choice-search {
+  display:flex; align-items:center; gap:8px; min-height:42px; margin:2px 2px 6px;
+  border:1px solid var(--line); border-radius:6px; padding:0 8px; background:var(--ink); color:var(--muted);
+}
+.app[data-game="smt3"] .smt3-choice-search:focus-within {border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.app[data-game="smt3"] .smt3-choice-search input {
+  flex:1;width:100%;min-width:0;min-height:40px;margin:0;padding:0;outline:none;
+  background:transparent;border:0;color:var(--paper);font-size:.875rem;
+}
+.app[data-game="smt3"] .smt3-choice-search input::placeholder {color:var(--muted);opacity:1}
+.app[data-game="smt3"] .smt3-choice-count {font-size:.73rem;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted)}
+.app[data-game="smt3"] .smt3-choice-options,.app[data-game="smt3"] .smt3-unlock-options {overflow:auto;overscroll-behavior:contain}
+.app[data-game="smt3"] .smt3-choice-option {
+  display:flex;align-items:center;gap:8px;padding:8px 7px;min-height:43px;line-height:1.25;
+  border:1px solid transparent;border-radius:5px;cursor:pointer;color:var(--paper);
+  font-size:.86rem;
+}
+.app[data-game="smt3"] .smt3-choice-option:hover,.app[data-game="smt3"] .smt3-choice-option.active {
+  background:var(--plate);border-color:var(--line);
+}
+.app[data-game="smt3"] .smt3-choice-option.selected {color:var(--bright);background:var(--plate);border-color:var(--bright)}
+.app[data-game="smt3"] .smt3-choice-option[aria-disabled=true] {opacity:.5;cursor:not-allowed}
+.app[data-game="smt3"] .smt3-choice-tick {width:17px;flex:none;color:var(--bright)}
+.app[data-game="smt3"] .smt3-choice-empty {padding:12px 8px;color:var(--quiet);font-size:.84rem;text-align:center}
+.app[data-game="smt3"] .smt3-unlock-picker {background:var(--sheet);border:1px solid var(--line);border-radius:8px;padding:7px;margin-top:8px}
+.app[data-game="smt3"] .smt3-unlock-options {max-height:17rem}
+.app[data-game="smt3"] .smt3-unlock-option {
+  display:flex;align-items:center;gap:9px;min-height:45px;padding:7px;border-bottom:1px solid var(--line);cursor:pointer;font-size:.85rem;
+}
+.app[data-game="smt3"] .smt3-unlock-option>span:nth-child(2) {flex:1;min-width:0;overflow-wrap:anywhere}
+.app[data-game="smt3"] .smt3-unlock-option input {flex:none}
+.app[data-game="smt3"] .smt3-unlock-option:hover {background:var(--plate)}
+.app[data-game="smt3"] .sort-bar .smt3-choice {width:auto;flex:1}
+@media (max-width:540px) {
+  .app[data-game="smt3"] .smt3-choice-trigger {padding:9px;gap:7px}
+  .app[data-game="smt3"] .smt3-choice-option {min-height:44px}
+  .app[data-game="smt3"] .smt3-choice-trigger .smt3-choice-level {font-size:.72rem}
+}
 
 /* Nocturne advanced tools: scoped and fluid on phone and desktop. */
 .app[data-game="smt3"] .smt3-tabs {display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0 1.2rem}

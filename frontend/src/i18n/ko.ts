@@ -775,6 +775,8 @@ export const ko: Messages = {
   "smt3.selectDemon": "악마 선택",
   "smt3.countDemons": "악마 {count}체",
   "smt3.index": "악마 전서",
+  "smt3.searchChoice": "목록 검색",
+  "smt3.noChoiceMatches": "일치하는 항목이 없습니다.",
   "smt3.search": "악마 검색",
   "smt3.searchPlaceholder": "악마 및 스킬 검색",
   "smt3.allDemons": "모든 악마",

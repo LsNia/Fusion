@@ -774,6 +774,8 @@ export const en = {
   "smt3.selectDemon": "Select a demon",
   "smt3.countDemons": "{count} demons",
   "smt3.index": "Demon index",
+  "smt3.searchChoice": "Search options",
+  "smt3.noChoiceMatches": "No matching options.",
   "smt3.search": "Search demons",
   "smt3.searchPlaceholder": "Search demons or skills",
   "smt3.allDemons": "All demons",

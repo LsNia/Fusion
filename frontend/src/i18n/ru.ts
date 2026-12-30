@@ -775,6 +775,8 @@ export const ru: Messages = {
   "smt3.selectDemon": "Выберите демона",
   "smt3.countDemons": "Демонов: {count}",
   "smt3.index": "Каталог демонов",
+  "smt3.searchChoice": "Поиск по списку",
+  "smt3.noChoiceMatches": "Нет подходящих вариантов.",
   "smt3.search": "Поиск демонов",
   "smt3.searchPlaceholder": "Поиск демонов или навыков",
   "smt3.allDemons": "Все демоны",

@@ -5,6 +5,7 @@ import { type PageData } from './Compendium'
 import { Choice, Issue, PersonaChoice, Portrait } from './ui'
 import { useI18n, type MessageKey, type MessageRef } from './i18n'
 import { navigate } from './navigation'
+import { Smt3Select, Smt3UnlockPicker } from './Smt3Select'
 
 type Obj = Record<string, unknown>
 const endpoint = '/games/smt3/advanced'
@@ -56,11 +57,8 @@ function NumberInput({label,value,onChange,min=0,max=255,required=false}:{label:
 }
 function Tri({label,value,onChange}:{label:string;value:boolean|null;onChange:(b:boolean|null)=>void}){
   const {t}=useI18n()
-  return <Choice label={label} value={value===null?'?':value?'yes':'no'} onChange={v=>onChange(v==='?'?null:v==='yes')}>
-    <option value="?">{label}: {t('smt3.unknown')}</option>
-    <option value="yes">{label}: {t('smt3.yes')}</option>
-    <option value="no">{label}: {t('smt3.no')}</option>
-  </Choice>
+  return <Smt3Select label={label} showLabel value={value===null?'?':value?'yes':'no'} onChange={v=>onChange(v==='?'?null:v==='yes')}
+    options={[{value:'?',title:t('smt3.unknown')},{value:'yes',title:t('smt3.yes')},{value:'no',title:t('smt3.no')}]}/>
 }
 function StateFields({state,onChange,entities,disabled=false,hideStones=false}:{state:State;onChange:(s:State)=>void;entities:Entity[];disabled?:boolean;hideStones?:boolean}){
   const {t,personaLabel}=useI18n()
@@ -87,9 +85,7 @@ function StateFields({state,onChange,entities,disabled=false,hideStones=false}:{
       <label className="smt3-check"><input type="checkbox" checked={state.unlocked!==null} onChange={e=>update({unlocked:e.target.checked?[]:null})}/>{t('smt3.unlockCheck')}</label>
       {state.unlocked!==null&&<><div className="smt3-row"><button type="button" className="text-button" onClick={()=>update({unlocked:entities.map(e=>e.name)})}>{t('smt3.unlockAll')}</button>
       <button type="button" className="text-button" onClick={()=>update({unlocked:[]})}>{t('smt3.clearUnlocks')}</button><span>{state.unlocked.length}</span></div>
-      <select className="smt3-multiple" aria-label={t('smt3.unlockNames')} size={6} multiple value={state.unlocked} onChange={e=>update({unlocked:Array.from(e.target.selectedOptions,x=>x.value)})}>
-        {entities.map(e=><option key={e.name} value={e.name}>{personaLabel(e)}</option>)}
-      </select></>}
+      <Smt3UnlockPicker entities={entities} value={state.unlocked} onChange={v=>update({unlocked:v})}/></>}
     </details>
   </fieldset>
 }
@@ -251,9 +247,7 @@ function EvolutionPanel({catalog,selected}:PageData){
         <Tri label={t('smt3.alreadyOwned')} value={already} onChange={v=>{setAlready(v);setResult(undefined)}}/>
         <details className="smt3-details"><summary>{t('smt3.unlockNames')}</summary>
           <label className="smt3-check"><input type="checkbox" checked={state.unlocked!==null} onChange={e=>{setState(v=>({...v,unlocked:e.target.checked?[]:null}));setResult(undefined)}}/>{t('smt3.unlockCheck')}</label>
-          {state.unlocked!==null&&<select className="smt3-multiple" size={6} multiple aria-label={t('smt3.unlockNames')} value={state.unlocked} onChange={e=>{setState(v=>({...v,unlocked:Array.from(e.target.selectedOptions,x=>x.value)}));setResult(undefined)}}>
-            {entities.map(e=><option key={e.name} value={e.name}>{personaLabel(e)}</option>)}
-          </select>}
+          {state.unlocked!==null&&<Smt3UnlockPicker entities={entities} value={state.unlocked} onChange={names=>{setState(v=>({...v,unlocked:names}));setResult(undefined)}}/>}
         </details>
         <RequestIssue error={req.error}/>
         <button type="submit" className="button primary" disabled={req.busy||level===null}>{t('smt3.evolveButton')} <ArrowRight size={17}/></button>
