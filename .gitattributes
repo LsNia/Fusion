@@ -1,0 +1,3 @@
+# Preserve the exact reviewed source, checksum and license bytes at checkout/add.
+# This disables automatic CRLF normalization; textual diffs remain available.
+* -text

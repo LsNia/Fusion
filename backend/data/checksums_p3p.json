@@ -1,0 +1,17 @@
+{
+  "LICENSE.md": "6b0382b16279f26ff69014300541967a356a666eb0b91b422f6862f6b7dad17e",
+  "comp-config.json": "31d2ba5e1edbbdf0f07b1eaa5df249015efbe0e1ba21dd0dd99b253b2fe179a5",
+  "fes-demon-data.json": "3f3368875a76756fc8309f4d47ec57db091be4cd3d4b236063ee43ade0e4ad89",
+  "fes-demon-unlocks.json": "d99b8ae709b2926a3622a04f075ac5e54c9dd4c87dba4afa074a852c9009d866",
+  "fes-fusion-chart.json": "41d7ae7e268a857ef8b84ccf5dfd30947bd86fc545fcdb15e60a2ab41d2a308b",
+  "fes-skill-data.json": "a3a80ce9181313058d4f9b50a2bea429e030a3f9c891793cd317bf348b6cf648",
+  "fes-special-recipes.json": "5e48d7fca957a96cc141d933baa99e4f69622da573917cc41fdb1a6985c989e3",
+  "inheritance-types.json": "55880604e9c9155f940745dce7285c7354987b16cad81cce10561213038657ed",
+  "p3p-demon-data.json": "afae2d176a23d26367caa698df85ac01c4754ec0505fcbeb9078257314d695e0",
+  "p3p-skill-data.json": "497022f599b8fa4ffb9766efea3f3be991e9c75443004b44124ea89f6da2eafb",
+  "pair-special-recipes.json": "837e65db701b4c27a09459140854011fb7c6dba0338d627ced4a2ce36114b6ec",
+  "skill-effects.json": "bdb2364219e7554b80d405ae0c8619d3da89b3d6257704858523a7784545d0d5",
+  "van-demon-data.json": "48de6364ed3e77c2ab10030f543b7dc30463fd8cee1526b6abbec40f9d7e56bc",
+  "van-skill-data.json": "fc0f8d987f8200deda79b38ed9c8c4b91080ced994e3d652e9c9c8fedfc85dbf",
+  "van-special-recipes.json": "9d9976d807bbe66d134044a8463b55076d4abbaea47181a8dd8b88de2f911506"
+}

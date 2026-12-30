@@ -1,0 +1,145 @@
+{
+  "p1-ps1.json": {
+    "bytes": 288740,
+    "counts": {
+      "entities": 100,
+      "skills": 203,
+      "sources": 16,
+      "specials": 0
+    },
+    "edition": "p1-ps1",
+    "sha256": "0b4815d4adad1f1bf8c271989f7569bc57a9f199728ffcf75f58f7c2854ccec2"
+  },
+  "p1-psp.json": {
+    "bytes": 289371,
+    "counts": {
+      "entities": 100,
+      "skills": 205,
+      "sources": 16,
+      "specials": 0
+    },
+    "edition": "p1-psp",
+    "sha256": "3fb122315b082a7e0210b9f28b468a6d673f7f92db37797781fbfde5fcabd875"
+  },
+  "p2-ep.json": {
+    "bytes": 412279,
+    "counts": {
+      "entities": 163,
+      "skills": 208,
+      "sources": 17,
+      "specials": 0
+    },
+    "edition": "p2-ep",
+    "sha256": "47d14daa9caf6b172c9a15d729815ff9375ed0beb27cb287622240474e024d79"
+  },
+  "p2-is.json": {
+    "bytes": 397120,
+    "counts": {
+      "entities": 152,
+      "skills": 193,
+      "sources": 16,
+      "specials": 0
+    },
+    "edition": "p2-is",
+    "sha256": "666559ed318aebe5a995decb6ef5c3b1fcf76fdffa61fb89e4a3bfc9280f438d"
+  },
+  "p3-fes.json": {
+    "bytes": 247130,
+    "counts": {
+      "entities": 169,
+      "skills": 255,
+      "sources": 14,
+      "specials": 21
+    },
+    "edition": "p3-fes",
+    "sha256": "25cfa3fdbec2497a3c68fdf165837a1d3e613d89cfeb695071cb415e9ae75ae9"
+  },
+  "p3.json": {
+    "bytes": 302971,
+    "counts": {
+      "entities": 145,
+      "skills": 247,
+      "sources": 105,
+      "specials": 18
+    },
+    "edition": "p3",
+    "sha256": "7a5fd2434de2dbc1f8669c8e11df321d00233a5ec06656d64f6402cfcb77bdfc"
+  },
+  "p3p.json": {
+    "bytes": 249667,
+    "counts": {
+      "entities": 173,
+      "skills": 251,
+      "sources": 15,
+      "specials": 21
+    },
+    "edition": "p3p",
+    "sha256": "738bc115cbcfb84a0714254e0d592f9a3156bd41a2a3d8ceafa2bc3b4c9ab579"
+  },
+  "p3r.json": {
+    "bytes": 303835,
+    "counts": {
+      "entities": 194,
+      "skills": 333,
+      "sources": 48,
+      "specials": 22
+    },
+    "edition": "p3r",
+    "sha256": "4fb10ad4cd91d7242050b452541df84aa551f377e1ccf00eaace84f00ac1202f"
+  },
+  "p4.json": {
+    "bytes": 296979,
+    "counts": {
+      "entities": 187,
+      "skills": 275,
+      "sources": 51,
+      "specials": 17
+    },
+    "edition": "p4",
+    "sha256": "e1f52fe002b9306466ad26746c001a06e91dcfb7b3e31f3b20a9fee14fee5976"
+  },
+  "p4g.json": {
+    "bytes": 288628,
+    "counts": {
+      "entities": 205,
+      "skills": 277,
+      "sources": 20,
+      "specials": 17
+    },
+    "edition": "p4g",
+    "sha256": "513ae232c42f62c367fff1ca3abcc00436071abbfbf78027a940fd153960736d"
+  },
+  "p5.json": {
+    "bytes": 341928,
+    "counts": {
+      "entities": 210,
+      "skills": 358,
+      "sources": 88,
+      "specials": 21
+    },
+    "edition": "p5",
+    "sha256": "f74068ada79d34e26ec5580a9d8a0e7e64c1a200d8d1b5aecce5785be8eab4a8"
+  },
+  "p5r.json": {
+    "bytes": 379622,
+    "counts": {
+      "entities": 232,
+      "skills": 525,
+      "sources": 34,
+      "specials": 24
+    },
+    "edition": "p5r",
+    "sha256": "b8987be2a4bef769bc68f12d9e8fd1e5df5f5735bafeb85d62ead25f9eab6982"
+  },
+  "p5s.json": {
+    "bytes": 253630,
+    "counts": {
+      "entities": 67,
+      "skills": 215,
+      "sources": 18,
+      "specials": 0
+    },
+    "edition": "p5s",
+    "sha256": "ad0224177cb400dbcf36a5c69b5022da9af1ca7623422f714849a81fc0d4d8fe"
+  }
+}

@@ -1,0 +1,47 @@
+import { expect, test } from '@playwright/test'
+
+// The default E2E database is seeded with all thirteen published editions. A pending edition must
+// remain discoverable, but it must never display another edition's compendium.
+test('an unpublished Shin Megami Tensei III: Nocturne edition does not fall back to any published catalogue', async ({page,context,baseURL}) => {
+  await context.route(/^https?:\/\//, route =>
+    new URL(route.request().url()).origin === new URL(baseURL!).origin ? route.continue() : route.abort())
+  await page.goto('/#/p5r/compendium')
+  await expect(page.getByRole('heading',{name:'Persona Index'})).toBeVisible()
+  await page.getByRole('button',{name:'Choose game',exact:true}).click()
+  await page.getByRole('dialog',{name:'Choose game'}).getByRole('button',{name:'Shin Megami Tensei III: Nocturne Awaiting data',exact:true}).click()
+  await expect(page).toHaveURL(/#\/smt3\/compendium/)
+  await expect(page.getByText('Awaiting verified data for this edition. The catalogue and calculators are unavailable.')).toBeVisible()
+  await expect(page.getByRole('heading',{name:'Persona Index'})).toHaveCount(0)
+  await expect(page.getByRole('navigation',{name:'Main'}).getByRole('button',{name:'Fusion',exact:true})).toBeDisabled()
+  const games = await (await page.request.get('/api/games')).json()
+  expect(games.find((game:{id:string}) => game.id === 'smt3')).toMatchObject({available:false})
+  expect(games.find((game:{id:string}) => game.id === 'p5s')).toMatchObject({available:true})
+  expect((await page.request.get('/api/games/p5s/catalog')).status()).toBe(200)
+  expect(games.find((game:{id:string}) => game.id === 'p4')).toMatchObject({available:true})
+  expect(games.find((game:{id:string}) => game.id === 'p4g')).toMatchObject({available:true})
+  expect(games.find((game:{id:string}) => game.id === 'p5')).toMatchObject({available:true})
+  expect(games.find((game:{id:string}) => game.id === 'p3r')).toMatchObject({available:true})
+  expect(games.find((game:{id:string}) => game.id === 'p3')).toMatchObject({available:true})
+  expect(games.find((game:{id:string}) => game.id === 'p3-fes')).toMatchObject({available:true})
+  expect(games.find((game:{id:string}) => game.id === 'p3p')).toMatchObject({available:true})
+  expect(games.find((game:{id:string}) => game.id === 'p2-is')).toMatchObject({available:true})
+  expect(games.find((game:{id:string}) => game.id === 'p2-ep')).toMatchObject({available:true})
+  expect(games.find((game:{id:string}) => game.id === 'p5r')).toMatchObject({available:true})
+  expect(games.find((game:{id:string}) => game.id === 'p1-ps1')).toMatchObject({available:true})
+  expect(games.find((game:{id:string}) => game.id === 'p1-psp')).toMatchObject({available:true})
+  expect((await page.request.get('/api/games/p1-ps1/catalog')).status()).toBe(200)
+  expect((await page.request.get('/api/games/p1-psp/catalog')).status()).toBe(200)
+  expect((await page.request.get('/api/games/smt3/catalog')).status()).toBe(404)
+  expect((await page.request.get('/api/games/p4/catalog')).status()).toBe(200)
+  expect((await page.request.get('/api/games/p4g/catalog')).status()).toBe(200)
+  expect((await page.request.get('/api/games/p5/catalog')).status()).toBe(200)
+  expect((await page.request.get('/api/games/p3r/catalog')).status()).toBe(200)
+  expect((await page.request.get('/api/games/p3/catalog')).status()).toBe(200)
+  expect((await page.request.get('/api/games/p3-fes/catalog')).status()).toBe(200)
+  expect((await page.request.get('/api/games/p3p/catalog')).status()).toBe(200)
+  expect((await page.request.get('/api/games/p2-is/catalog')).status()).toBe(200)
+  expect((await page.request.get('/api/games/p2-ep/catalog')).status()).toBe(200)
+  expect((await page.request.get('/api/games/p5r/catalog')).status()).toBe(200)
+})
+
+

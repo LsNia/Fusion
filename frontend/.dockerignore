@@ -1,0 +1,11 @@
+node_modules
+dist
+playwright-report
+test-results
+.env*
+*.log
+.tmp
+*.key
+*.pem
+public/art
+e2e

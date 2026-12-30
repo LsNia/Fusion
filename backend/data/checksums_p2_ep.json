@@ -1,0 +1,13 @@
+{
+  "LICENSE.md": "6b0382b16279f26ff69014300541967a356a666eb0b91b422f6862f6b7dad17e",
+  "comp-config.json": "6efaae9b45b315f4abbf83dafcb6bd7432e7c2bc018853aba0bda29f9bfc8067",
+  "demon-data.json": "cd344dd628274376e9f2912e5b2c222d2530eaf70a2a95fecef62d77ea3c8c3e",
+  "enemy-data.json": "c0086952996c34e5718a39a8131565126c7bdd8741eddc62cb350fe9c8075754",
+  "fusion-prereqs.json": "63cac548ab85d94dfa88e641f970b9d72cd0777d62eec9d29cadd1c91a618d08",
+  "growth-types.json": "5a284eab639444bca3f2ea72fc037565ae1c329ebbb539222f415371d6ca0fe4",
+  "jap-skills.json": "e389b37d8b90375e761add4bf91908c3c1afebe863c27718241df46e15fc76d5",
+  "mutations.json": "5894b7d5f354b8b4d162dc22aa14f794a1a984b4d477ab0f4c2d4f67a9885745",
+  "party-affinities.json": "b4177274c7f5b52c2c6d988c6298e17c0b6c5c6195abfee49bea82039ff13953",
+  "skill-cards.json": "461c25b9b3225669072ae929ce1657ad7854fcd4d6941ac0e95beed184670489",
+  "skill-data.json": "e377e825f2fd7304a973df2381897cd39c8e5b9ccf931a33b745d99758ff7bcf"
+}

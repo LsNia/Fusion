@@ -1,0 +1,1520 @@
+{
+  "arithmetic_fixtures": [
+    {
+      "distinct_eligible_known": 4,
+      "edition": "p5r",
+      "expected_capacity": 4,
+      "occupied_sum": 12,
+      "purpose": "Occupied sum threshold; duplicates/nonpassable across ingredients contribute to count, but never to eligible selection.",
+      "result_innate": 3
+    },
+    {
+      "distinct_eligible_known": 5,
+      "edition": "p5",
+      "expected_capacity": 4,
+      "occupied_sum": 24,
+      "purpose": "Material cap5 clamps to four free result slots.",
+      "result_innate": 4
+    },
+    {
+      "distinct_eligible_known": 6,
+      "edition": "p5r",
+      "expected_capacity": 6,
+      "occupied_sum": 32,
+      "purpose": "Advanced fusion capacity6, no Royal alarm assumed.",
+      "result_innate": 2
+    },
+    {
+      "distinct_eligible_known": 42,
+      "edition": "p3r",
+      "expected_capacity": 6,
+      "occupied_sum": 48,
+      "purpose": "Source capacity8 at42; V1 conservative cap6 before headroom7, not game maximum.",
+      "result_innate": 1
+    },
+    {
+      "distinct_eligible_known": 11,
+      "edition": "p3r",
+      "expected_capacity": 3,
+      "occupied_sum": 16,
+      "purpose": "Conservative denominator uses distinct eligible excluding all recipient native, not occupied sum.",
+      "result_innate": 3
+    },
+    {
+      "distinct_eligible_known": 24,
+      "edition": "p4",
+      "expected_capacity": 5,
+      "occupied_sum": 24,
+      "purpose": "Original PS2 24 distinct eligible excluding all recipient native, only randomized eligibility possible.",
+      "result_innate": 3
+    },
+    {
+      "distinct_eligible_known": 23,
+      "edition": "p4",
+      "expected_capacity": 4,
+      "occupied_sum": 24,
+      "purpose": "One overlap may decrease threshold; conservative proof cannot claim five.",
+      "result_innate": 3
+    },
+    {
+      "distinct_eligible_known": 30,
+      "edition": "p4g",
+      "expected_capacity": 5,
+      "occupied_sum": 32,
+      "purpose": "Conservative cap5 above24, not hard maximum.",
+      "result_innate": 2
+    },
+    {
+      "distinct_eligible_known": 40,
+      "edition": "p4g",
+      "expected_capacity": 4,
+      "occupied_sum": 96,
+      "purpose": "Golden World twelve-material case headroom four; cannot use World as ingredient.",
+      "result_innate": 4
+    },
+    {
+      "distinct_eligible_known": 1,
+      "edition": "p3r",
+      "expected_capacity": 1,
+      "occupied_sum": 5,
+      "purpose": "One eligible proven material skill remains valid in lowest band.",
+      "result_innate": 3
+    },
+    {
+      "distinct_eligible_known": 0,
+      "edition": "p5r",
+      "expected_capacity": 0,
+      "occupied_sum": 16,
+      "purpose": "No actual eligible selected skill, even if occupied total supports four.",
+      "result_innate": 3
+    },
+    {
+      "distinct_eligible_known": 40,
+      "edition": "p4",
+      "expected_capacity": 0,
+      "occupied_sum": 96,
+      "purpose": "PS2 World special native-only exception overrides general formula.",
+      "result": "Izanagi-no-Okami",
+      "result_innate": 4
+    },
+    {
+      "distinct_eligible_known": 1,
+      "edition": "p5r",
+      "expected_capacity": 0,
+      "occupied_sum": 2,
+      "purpose": "V1 deliberately not modeling occupied1–2; actual distinct P5/R materials start with at least3 innate slots in bundled snapshots.",
+      "result_innate": 3
+    },
+    {
+      "distinct_eligible_known": 11,
+      "edition": "p4g",
+      "expected_capacity": 3,
+      "occupied_sum": 16,
+      "purpose": "If actual operand union overlaps a recipient future native skill, V1 excludes it from eligible denominator; proves three, not four based on 12 overlapping candidates.",
+      "result_innate": 2
+    },
+    {
+      "distinct_eligible_known": 1,
+      "edition": "p3",
+      "expected_capacity": 1,
+      "occupied_sum": 4,
+      "purpose": "One proven distinct eligible in valid two-operand fusion supports one conservative slot. PS2 random outcome not guaranteed.",
+      "result_innate": 3
+    },
+    {
+      "distinct_eligible_known": 11,
+      "edition": "p3",
+      "expected_capacity": 3,
+      "occupied_sum": 16,
+      "purpose": "Original P3 conservative distinct eligible lower bound excludes all result native skills.",
+      "result_innate": 2
+    },
+    {
+      "distinct_eligible_known": 12,
+      "edition": "p3",
+      "expected_capacity": 4,
+      "occupied_sum": 16,
+      "purpose": "Four candidates supported by 12 distinct eligible-held threshold.",
+      "result_innate": 3
+    },
+    {
+      "distinct_eligible_known": 35,
+      "edition": "p3",
+      "expected_capacity": 5,
+      "occupied_sum": 40,
+      "purpose": "Threshold6 clamped by five free innate slots in original P3.",
+      "result_innate": 3
+    },
+    {
+      "distinct_eligible_known": 32,
+      "edition": "p3",
+      "expected_capacity": 6,
+      "occupied_sum": 40,
+      "purpose": "Original source ≥32 permits6, headroom allows6; random eligible set only.",
+      "result_innate": 2
+    },
+    {
+      "distinct_eligible_known": 0,
+      "edition": "p3",
+      "expected_capacity": 0,
+      "occupied_sum": 12,
+      "purpose": "No donor-eligible skill means zero regardless of occupied slots.",
+      "result_innate": 2
+    },
+    {
+      "distinct_eligible_known": 0,
+      "edition": "p3-fes",
+      "expected_capacity": 0,
+      "occupied_sum": 8,
+      "purpose": "Zero actual eligible despite held skills.",
+      "result_innate": 2
+    },
+    {
+      "distinct_eligible_known": 1,
+      "edition": "p3-fes",
+      "expected_capacity": 1,
+      "occupied_sum": 5,
+      "purpose": "One known eligible lower bound.",
+      "result_innate": 3
+    },
+    {
+      "distinct_eligible_known": 6,
+      "edition": "p3-fes",
+      "expected_capacity": 2,
+      "occupied_sum": 8,
+      "purpose": "Distinct eligible threshold6.",
+      "result_innate": 3
+    },
+    {
+      "distinct_eligible_known": 9,
+      "edition": "p3-fes",
+      "expected_capacity": 3,
+      "occupied_sum": 12,
+      "purpose": "Distinct eligible threshold9.",
+      "result_innate": 3
+    },
+    {
+      "distinct_eligible_known": 12,
+      "edition": "p3-fes",
+      "expected_capacity": 4,
+      "occupied_sum": 18,
+      "purpose": "Distinct eligible threshold12.",
+      "result_innate": 3
+    },
+    {
+      "distinct_eligible_known": 24,
+      "edition": "p3-fes",
+      "expected_capacity": 5,
+      "occupied_sum": 32,
+      "purpose": "Threshold24 and headroom.",
+      "result_innate": 3
+    },
+    {
+      "distinct_eligible_known": 42,
+      "edition": "p3-fes",
+      "expected_capacity": 6,
+      "occupied_sum": 48,
+      "purpose": "Telos zero innate, conservative cap remains rather than source reported up to8.",
+      "result_innate": 0
+    },
+    {
+      "distinct_eligible_known": 32,
+      "edition": "p3-fes",
+      "expected_capacity": 5,
+      "occupied_sum": 40,
+      "purpose": "Innate headroom clamps or conservative plateau.",
+      "result_innate": 3
+    },
+    {
+      "distinct_eligible_known": 0,
+      "edition": "p3p",
+      "expected_capacity": 0,
+      "occupied_sum": 8,
+      "purpose": "Zero actual eligible despite held skills.",
+      "result_innate": 2
+    },
+    {
+      "distinct_eligible_known": 1,
+      "edition": "p3p",
+      "expected_capacity": 1,
+      "occupied_sum": 5,
+      "purpose": "One known eligible lower bound.",
+      "result_innate": 3
+    },
+    {
+      "distinct_eligible_known": 6,
+      "edition": "p3p",
+      "expected_capacity": 2,
+      "occupied_sum": 8,
+      "purpose": "Distinct eligible threshold6.",
+      "result_innate": 3
+    },
+    {
+      "distinct_eligible_known": 9,
+      "edition": "p3p",
+      "expected_capacity": 3,
+      "occupied_sum": 12,
+      "purpose": "Distinct eligible threshold9.",
+      "result_innate": 3
+    },
+    {
+      "distinct_eligible_known": 12,
+      "edition": "p3p",
+      "expected_capacity": 4,
+      "occupied_sum": 18,
+      "purpose": "Distinct eligible threshold12.",
+      "result_innate": 3
+    },
+    {
+      "distinct_eligible_known": 24,
+      "edition": "p3p",
+      "expected_capacity": 5,
+      "occupied_sum": 32,
+      "purpose": "Threshold24 and headroom.",
+      "result_innate": 3
+    },
+    {
+      "distinct_eligible_known": 42,
+      "edition": "p3p",
+      "expected_capacity": 5,
+      "occupied_sum": 48,
+      "purpose": "Telos zero innate, conservative cap remains rather than source reported up to8.",
+      "result_innate": 0
+    },
+    {
+      "distinct_eligible_known": 32,
+      "edition": "p3p",
+      "expected_capacity": 5,
+      "occupied_sum": 40,
+      "purpose": "Innate headroom clamps or conservative plateau.",
+      "result_innate": 3
+    }
+  ],
+  "common": {
+    "actual_held_skill_state": [
+      "Use actual held skills of each occurrence of each material (max 8 unique names per persona), not the union of every skill it could ever learn or global compatible skill list. Ingredient copies are consumed per occurrence; do not silently reuse a consumed copy.",
+      "Starting natural skills have learned=0. A positive learned level is available only after reaching that level and retaining the skill; no free access to later learning. Track actual held set before/after fusion and training, explicit kept/discarded choices, and actual donor for each selected inherited skill.",
+      "At fusion preserve innate skills in the capacity proof; do not assume replacement of innate slots at the selection screen. Later training/level-up may replace an optional held skill if full; preserve required propagated skills and track any filler selected or discarded. Never count future or discarded skills in material capacity.",
+      "A registered persona name alone is not evidence of its real saved skill loadout or level: a base/default native terminal material is an explicit assumption unless exact current skills and level are supplied. Train missing native donor skills to their documented level; training cost/time or player-level/unlock availability is not certified.",
+      "Arcana Burst/Social Link bonus XP can raise result above its base level immediately after fusion. Planned minimal level is not observed save state. Verify actual post-fusion/current level and retained skills before the next operation; for current-level-sensitive mechanics re-evaluate direct fusion at actual levels or omit unsafe edges.",
+      "The global allowed/compatible catalogue includes future native and global compatible skills, often rows with no native donor; it is not per-ingredient inheritance proof. A result can naturally learn a nontransferable signature at its own learned level; it cannot receive that signature from another ingredient merely because it appears in the catalogue.",
+      "No assertion of exhaustive feasibility, exact reroll probability, or impossibility in game if conservative or bounded search does not find a witness. State scope and uncertainty. All unlocked/DLC scenarios remain inherited edition assumptions, not entitlement in the user save.",
+      "V1 intentionally excludes ALL native recipient skill names, even future level-up skills, from inherited selection/eligible denominator. If a desired skill belongs to recipient natural schedule, prove it with explicit training instead. This is a conservative evidence policy, not a claim that the game forbids early inheritance of a skill it would later learn."
+    ],
+    "capacity": "min(v1 threshold capacity, 8 - result innate count, number of distinct_eligible_known actual operand skills); P4 PS2 World always 0.",
+    "eligible_set": "distinct_eligible_known = actual held operand union intersect engine.allowed[result] minus ALL native skills of result (including future learned), and ordinary transferable/nonunique only. Stricter than source rules that exclude innate overlap only; natural target skill handled by level-up, never passed as false inheritance.",
+    "innate_level": 0,
+    "max_held_skills": 8,
+    "ordinary_scope": "Only ordinary fusion/native-donor chains, manual selection where available; no skill cards, mutation/accidents, forecasts, gallows, network fusion, Royal alarms, Theurgy or other acquisitions; no P5R traits in ordinary slots. Separate skills absent from native links are not proven unavailable in game.",
+    "sources": [
+      {
+        "fact": "Original PS2 manual p21: personas learn new skills at specified levels, not all from acquisition.",
+        "url": "https://www.videogamemanual.com/PS2/Shin%20Megami%20Tensei-%20Persona%204%20(USA).pdf#page=21"
+      },
+      {
+        "fact": "Original Reload review: fusion inherits selected material skills, innate result skills and finite slots cause choices.",
+        "url": "https://www.4gamer.net/games/714/G071477/20240125028/"
+      },
+      {
+        "fact": "Reload fusion may immediately level up with social-link bonus. Actual save state not read.",
+        "url": "https://rpgamer.com/review/persona-3-reload-review/"
+      },
+      {
+        "fact": "Original Golden player answer distinguishes Social Link XP boost from number of inherited slots.",
+        "url": "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/answers/628772-how-does-the-number-of-skills-you-inherit-work"
+      },
+      {
+        "fact": "Royal material skills selected at fusion; number of slots limited by result innate skills; alarm changes rule and is outside scope.",
+        "url": "https://omoteura.com/persona5/the-royal/velvet-room-guillotine.html"
+      }
+    ],
+    "zero_policy": "No eligible skill means 0. For P5/P5R v1 occupied_sum starts at 3; occupied 1–2 not modeled and yields 0 (source original P5 3–5 lower band). For P3R/P4/P4G v1 distinct_eligible_known 1 can support capacity 1 when actual 2+ legal operands together hold at least 2 innate skills and result has headroom; 0 eligible means 0."
+  },
+  "editions": {
+    "p3": {
+      "limitations": [
+        "Original P3 PS2 randomly chooses inherited skills; the model proves eligible donor chain and conservative capacity, not a selectable set, particular reroll or eventual success probability.",
+        "Use actual held union intersect result eligibility minus all native result names; require explicit training before carrying learned skill. Future native skills cannot be counted; all native names excluded from inherited selection as conservative evidence.",
+        "P3 uses actual current-level leader for ordinary triangle; Social Link bonus XP may affect recipe. Check post-fusion/current levels and reject unverified mixed_triangle_top_operand patterns. Base reverse/optimizer not exhaustive of raised variants.",
+        "Recovery/Dark transfer eligibility is disputed (original Arthellinus and pinned positive vs ATWiki zero); conservative excluded from ordinary proof, not a game-wide impossibility. Trafuri genuine Special native-only pending original transfer evidence.",
+        "Fusion spell sentinel3883 36 links/18 paired spells is not an ordinary skill or capacity slot. Heart items, accidents, mutation and other acquisitions are source-only or not modeled. No original skill cards or FES weapon-fusion pathway; no FES/Portable/Reload extrapolation."
+      ],
+      "selection": "randomized",
+      "source_count_model": "total_current_occupied_material_skills_source_report_duplicates_eligibility_not_independently_isolated",
+      "source_threshold_notes": "Original vanilla PS2 guide says total held skill count below 6 gives 1; valid ordinary fusion uses at least two operands. Source exact duplicate/compatibility denominator was not isolated in an independent original controlled experiment. V1 lower bound counts actual distinct eligible held union minus ALL result native skills, including future skills. Cap6 and actual headroom; one known eligible in valid fusion permits capacity1 if headroom and actual eligible count are positive. Random rolls not simulated.",
+      "source_thresholds": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          12,
+          4
+        ],
+        [
+          24,
+          5
+        ],
+        [
+          32,
+          6
+        ]
+      ],
+      "sources": [
+        {
+          "fact": "Original PS2 (無印) section: total currently possessed material skills <6→1, 6–8→2, 9–11→3, 12–23→4, 24–31→5, ≥32→6; skill inheritance random with reselection to reroll, learned-level and result progression assumptions; 4–6 spread unlock Sept21.",
+          "url": "https://w.atwiki.jp/wiki10_persona3/pages/63.html"
+        },
+        {
+          "fact": "Contemporary original PS2 Arthellinus describes inheritance classes, skill rank, allowed/forbidden schools and increasing count with more held material skills; native skills and capacity finite; exact random outcomes not controlled.",
+          "url": "https://gamefaqs.gamespot.com/ps2/932312-shin-megami-tensei-persona-3/faqs/49926"
+        },
+        {
+          "fact": "Original PS2 PeTeRL90 explicitly excludes skill a result will learn naturally later from ordinary inheritance; supports requiring actual learned skills and conservative recipient native subtraction.",
+          "url": "https://gamefaqs.gamespot.com/ps2/932312-shin-megami-tensei-persona-3/faqs/51356"
+        },
+        {
+          "fact": "Pinned original dedicated VAN configuration has max8 slots, no manual inheritance, no skill cards; paired combat spells sentinel3883 separate from native ordinary acquisition.",
+          "url": "https://github.com/aqiu384/megaten-fusion-tool/blob/3f1444fe8760c78ffe58a7c94e60a6a46bf5ef33/src/app/p3/compendium.module.ts"
+        }
+      ],
+      "thresholds": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          12,
+          4
+        ],
+        [
+          24,
+          5
+        ],
+        [
+          32,
+          6
+        ]
+      ],
+      "v1_count_policy": "distinct_eligible_known"
+    },
+    "p3-fes": {
+      "limitations": [
+        "FES The Journey only, not The Answer or original P3. Random eligible inheritance not selectable guarantee; actual donor held skills only, future native learned levels require training.",
+        "V1 cap6 lower-bound; source reports 43→8 but exact transition not verified. Recipient innate slots and eligible count clamp; no proof of duplicate denominator.",
+        "Current leader matters for triangle; disputed three arcana meetings and mixed top-operand patterns withheld. Telos special six or ordinary triple after all links unlocked; no guaranteed player unlock or XP state.",
+        "Recovery/Dark conservatively withheld (FES ATWiki373 vs pinned). Rank0 native-only: Maralagidyne, Vorpal Blade, Weary Thrust; Trafuri native-only pending exact ordinary Special eligibility, FES player reports suggest transfer possible.",
+        "36 sentinel3883 links to18 paired combat spells excluded. Hearts, weapon fusion, accidents, mutation source-only or unmodeled, no skill cards."
+      ],
+      "selection": "randomized",
+      "source_count_model": "total_current_occupied_material_skills_source_report_duplicates_eligibility_not_independently_isolated",
+      "source_threshold_notes": "Original FES guide total held count below6→1, 6–8→2, 9–11→3, 12–23→4, 24–31→5, ≥32→6, 43→8 observed and 37→6; upper transition not independently isolated. V1 caps6, conservative distinct actual eligible and recipient native subtraction. No exact duplicate compatibility denominator or probability claim.",
+      "source_thresholds": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          12,
+          4
+        ],
+        [
+          24,
+          5
+        ],
+        [
+          32,
+          6
+        ]
+      ],
+      "sources": [
+        {
+          "fact": "FES-only ATWiki lines302–314: random inheritance rerolls, total material held skills thresholds, 43→8 observed/37→6.",
+          "url": "https://w.atwiki.jp/wiki10_persona3/pages/373.html"
+        },
+        {
+          "fact": "Original PS2 FES player quote confirms 32 skill count→6; no complete upper cutoff guarantee.",
+          "url": "https://gamefaqs.gamespot.com/boards/937269-shin-megami-tensei-persona-3-fes/64502197"
+        },
+        {
+          "fact": "Contemporary FES request FAQ gives Jack Frost with Dia and Valkyrie with Tarukaja native-donor combinations, random reroll.",
+          "url": "https://gamefaqs.gamespot.com/ps2/937269-shin-megami-tensei-persona-3-fes/faqs/52870"
+        }
+      ],
+      "thresholds": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          12,
+          4
+        ],
+        [
+          24,
+          5
+        ],
+        [
+          32,
+          6
+        ]
+      ],
+      "v1_count_policy": "distinct_eligible_known"
+    },
+    "p3p": {
+      "limitations": [
+        "Portable PSP/faithful port canonical shared species for male/female protagonists; different story and saved Orpheus versions not simulated. Random eligibility not selectable guarantee.",
+        "V1 plateau5 above24 deliberately lower-bound; source reports higher fixed Telos counts but exact isolated threshold32 unproven. Count actual distinct held eligible skills minus all result native skills, not guessed duplicate denominator.",
+        "Actual current triangle leader affects output. Disputed three arcana meetings and mixed top-operand patterns withheld; all unlocks assumed; Telos learned Victory Cry97, card99 not ordinary native learning.",
+        "Recovery/Dark source dispute withheld (Portable Daihouko209 vs pinned). Rank0 native-only: Black Viper, Die for Me!, Heaven’s Blade, Magic Skill Up, Maralagidyne, Weapons Master, Weary Thrust; Trafuri Special conservatively native-only. Some unavailable ordinary transfers have card acquisition routes, not impossible in game.",
+        "Paired fusion spells consumables, level-triggered skill cards, Hearts, weapon fusion, accidents and mutations not ordinary skill slots/planner paths."
+      ],
+      "selection": "randomized",
+      "source_count_model": "total_current_occupied_material_skills_source_report_duplicates_eligibility_not_independently_isolated",
+      "source_threshold_notes": "Original PSP answer verifies 5 held→1 and 6→2; independent 2010 PSP discussion 16→4, 12–23→4 and 24–31→5; port guide both protagonists corroborates9→3. Exact isolated PSP32→6 unavailable. 2010 Telos fixed6 can inherit up to8 versus triangle5; not an exact general threshold. V1 plateau5 above24, conservative distinct actual eligible and recipient native subtraction, not game maximum. Valid two or more operands, one known eligible and headroom may permit1.",
+      "source_thresholds": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          12,
+          4
+        ],
+        [
+          24,
+          5
+        ]
+      ],
+      "sources": [
+        {
+          "fact": "Original PSP answer reports 5 held→1 and6→2.",
+          "url": "https://gamefaqs.gamespot.com/psp/971508-shin-megami-tensei-persona-3-portable/answers/213641-fusion-after-learned-all-the-skills"
+        },
+        {
+          "fact": "Original Portable board reports 16 total→4, 12–23→4 and 24–31→5. No isolated PSP32 transition.",
+          "url": "https://gamefaqs.gamespot.com/boards/971508-shin-megami-tensei-persona-3-portable/61719819"
+        },
+        {
+          "fact": "Original PSP discussion corroborates total24→5.",
+          "url": "https://gamefaqs.gamespot.com/boards/971508-shin-megami-tensei-persona-3-portable/68859933?page=1"
+        },
+        {
+          "fact": "Both protagonist versions use random inheritance, and guide count9→3.",
+          "url": "https://gamefaqs.gamespot.com/ps4/370929-persona-3-portable/faqs/80884/male-side-gameplay"
+        },
+        {
+          "fact": "Female-side equivalent count and random inheritance guide.",
+          "url": "https://gamefaqs.gamespot.com/pc/370651-persona-3-portable/faqs/80884/female-side-gameplay"
+        },
+        {
+          "fact": "2010 PSP Telos ordinary triple vs fixed-six inheritance observations (up to8 on six); not an exact threshold.",
+          "url": "https://wazap.com/cheat/%E3%83%9A%E3%83%AB%E3%82%BD%E3%83%8A%E5%90%88%E4%BD%93%E7%B4%A0%E6%9D%90%E4%BE%8B+%E3%80%8E%E6%84%9A%E8%80%85+%EF%BD%9E+%E5%A5%B3%E6%95%99%E7%9A%87%E3%80%8F/492074/"
+        },
+        {
+          "fact": "Official original PSP manual confirms separate Persona level-triggered skill cards, not ordinary fusion learning slots.",
+          "url": "https://p3p.ghostlight.uk.com/manuals/EN_Manual_DL.pdf#page=15"
+        },
+        {
+          "fact": "Independent PSP title request/guide describes Jack Frost with Dia (Pixie+Unicorn) random rerolls.",
+          "url": "https://gamefaqs.gamespot.com/psp/971508-shin-megami-tensei-persona-3-portable/faqs/60516"
+        }
+      ],
+      "thresholds": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          12,
+          4
+        ],
+        [
+          24,
+          5
+        ]
+      ],
+      "v1_count_policy": "distinct_eligible_known"
+    },
+    "p3r": {
+      "limitations": [
+        "Use distinct eligible actual held union minus ALL result native skills for lower-bound capacity, not occupied sum as a proved game mechanic; possible game capacity greater.",
+        "Source table permits 8 at 42–48 material skills, but V1 caps at6 at ≥32 and further clamps by result innate headroom (e.g. Orpheus Telos with Victory Cry innate means capacity≤6 in this V1 proof). No assumption of replacing innate slots at fusion. Do not extrapolate older FES/Portable mechanics.",
+        "No arbitrary three-persona or treasure formula in Reload; only supported fixed special sets. Main campaign native ordinary scope excludes Theurgy/Heart/cards/mutation and Episode Aigis.",
+        "V1 eligible selection and denominator exclude ALL native recipient skill names (including future learned). This is a stricter lower bound, not an asserted in-game restriction."
+      ],
+      "selection": "manual",
+      "source_count_model": "material_count_table_supported_but_duplicates_compatibility_not_isolated",
+      "source_threshold_notes": "Table is source-supported; source exact denominator remains distinct/noninnate or ambiguous; V1 deliberately stricter eligible actual union minus ALL native recipient skills, not only innate. Reload source has 42–48→8 (no seven threshold); runtime V1 cap6 even at ≥42 is a deliberate conservative policy before headroom clamp, not the source maximum.",
+      "source_thresholds": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          12,
+          4
+        ],
+        [
+          24,
+          5
+        ],
+        [
+          32,
+          6
+        ],
+        [
+          42,
+          8
+        ]
+      ],
+      "sources": [
+        {
+          "fact": "Main-story Reload table 2–5=1,6–8=2,9–11=3,12–23=4,24–31=5,32–41=6,42–48=8 (no 7 band). Explicitly Reload section, not FES/P3P.",
+          "url": "https://w.atwiki.jp/wiki10_persona3/pages/450.html"
+        },
+        {
+          "fact": "Reload author table compared with Japanese guide; total material count breakpoints 2,6,9,12,24,32,42, last cap8.",
+          "url": "https://aqiu384.github.io/megaten-database/p3r/combat.html"
+        },
+        {
+          "fact": "Original 2024 main-story Reload guide contains matching inherited-count table; not Episode Aigis.",
+          "url": "https://gamefaqs.gamespot.com/pc/409941-persona-3-reload/faqs/81170/fusion"
+        },
+        {
+          "fact": "Reload player discussion suggests only compatible passable skills count and result existing skills limit space; not controlled duplicate/noneligible experiment.",
+          "url": "https://www.reddit.com/r/persona3reload/comments/1h57tx8/"
+        },
+        {
+          "fact": "Contemporaneous Reload review describes manual skill choices, innate result skills and finite slots.",
+          "url": "https://www.4gamer.net/games/714/G071477/20240125028/"
+        }
+      ],
+      "thresholds": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          12,
+          4
+        ],
+        [
+          24,
+          5
+        ],
+        [
+          32,
+          6
+        ]
+      ],
+      "v1_count_policy": "distinct_eligible_known"
+    },
+    "p4": {
+      "limitations": [
+        "Use conservative distinct eligible actual union minus ALL result native skills; exact denominator beyond distinct/not-innate has conflicting reports. This may understate slots, never an exhaustive impossibility claim.",
+        "Randomized eligible subset is a possible attempt, not guaranteed selectable list or guaranteed reroll success. No skill cards in original PS2. Fusion forecast/accident/mutation not simulated.",
+        "Izanagi-no-Okami: native-only, no incoming inheritance, not registrable/material/donor. Native list 12 is schedule, not 12 simultaneous held skills. For ordinary triples actual current-level lead matters (including Arcana Burst/training); validate actual levels and blocked Emperor/Tower cell or omit edge.",
+        "V1 eligible selection and denominator exclude ALL native recipient skill names (including future learned). This is a stricter lower bound, not an asserted in-game restriction."
+      ],
+      "selection": "randomized",
+      "source_count_model": "distinct_material_skills_excluding_result_innate_supported_eligible_only_exact_ambiguous",
+      "source_threshold_notes": "Table is source-supported; source exact denominator remains distinct/noninnate or ambiguous; V1 deliberately stricter eligible actual union minus ALL native recipient skills, not only innate.",
+      "source_thresholds": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          12,
+          4
+        ],
+        [
+          24,
+          5
+        ]
+      ],
+      "sources": [
+        {
+          "fact": "Original 2008-era ATWiki lines249–271: 24 distinct material skills not overlapping result innate yields 5; same skills shared across materials or already innate lower count. 2008 comments question exact eligible-only count, retain uncertainty.",
+          "url": "https://w.atwiki.jp/persona4/pages/115.html"
+        },
+        {
+          "fact": "Contemporary original PS2 5/5 build firsthand: 24 occupied across three materials, no duplicates among materials and none overlapping result innate for five inherited. Author repeated five-slot fusions.",
+          "url": "https://sisui-arc.hatenablog.com/entry/20080917/p1"
+        },
+        {
+          "fact": "2008 PS2 official strategy guide p220 shows <=5=1,6–8=2,9–11=3,12–23=4,24+=5; total wording less specific than original player distinct experiments. Hard limit eight simultaneously held.",
+          "url": "https://www.scribd.com/document/917264708/Shin-Megami-Tensei-Persona-4-the-Official-Strategy-Guide-DoubleJump-Publishin-1st-First-Edition-PS-2008-DoubleJump-Publishing-9780979"
+        },
+        {
+          "fact": "Original PS2 firsthand randomized reroll by reselecting materials; weights/certainty not modeled.",
+          "url": "https://gamefaqs.gamespot.com/ps2/945498-shin-megami-tensei-persona-4/answers/61539-how-do-i-create-an-izanagi"
+        },
+        {
+          "fact": "Original PS2 masks and 14 native-only skill labels; particular school can be prohibited; exact probability not given.",
+          "url": "https://gamefaqs.gamespot.com/ps2/945498-shin-megami-tensei-persona-4/answers/62215-can-any-skill-be-transferred-through-fusion"
+        },
+        {
+          "fact": "Original PS2 World no incoming inheritance, no registration and no material role.",
+          "url": "https://w.atwiki.jp/kwskp4/pages/70.html"
+        }
+      ],
+      "thresholds": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          12,
+          4
+        ],
+        [
+          24,
+          5
+        ]
+      ],
+      "v1_count_policy": "distinct_eligible_known"
+    },
+    "p4g": {
+      "limitations": [
+        "Use distinct eligible actual union minus ALL result native skills and cap5 above24 as conservative verified lower-bound policy; exact duplicate behavior and larger special fusion capacity unresolved. Do not claim cap5 exhaustively in Golden.",
+        "Original Golden World can inherit, unlike PS2, but cannot register or be material/donor; no more than 8 simultaneously held, even though its native schedule lists12. Four innate skills clamp proof headroom to4.",
+        "Ordinary triples current-level lead matters; validate trained/Burst levels through direct adapter or omit edge. Cards/forecasts/accidents/mutation separate, unverified Atavaka source conflicts remain excluded by edition adapter.",
+        "V1 eligible selection and denominator exclude ALL native recipient skill names (including future learned). This is a stricter lower bound, not an asserted in-game restriction."
+      ],
+      "selection": "manual",
+      "source_count_model": "ambiguous_total_vs_distinct_or_eligible_current_material_skills",
+      "source_threshold_notes": "Table is source-supported; source exact denominator remains distinct/noninnate or ambiguous; V1 deliberately stricter eligible actual union minus ALL native recipient skills, not only innate. Golden independent table confirms 24→5, reports disagree above24; V1 cap5 at ≥24 lower bound.",
+      "source_thresholds": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          12,
+          4
+        ],
+        [
+          24,
+          5
+        ]
+      ],
+      "sources": [
+        {
+          "fact": "Original Golden guide gives current material possessed total <=5=1,6–8=2,9–11=3,12–23=4,24=5; manual selection by inheritance class. Above 24 not directly established here.",
+          "url": "https://privespa.org/p4g/manual/gousei.html"
+        },
+        {
+          "fact": "Golden player independent two full materials yield4 and three full yield5; distinguishes social-link XP.",
+          "url": "https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/answers/628772-how-does-the-number-of-skills-you-inherit-work"
+        },
+        {
+          "fact": "2023 Golden player says count unique skills; not verified controlled hardware example by us.",
+          "url": "https://steamcommunity.com/app/1113000/discussions/0/3761104682805906075/"
+        },
+        {
+          "fact": "Conflicting Golden player report: 24 held slots with only 20 unique still yields five. Source contradiction not silently resolved.",
+          "url": "https://steamcommunity.com/app/1113000/discussions/0/5312531598971121407/"
+        },
+        {
+          "fact": "Conflicting Golden discussion about possible 6 inherited in special fusion; cap5 is conservative lower bound, not proven hard maximum.",
+          "url": "https://steamcommunity.com/app/1113000/discussions/0/597410919908261373/"
+        },
+        {
+          "fact": "Golden World can inherit compatible skills; differs from original PS2 and cannot register.",
+          "url": "https://privespa.org/p4g/persona/9101.html"
+        }
+      ],
+      "thresholds": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          12,
+          4
+        ],
+        [
+          24,
+          5
+        ]
+      ],
+      "v1_count_policy": "distinct_eligible_known"
+    },
+    "p5": {
+      "limitations": [
+        "Original source wording supports occupied sum; exact controlled duplicate experiment in original not isolated from Royal evidence. Do not copy Royal alarm or traits.",
+        "Original eight treasure demons each have eight innate skill links in snapshot. Treasure material can be explicit native terminal donor if scope supports it; one-treasure recipe depends on non-treasure actual level. Re-evaluate current-level treasure direct adapter, or exclude edge if unvalidated. Network-only/card/etc no native donor excluded.",
+        "V1 eligible selection excludes ALL native recipient skills (including future level-up), not just innate; native requested skills must be acquired by explicit natural training. Source exact capacities are not necessarily exhausted."
+      ],
+      "selection": "manual",
+      "source_count_model": "total_current_occupied_material_skills",
+      "source_threshold_notes": "Original P5 SPWiki specifies 3–5→1, Omoteura 4–5→1. Royal Omoteura says ≤5→1. V1 deliberately treats occupied 1–2 as unsupported capacity0; actual snapshot legal distinct materials have at least3 innate slots combined.",
+      "source_thresholds": [
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          12,
+          4
+        ],
+        [
+          24,
+          5
+        ],
+        [
+          32,
+          6
+        ]
+      ],
+      "sources": [
+        {
+          "fact": "Original Persona 5 guide: total material learned skills 4–5=1,6–8=2,9–11=3,12–23=4,24–31=5,32–48=6; cap 8 minus result innate.",
+          "url": "https://www.omoteura.com/persona5/fusion-persona-rule.html"
+        },
+        {
+          "fact": "Original P5 confirms total possessed across all materials, 3–5 lower band and 24 occupied gives five.",
+          "url": "https://spwiki.net/persona5/wikis/272.html"
+        },
+        {
+          "fact": "2017 original P5 guide explicitly says count depends on total material skill amount.",
+          "url": "https://gamefaqs.gamespot.com/ps4/835628-persona-5/faqs/74762"
+        },
+        {
+          "fact": "2017 original P5 mechanics discussion: masks apply to guillotine, ordinary dyad max4, cards and gallows separate.",
+          "url": "https://gamefaqs.gamespot.com/boards/835628-persona-5/75476187"
+        }
+      ],
+      "thresholds": [
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          12,
+          4
+        ],
+        [
+          24,
+          5
+        ],
+        [
+          32,
+          6
+        ]
+      ],
+      "v1_count_policy": "occupied_sum"
+    },
+    "p5r": {
+      "limitations": [
+        "Exclude trait rows and all no-native-donor entries from ordinary selected skills; trait choice, Gallows, Network, cards, fusion alarm and mutation are separate.",
+        "Royal nine treasure demons with eight innate skill links can be explicit native terminal material where supported, but one-treasure rank uses non-treasure actual level; validate dynamic edge. Player Arcana Burst may change effective level.",
+        "V1 eligible selection excludes ALL native recipient skills (including future level-up), not just innate; native requested skills must be acquired by explicit natural training. Source exact capacities are not necessarily exhausted."
+      ],
+      "selection": "manual",
+      "source_count_model": "total_current_occupied_material_skills_including_duplicates_and_ineligible",
+      "source_threshold_notes": "Original P5 SPWiki specifies 3–5→1, Omoteura 4–5→1. Royal Omoteura says ≤5→1. V1 deliberately treats occupied 1–2 as unsupported capacity0; actual snapshot legal distinct materials have at least3 innate slots combined.",
+      "source_thresholds": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          12,
+          4
+        ],
+        [
+          24,
+          5
+        ],
+        [
+          32,
+          6
+        ]
+      ],
+      "sources": [
+        {
+          "fact": "Royal table 5 or fewer=1,6–8=2,9–11=3,12–23=4,24–31=5,32+=6; explicit result innate headroom; fusion alarm changes slot rule and is excluded.",
+          "url": "https://omoteura.com/persona5/the-royal/velvet-room-guillotine.html"
+        },
+        {
+          "fact": "Royal independent guide confirms possessed skill sum; unused skill cards can increase material count (cards themselves not modeled).",
+          "url": "https://game-kouryaku.info/p5royal/persona_keisyou.html"
+        },
+        {
+          "fact": "Royal firsthand guide expressly distinguishes occupied count from unique/inheritable count: copies shared across materials, incompatible or already innate skills still count toward total; they cannot be selected as duplicates in result.",
+          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2880182811"
+        },
+        {
+          "fact": "Royal Paltheos confirms total skills rather than inheritable count and capacity breakpoints.",
+          "url": "https://www.neoseeker.com/persona-5-royal/faqs/3080668-velvelt-room.html"
+        },
+        {
+          "fact": "Royal player explains treasure demons have eight occupied skills, ordinary inheritance method applies.",
+          "url": "https://gamefaqs.gamespot.com/ps4/260936-persona-5-royal/answers/621537-how-many-skills-can-you-inherit-from-treasure-demons"
+        }
+      ],
+      "thresholds": [
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          12,
+          4
+        ],
+        [
+          24,
+          5
+        ],
+        [
+          32,
+          6
+        ]
+      ],
+      "v1_count_policy": "occupied_sum"
+    }
+  },
+  "schema_version": 1,
+  "snapshot_audit": {
+    "p3": {
+      "entities": 145,
+      "innate_slot_counts": {
+        "1": 3,
+        "2": 51,
+        "3": 91
+      },
+      "native_label_count": 247,
+      "native_schedule_over_8": {},
+      "no_native_donor_skill_rows": 0,
+      "skill_rows": 247,
+      "snapshot_sha256": "7a5fd2434de2dbc1f8669c8e11df321d00233a5ec06656d64f6402cfcb77bdfc",
+      "trait_rows": 0,
+      "treasure_count": 0,
+      "treasures_with_8_innate": 0
+    },
+    "p3-fes": {
+      "entities": 169,
+      "innate_slot_counts": {
+        "0": 1,
+        "1": 3,
+        "2": 63,
+        "3": 102
+      },
+      "native_label_count": 255,
+      "native_schedule_over_8": {},
+      "no_native_donor_skill_rows": 0,
+      "skill_rows": 255,
+      "snapshot_sha256": "25cfa3fdbec2497a3c68fdf165837a1d3e613d89cfeb695071cb415e9ae75ae9",
+      "trait_rows": 0,
+      "treasure_count": 0,
+      "treasures_with_8_innate": 0
+    },
+    "p3p": {
+      "entities": 173,
+      "innate_slot_counts": {
+        "0": 1,
+        "1": 3,
+        "2": 63,
+        "3": 106
+      },
+      "native_label_count": 251,
+      "native_schedule_over_8": {},
+      "no_native_donor_skill_rows": 0,
+      "skill_rows": 251,
+      "snapshot_sha256": "738bc115cbcfb84a0714254e0d592f9a3156bd41a2a3d8ceafa2bc3b4c9ab579",
+      "trait_rows": 0,
+      "treasure_count": 0,
+      "treasures_with_8_innate": 0
+    },
+    "p3r": {
+      "entities": 194,
+      "innate_slot_counts": {
+        "1": 3,
+        "2": 24,
+        "3": 166,
+        "4": 1
+      },
+      "native_label_count": 333,
+      "native_schedule_over_8": {},
+      "no_native_donor_skill_rows": 0,
+      "skill_rows": 333,
+      "snapshot_sha256": "4fb10ad4cd91d7242050b452541df84aa551f377e1ccf00eaace84f00ac1202f",
+      "trait_rows": 0,
+      "treasure_count": 0,
+      "treasures_with_8_innate": 0
+    },
+    "p4": {
+      "entities": 187,
+      "innate_slot_counts": {
+        "2": 72,
+        "3": 114,
+        "4": 1
+      },
+      "native_label_count": 275,
+      "native_schedule_over_8": {
+        "Izanagi-no-Okami": 12
+      },
+      "no_native_donor_skill_rows": 0,
+      "skill_rows": 275,
+      "snapshot_sha256": "e1f52fe002b9306466ad26746c001a06e91dcfb7b3e31f3b20a9fee14fee5976",
+      "trait_rows": 0,
+      "treasure_count": 0,
+      "treasures_with_8_innate": 0
+    },
+    "p4g": {
+      "entities": 205,
+      "innate_slot_counts": {
+        "2": 77,
+        "3": 127,
+        "4": 1
+      },
+      "native_label_count": 277,
+      "native_schedule_over_8": {
+        "Izanagi-no-Okami": 12
+      },
+      "no_native_donor_skill_rows": 0,
+      "skill_rows": 277,
+      "snapshot_sha256": "513ae232c42f62c367fff1ca3abcc00436071abbfbf78027a940fd153960736d",
+      "trait_rows": 0,
+      "treasure_count": 0,
+      "treasures_with_8_innate": 0
+    },
+    "p5": {
+      "entities": 210,
+      "innate_slot_counts": {
+        "1": 1,
+        "2": 35,
+        "3": 163,
+        "4": 3,
+        "8": 8
+      },
+      "native_label_count": 340,
+      "native_schedule_over_8": {},
+      "no_native_donor_skill_rows": 18,
+      "skill_rows": 358,
+      "snapshot_sha256": "f74068ada79d34e26ec5580a9d8a0e7e64c1a200d8d1b5aecce5785be8eab4a8",
+      "trait_rows": 0,
+      "treasure_count": 8,
+      "treasures_with_8_innate": 8
+    },
+    "p5r": {
+      "entities": 232,
+      "innate_slot_counts": {
+        "1": 1,
+        "2": 35,
+        "3": 182,
+        "4": 5,
+        "8": 9
+      },
+      "native_label_count": 356,
+      "native_schedule_over_8": {},
+      "no_native_donor_skill_rows": 169,
+      "skill_rows": 525,
+      "snapshot_sha256": "b8987be2a4bef769bc68f12d9e8fd1e5df5f5735bafeb85d62ead25f9eab6982",
+      "trait_rows": 90,
+      "treasure_count": 9,
+      "treasures_with_8_innate": 9
+    }
+  },
+  "source_route_controls": [
+    {
+      "edition": "p5",
+      "skill": "Frei",
+      "source_url": "https://twinfinite.net/guides/persona-5-shiisaa-how-get/",
+      "steps": [
+        {
+          "ingredients": [
+            "Jack Frost",
+            "Makami"
+          ],
+          "inherit_from": "Makami",
+          "learned_level": 0,
+          "native_donor": "Makami",
+          "result": "Shiisaa"
+        }
+      ],
+      "verification": "Actual VanillaFusion direct recipe checked in memory; native map confirmed. Source example, not in-game test."
+    },
+    {
+      "edition": "p5r",
+      "skill": "Frei",
+      "source_url": "https://p5rguide.neocities.org/strength",
+      "steps": [
+        {
+          "ingredients": [
+            "Suzaku",
+            "Berith"
+          ],
+          "inherit_from": "Suzaku",
+          "learned_level": 0,
+          "native_donor": "Suzaku",
+          "result": "Ame-no-Uzume"
+        }
+      ],
+      "verification": "Actual RoyalFusion direct recipe checked; native map confirmed."
+    },
+    {
+      "edition": "p5r",
+      "skill": "Dekaja",
+      "source_url": "https://p5rguide.neocities.org/strength",
+      "steps": [
+        {
+          "from_base_level": 25,
+          "native_gain": "Dekaja",
+          "to_level": 28,
+          "train": "Anzu"
+        },
+        {
+          "ingredients": [
+            "Kodama",
+            "Sudama",
+            "Anzu"
+          ],
+          "inherit_from": "Anzu",
+          "result": "Neko Shogun"
+        }
+      ],
+      "verification": "Actual RoyalFusion fixed recipe and positive native level28 confirmed. Strength unlock assumed, no player save read."
+    },
+    {
+      "edition": "p3r",
+      "skill": "Matarukaja",
+      "source_url": "https://www.siliconera.com/how-to-fuse-titania-with-matarukaja-in-persona-3-reload/",
+      "steps": [
+        {
+          "ingredients": [
+            "Jack Frost",
+            "Jack-o'-Lantern",
+            "King Frost"
+          ],
+          "learned_level": 0,
+          "native_gain": "Matarukaja",
+          "result": "Black Frost"
+        },
+        {
+          "ingredients": [
+            "Black Frost",
+            "Throne"
+          ],
+          "inherit_from": "Black Frost",
+          "result": "Titania"
+        }
+      ],
+      "verification": "Actual ReloadFusion both recipes checked with all DLC. Black Frost plus Dominion instead yields DLC Hecate in project policy, do not claim that alternative Titania route."
+    },
+    {
+      "edition": "p3r",
+      "skill": "Matarukaja",
+      "source_url": "https://gamefaqs.gamespot.com/pc/409941-persona-3-reload/faqs/81170/elizabeth-requests",
+      "steps": [
+        {
+          "from_base_level": 45,
+          "native_gain": "Matarukaja",
+          "to_level": 47,
+          "train": "Shiki-Ouji"
+        },
+        {
+          "ingredients": [
+            "Shiki-Ouji",
+            "Kurama Tengu"
+          ],
+          "inherit_from": "Shiki-Ouji",
+          "result": "Titania"
+        }
+      ],
+      "verification": "Actual ReloadFusion direct all-DLC recipe and natural donor level47 confirmed."
+    },
+    {
+      "edition": "p4",
+      "skill": "Auto-Sukukaja",
+      "source_url": "https://persona4.wikidot.com/margaret",
+      "steps": [
+        {
+          "from_base_level": 15,
+          "native_gain": "Auto-Sukukaja",
+          "to_level": 20,
+          "train": "Anzu"
+        },
+        {
+          "ingredients": [
+            "Anzu",
+            "Apsaras"
+          ],
+          "inherit_from": "Anzu",
+          "result": "Jack Frost"
+        },
+        {
+          "ingredients": [
+            "Jack Frost",
+            "Pyro Jack",
+            "King Frost",
+            "Pixie",
+            "Ghoul"
+          ],
+          "inherit_from": "Jack Frost",
+          "result": "Black Frost"
+        }
+      ],
+      "verification": "Actual snapshot base chart/levels reproduce normal Anzu+Apsaras pair (Sylph also works) and exact Black Frost fixed set. Original native learned level20 checked. PS2 randomized only, Golden manual; use concrete retained held set; not own in-game run."
+    },
+    {
+      "edition": "p4g",
+      "skill": "Auto-Sukukaja",
+      "source_url": "https://www.rpgsite.net/feature/9837-persona-4-golden-fusion-solutions-for-the-empress-social-link-margaret",
+      "steps": [
+        {
+          "from_base_level": 15,
+          "native_gain": "Auto-Sukukaja",
+          "to_level": 20,
+          "train": "Anzu"
+        },
+        {
+          "ingredients": [
+            "Anzu",
+            "Apsaras"
+          ],
+          "inherit_from": "Anzu",
+          "result": "Jack Frost"
+        },
+        {
+          "ingredients": [
+            "Jack Frost",
+            "Pyro Jack",
+            "King Frost",
+            "Pixie",
+            "Ghoul"
+          ],
+          "inherit_from": "Jack Frost",
+          "result": "Black Frost"
+        }
+      ],
+      "verification": "Actual snapshot base chart/levels reproduce normal Anzu+Apsaras pair (Sylph also works) and exact Black Frost fixed set. Original native learned level20 checked. PS2 randomized only, Golden manual; use concrete retained held set; not own in-game run."
+    },
+    {
+      "edition": "p3",
+      "skill": "Dia",
+      "source_url": "https://gamefaqs.gamespot.com/boards/932312-shin-megami-tensei-persona-3/41921132",
+      "steps": [
+        {
+          "ingredients": [
+            "Pixie",
+            "Unicorn"
+          ],
+          "inherit_from": "Pixie",
+          "learned_level": 0,
+          "native_donor": "Pixie",
+          "result": "Jack Frost"
+        }
+      ],
+      "verification": "Original PS2 concrete source recipe, selected snapshot base chart/threshold and retained native donor level and recipient eligibility independently checked. Random inheritance only, not guaranteed game result or own hardware check."
+    },
+    {
+      "edition": "p3",
+      "skill": "Tarukaja",
+      "source_url": "https://gamefaqs.gamespot.com/ps2/932312-shin-megami-tensei-persona-3/answers/259862-how-to-fuse-valkyrie-with-tarukaja",
+      "steps": [
+        {
+          "ingredients": [
+            "Forneus",
+            "Yomotsu Shikome"
+          ],
+          "inherit_from": "Forneus",
+          "learned_level": 0,
+          "native_donor": "Forneus",
+          "result": "Valkyrie"
+        }
+      ],
+      "verification": "Original PS2 concrete source recipe, selected snapshot base chart/threshold and retained native donor level and recipient eligibility independently checked. Random inheritance only, not guaranteed game result or own hardware check."
+    },
+    {
+      "edition": "p3",
+      "skill": "Dodge Slash",
+      "source_url": "https://gamefaqs.gamespot.com/ps2/932312-shin-megami-tensei-persona-3/faqs/50034",
+      "steps": [
+        {
+          "from_base_level": 21,
+          "native_gain": "Dodge Slash",
+          "to_level": 24,
+          "train": "Titan"
+        },
+        {
+          "ingredients": [
+            "Titan",
+            "Ose"
+          ],
+          "inherit_from": "Titan",
+          "result": "Orthrus"
+        }
+      ],
+      "verification": "Original PS2 concrete source recipe, selected snapshot base chart/threshold and retained native donor level and recipient eligibility independently checked. Random inheritance only, not guaranteed game result or own hardware check."
+    },
+    {
+      "edition": "p3-fes",
+      "skill": "Dia",
+      "source_url": "https://gamefaqs.gamespot.com/ps2/937269-shin-megami-tensei-persona-3-fes/faqs/52870",
+      "steps": [
+        {
+          "ingredients": [
+            "Pixie",
+            "Unicorn"
+          ],
+          "inherit_from": "Pixie",
+          "learned_level": 0,
+          "native_donor": "Pixie",
+          "result": "Jack Frost"
+        }
+      ],
+      "verification": "Original own-edition source route, actual edition adapter forward recipe, native level0 and receiver ordinary eligibility checked. Random inheritance only, not guaranteed game outcome or own hardware check."
+    },
+    {
+      "edition": "p3-fes",
+      "skill": "Tarukaja",
+      "source_url": "https://gamefaqs.gamespot.com/ps2/937269-shin-megami-tensei-persona-3-fes/answers/59509-how-do-i-solve-8-for-elizabeth",
+      "steps": [
+        {
+          "ingredients": [
+            "Forneus",
+            "Yomotsu Shikome"
+          ],
+          "inherit_from": "Forneus",
+          "learned_level": 0,
+          "native_donor": "Forneus",
+          "result": "Valkyrie"
+        }
+      ],
+      "verification": "Original own-edition source route, actual edition adapter forward recipe, native level0 and receiver ordinary eligibility checked. Random inheritance only, not guaranteed game outcome or own hardware check."
+    },
+    {
+      "edition": "p3p",
+      "skill": "Dia",
+      "source_url": "https://gamefaqs.gamespot.com/psp/971508-shin-megami-tensei-persona-3-portable/faqs/60516",
+      "steps": [
+        {
+          "ingredients": [
+            "Pixie",
+            "Unicorn"
+          ],
+          "inherit_from": "Pixie",
+          "learned_level": 0,
+          "native_donor": "Pixie",
+          "result": "Jack Frost"
+        }
+      ],
+      "verification": "Original own-edition source route, actual edition adapter forward recipe, native level0 and receiver ordinary eligibility checked. Random inheritance only, not guaranteed game outcome or own hardware check."
+    },
+    {
+      "edition": "p3p",
+      "skill": "Tarukaja",
+      "source_url": "https://gamefaqs.gamespot.com/psp/971508-shin-megami-tensei-persona-3-portable/answers/216503-how-do-i-fuse-valkyrie-with-tarukaja-skill",
+      "steps": [
+        {
+          "ingredients": [
+            "Forneus",
+            "Yomotsu Shikome"
+          ],
+          "inherit_from": "Forneus",
+          "learned_level": 0,
+          "native_donor": "Forneus",
+          "result": "Valkyrie"
+        }
+      ],
+      "verification": "Original own-edition source route, actual edition adapter forward recipe, native level0 and receiver ordinary eligibility checked. Random inheritance only, not guaranteed game outcome or own hardware check."
+    }
+  ],
+  "status": "Source evidence and conservative planner policy; not in-game verification or runtime configuration"
+}

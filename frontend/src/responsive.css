@@ -1,0 +1,109 @@
+@layer components {
+  @media (min-width:881px) { .dossier .back-index { display:none; } }
+  @media (max-width:1320px) {
+    .masthead .header-inner { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:0 18px; padding-top:6px; }
+    .masthead .brand, .masthead .game { justify-self:start; }
+    .masthead .account-controls { grid-column:3; grid-row:1; justify-self:end; }
+    .masthead nav { grid-row:2; grid-column:1/-1; display:flex; justify-content:space-between; margin:4px 0 0; gap:6px; }
+    .masthead .nav-item { min-height:44px; }
+    .app { --top:108px; }
+    .compendium { grid-template-columns:minmax(265px,30fr) minmax(0,70fr); }
+    .dossier .poster-ctas, .dossier .trait-strip { flex-wrap:wrap; }
+    .dossier .trait-strip { column-gap:16px; }
+    .sheet .affinities dl { --affinity-limit:var(--affinity-compact,5); }
+    .dossier .attributes { gap:18px; }
+  }
+  @media (max-width:880px) {
+    .app { --gutter:clamp(12px,3vw,24px); --space:18px; }
+    .compendium { display:block; }
+    .compendium .index { position:static; max-height:none; }
+    .compendium:not(.show-detail) .dossier, .compendium.show-detail .index { display:none; }
+    .compendium.show-detail .back-index { display:inline-flex; min-height:44px; padding-inline:12px; }
+    .compendium .index-rows { max-height:70dvh; }
+    .work-columns { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+    .tool-head .choice { min-width:0; }
+    .collection .index-top { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+    .collection .index-top .filter-extra { grid-column:1/-1; }
+  }
+  @media (max-width:650px) {
+    .app { --gutter:12px; --space:14px; }
+    .app .header-inner { grid-template-columns:auto minmax(0,1fr) auto; gap:0 6px; }
+    .masthead .brand > span { display:none; }
+    .masthead .brand img { width:34px; }
+    .masthead .brand, .masthead .account, .masthead .square { min-width:44px; min-height:44px; }
+    .masthead .game { max-width:100%; min-height:44px; padding-inline:8px; gap:4px; }
+    .masthead .account-controls { gap:2px; }
+    .masthead .account { padding-inline:8px; }
+    .masthead .account span { display:none; }
+    .masthead nav { display:flex; flex-wrap:wrap; width:100%; margin-inline:0; gap:0; justify-content:center; }
+    .masthead .nav-item {
+      flex:1 1 min-content; min-width:min-content; height:auto; flex-direction:column; gap:3px;
+      white-space:normal; overflow-wrap:normal; word-break:normal; hyphens:none; text-wrap:balance;
+      font-size:.8rem; line-height:1.1; padding:6px 3px; text-align:center;
+    }
+    .app .tool-head { align-items:flex-start; gap:8px; }
+    .tool-head h1 { flex-basis:100%; }
+    .tool-head .choice { flex:1 1 11rem; }
+    .work-columns { display:block; }
+    .work-columns > section:first-child { padding-right:0; }
+    .work-columns > section + section { padding-left:0; border-left:0; border-top:1px solid var(--line); }
+    .work-columns .ingredient { gap:6px; }
+    .work-columns .ingredient .number, .work-columns .ingredient .portrait { width:36px; }
+    .recipe-list, .skill-list { max-height:55dvh; }
+    .dossier .poster { min-height:225px; }
+    .dossier .poster-text { margin:24px 0 20px 12px; max-width:59%; }
+    .dossier .poster-meta { gap:4px; font-size:.94rem; }
+    .dossier .poster-meta .level { margin-right:0; padding-inline:9px; font-size:1.1rem; }
+    .dossier .poster h1 { font-size:clamp(2.7rem,12cqw,4rem); margin-block:8px 12px; }
+    .dossier .poster h1.medium { font-size:clamp(2.25rem,8.5cqw,3rem); }
+    .dossier .poster h1.long { font-size:clamp(1.9rem,7.8cqw,2.7rem); }
+    .dossier .poster-ctas { gap:4px; }
+    .dossier .poster-ctas .button { min-height:44px; padding:6px 9px; font-size:.875rem; }
+    .dossier .poster-actions { right:6px; top:6px; gap:4px; }
+    .dossier .poster .portrait.big { right:4%; }
+    .dossier .trait-strip { gap:0 12px; }
+    .dossier .trait-strip > * { min-height:44px; }
+    .dossier .attributes { grid-template-columns:minmax(0,1fr); gap:18px; }
+    .collection .index-top { grid-template-columns:minmax(0,1fr); }
+    .collection .row-name { grid-template-columns:1fr; }
+    .app :is(.button,.text-button,.square,.sort-bar .choice,.skills > button,.check-label) { min-height:44px; }
+    .app .square { min-width:44px; }
+    .app .pin-dock { right:10px; }
+  }
+}
+
+
+@layer components {
+  @media (min-width:1321px) and (max-width:1480px) {
+    .app[lang="ru"] .masthead .header-inner { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:0 18px; padding-top:6px; }
+    .app[lang="ru"] .masthead nav { grid-row:2; grid-column:1/-1; justify-content:space-between; margin:4px 0 0; gap:6px; }
+    .app[lang="ru"] .masthead .account-controls { grid-column:3; grid-row:1; justify-self:end; }
+    .app[lang="ru"] .masthead .brand, .app[lang="ru"] .masthead .game { justify-self:start; }
+    .app[lang="ru"] { --top:108px; }
+  }
+  @media (max-width:650px) {
+    .masthead .language-control { min-height:44px; min-width:44px; padding-inline:5px; gap:3px; }
+    .masthead .language-control svg { width:14px; }
+    .app:not([lang="en"]) .index-heading { flex-wrap:wrap; gap:5px; }
+    .app:is([data-game="p5"],[data-game="p5r"]) .dossier .poster-text { max-width:55%; }
+    .app:is([data-game="p5"],[data-game="p5r"]) .dossier .poster .portrait:is(.p5-paper-mark,.p5r-royal-mark).big { width:34%; right:5%; }
+    .app[data-game="p5"] .dossier .poster .portrait.p5-paper-mark.big { width:min(34%,200px); }
+    .app[data-game="p5s"] .dossier .poster-text { max-width:55%; }
+    .app[data-game="p5s"] .dossier .poster .portrait.strikers-atlas-mark.big { width:34%; right:5%; }
+    .app:is([data-game="p1-ps1"],[data-game="p1-psp"]) .dossier .poster-text { max-width:55%; }
+    .app:is([data-game="p1-ps1"],[data-game="p1-psp"]) .dossier .poster .portrait:is(.ps1-grid-mark,.psp-album-mark).big { width:34%; right:5%; }
+    .app:is([data-game="p2-is"],[data-game="p2-ep"]) .dossier .poster-text { max-width:55%; }
+    .app:is([data-game="p2-is"],[data-game="p2-ep"]) .dossier .poster .portrait:is(.is-news-mark,.ep-archive-mark).big { width:34%; right:5%; }
+    .app:is([data-game="p3-fes"],[data-game="p3p"]) .dossier .poster-text { max-width:55%; }
+    .app:is([data-game="p3-fes"],[data-game="p3p"]) .dossier .poster .portrait:is(.fes-book-mark,.portable-map-mark).big { width:34%; right:5%; }
+    .app[data-game="p3"] .dossier .poster-text { max-width:55%; }
+    .app[data-game="p3"] .dossier .poster .portrait.p3-dial-mark.big { width:34%; right:5%; }
+    .app[data-game="p4g"] .dossier .poster-text { max-width:55%; }
+    .app[data-game="p4g"] .dossier .poster .portrait.golden-mark.big { width:34%; right:5%; }
+    .app[data-game="p4"] .dossier .poster-text { max-width:55%; }
+    .app[data-game="p4"] .dossier .poster .portrait.p4-screen-mark.big { width:34%; right:5%; }
+    .app[lang="ja"] .dossier .poster h1 { font-size:clamp(2rem,9cqw,2.9rem); }
+    .app[lang="ja"] .dossier .poster h1.medium, .app[lang="ja"] .dossier .poster h1.long { font-size:clamp(1.55rem,7cqw,2.4rem); }
+    .app:not([lang="en"]) .vc-actions .button { white-space:normal; overflow-wrap:anywhere; min-width:0; }
+  }
+}

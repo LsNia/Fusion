@@ -1,0 +1,193 @@
+@import 'tailwindcss';
+@import './catalog.css';
+@import './tools.css';
+@import './responsive.css';
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    font: 500 16px/1.5 Barlow, sans-serif;
+    background: #111114;
+    color: #faf8ef;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    --red: #d6082d;
+    --bright: #ff385b;
+    --ink: #111114;
+    --paper: #faf8ef;
+    --plate: #222227;
+    --sheet: #19191d;
+    --quiet: #bdbcc3;
+    --muted: #a4a4b0;
+    --line: #39393f;
+    --gold: #ffd361;
+    --heading: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+    --gutter: clamp(20px, 3.6vw, 68px);
+    --top: 76px;
+    --space: clamp(20px, 2.2vw, 34px);
+  }
+  * { box-sizing: border-box; scrollbar-color: #505057 transparent; scrollbar-width: thin; }
+  body { min-width: 320px; margin: 0; }
+  body:has(dialog[open]) { overflow: hidden; }
+  button, a, input, select { font: inherit; }
+  button, select, input[type="checkbox"], input[type="range"] { cursor: pointer; touch-action: manipulation; }
+  button, a, input, select { transition: color .14s, background-color .14s, border-color .14s, box-shadow .14s; }
+  button:disabled, fieldset:disabled button, fieldset:disabled select, input:disabled { opacity: .5; cursor: not-allowed; }
+  svg { flex-shrink: 0; }
+  main:focus { outline: none; }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
+  input, select { min-width: 0; border-radius: 3px; }
+  input:not([type=checkbox],[type=range],[type=search]), select {
+    display: block; min-height: 44px; margin-top: 6px; background: var(--ink);
+    width: 100%; padding: 8px 12px; color: var(--paper); border: 1px solid #47474f;
+  }
+  input[type=checkbox], input[type=range], progress { accent-color: var(--red); }
+  input[type=checkbox] { width: 19px; height: 19px; }
+  input[type=range] { width: 100%; height: 30px; }
+  label { font-weight: 600; }
+  label small { color: var(--quiet); font-weight: 500; display: block; margin-top: 4px; }
+  ::selection { background: var(--gold); color: var(--ink); }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+  }
+}
+
+@layer components {
+  .app { min-height: 100svh; color: var(--paper); background: var(--ink); }
+  .frame { width: min(calc(100% - var(--gutter) * 2), 1440px); margin-inline: auto; }
+  main.frame { padding-block: var(--space) 90px; }
+  .skip { position: fixed; left: 16px; top: -100px; padding: 12px 20px; background: var(--paper); color: var(--ink); z-index: 20; }
+  .skip:focus { top: 16px; }
+  .display, .subhead, .section-heading h2, .sheet footer h2 {
+    font: italic 800 2.125rem/1.05 var(--heading); text-transform: uppercase; letter-spacing: -.012em;
+  }
+  .subhead, .section-heading h2, .sheet footer h2 { font-size: 1.55rem; }
+  .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 34px; margin-bottom: 12px; }
+  .section-heading h2, .sheet footer h2 { display: flex; align-items: center; gap: 9px; }
+  .section-heading h2:before, .sheet footer h2:before {
+    content: ''; display: inline-block; width: 5px; height: .77em; margin-left: 2px; transform: skewX(-14deg); background: var(--bright);
+  }
+  .muted, .empty, .count { color: var(--quiet); }
+  .section-heading .muted, .section-heading .text-button, .sheet footer .text-button { font-size: .875rem; }
+  .muted { line-height: 1.45; }
+  .empty { display: flex; flex-direction: column; gap: 16px; align-items: center; justify-content: center; padding: 48px 20px; text-align: center; }
+  .button, .square, .text-button, .game, .account, .nav-item, .pin-dock, .brand {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; line-height: 1.1;
+    color: var(--paper); font-weight: 600; min-height: 42px; white-space: nowrap;
+  }
+  .square { width: 42px; flex: 0 0 42px; border-radius: 3px; }
+  .button { border: 1px solid #515159; padding: 11px 18px; border-radius: 3px; background: var(--plate); font-weight: 700; }
+  .square:hover:not(:disabled), .button:hover:not(:disabled), .game:hover, .account:hover { background-color: #36363f; color: var(--paper); }
+  .button.primary, .filter-button.active { background: var(--red); color: var(--paper); border-color: var(--red); }
+  .button.primary:hover:not(:disabled), .filter-button.active:hover { background-color: #b50e2d; }
+  .button.paper { color: var(--ink); background: var(--paper); border-color: var(--paper); }
+  .button.black { background: var(--ink); border-color: var(--ink); }
+  .button.paper:hover:not(:disabled), .button.black:hover:not(:disabled) { color: var(--ink); background-color: var(--gold); border-color: var(--gold); }
+  .text-button { min-height: 34px; color: var(--quiet); }
+  .text-button:hover, .text-button[aria-expanded=true] { color: var(--paper); text-decoration: underline; text-underline-offset: 3px; }
+  .error { padding: 10px 12px; border-left: 3px solid #ff5472; background: #3a1c24; color: #ffd8dc; }
+  .form { display: grid; gap: 16px; min-width: 0; }
+  .check-label { display: flex; gap: 12px; align-items: center; min-height: 36px; cursor: pointer; }
+  .search, .choice { display: flex; align-items: center; min-height: 44px; position: relative; min-width: 0; }
+  .search { gap: 10px; padding: 0 12px; background: var(--plate); border: 1px solid #45454e; border-radius: 3px; color: var(--quiet); }
+  .search:focus-within { outline: 2px solid var(--gold); outline-offset: -2px; }
+  .search input { width: 100%; flex: 1; background: transparent; color: var(--paper); font-size: 1rem; font-weight: 500; outline: none; }
+  .search ::placeholder { color: var(--muted); opacity: 1; }
+  .search kbd { min-width: 20px; height: 22px; text-align: center; font: 500 .85rem/20px Barlow, sans-serif; border-radius: 3px; border: 1px solid #53535a; }
+  .choice select { margin: 0; min-height: inherit; appearance: none; text-overflow: ellipsis; padding-right: 32px; font-weight: 600; }
+  .choice select:hover { border-color: var(--quiet); }
+  .choice svg { position: absolute; pointer-events: none; color: var(--quiet); }
+  .choice svg:first-child { left: 11px; }
+  .choice svg:last-child { right: 10px; }
+  .choice svg + select { padding-left: 34px; }
+  .masthead { border-bottom: 1px solid var(--line); background: #151518; }
+  .header-inner, .header-inner nav, .account-controls { display: flex; align-items: center; }
+  .header-inner { min-height: var(--top); gap: clamp(16px, 2vw, 40px); }
+  .brand { gap: 7px; text-align: left; }
+  .brand > span { display: flex; flex-direction: column; font: italic 900 1.9rem/.84 var(--heading); text-transform: uppercase; }
+  .brand small { font-weight: 800; font-size: .936rem; letter-spacing: .025em; }
+  .game {
+    padding: 0 13px; gap: 14px; font-weight: 600; font-size: .96rem; border: 1px solid #424249;
+    background: var(--plate); border-radius: 3px; min-width: 0;
+  }
+  .game span, .account span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px; }
+  .header-inner nav { margin-inline: auto; align-self: stretch; gap: clamp(12px, 1.65vw, 28px); }
+  .nav-item { height: 100%; color: var(--quiet); font-size: 1rem; position: relative; }
+  .nav-item[aria-current], .nav-item:hover { color: var(--paper); }
+  .nav-item[aria-current] svg { color: var(--bright); }
+  .nav-item[aria-current]::after {
+    content: ''; height: 4px; background: var(--red); position: absolute; bottom: -1px; left: 0; width: 100%; transform: skewX(-20deg);
+  }
+  .account-controls { gap: 10px; }
+  .account-controls .square { color: var(--quiet); }
+  .account { padding-inline: 14px; border: 1px solid #505059; font-size: .963rem; border-radius: 3px; }
+  .account span { max-width: 90px; }
+  .pin-dock {
+    position: fixed; z-index: 5; right: var(--gutter); bottom: max(14px, env(safe-area-inset-bottom));
+    min-height: 46px; gap: 10px; padding: 0 17px; color: var(--paper); background: var(--plate);
+    border: 1px solid #55555e; font-weight: 700; border-radius: 3px; box-shadow: 0 6px 16px #0007;
+  }
+  .pin-dock b { color: var(--paper); background: var(--red); min-width: 22px; min-height: 22px; font-size: .85rem; line-height: 22px; text-align: center; border-radius: 2px; }
+  .pin-dock:hover { border-color: var(--paper); }
+  .notice {
+    position: fixed; z-index: 6; left: 50%; transform: translateX(-50%); bottom: 20px;
+    display: flex; align-items: center; padding-left: 18px; gap: 12px;
+    background: var(--paper); color: var(--ink); font-weight: 600; width: max-content;
+    border-radius: 3px; box-shadow: 0 4px 12px #0006; max-width: min(94vw, 580px);
+  }
+  .notice .square { color: inherit; }
+}
+
+
+@layer components {
+  /* Locale-only typography. Keep the existing artwork and theme tokens; use
+     installed system fonts for Cyrillic and CJK instead of remote fonts. */
+  .app[lang="ru"] { font-family:"Segoe UI",system-ui,Arial,sans-serif; --heading:"Segoe UI",system-ui,Arial,sans-serif; }
+  .app[lang="ja"] { font-family:"Yu Gothic UI",Meiryo,"Noto Sans CJK JP","Segoe UI",sans-serif; --heading:"Yu Gothic UI",Meiryo,"Noto Sans CJK JP",sans-serif; }
+  .app[lang="ko"] { font-family:"Malgun Gothic","Noto Sans CJK KR","Segoe UI",sans-serif; --heading:"Malgun Gothic","Noto Sans CJK KR",sans-serif; }
+  .app:is([lang="ja"],[lang="ko"]) :is(.display,.subhead,.section-heading h2,.sheet footer h2,.poster h1,.vc-inspector h2,.vc-inspector h3) {
+    font-style:normal; text-transform:none; letter-spacing:0;
+  }
+  .app[lang="ja"] .poster h1 { font-size:clamp(2.55rem,7.5cqw,5.5rem); }
+  .app[lang="ja"] .poster h1.medium { font-size:clamp(2rem,6cqw,4rem); }
+  .app[lang="ja"] .poster h1.long { font-size:clamp(1.75rem,5cqw,3rem); }
+  .app:not([lang="en"]) :is(.button,.text-button) { white-space:normal; text-align:center; overflow-wrap:anywhere; min-width:0; }
+  .app:not([lang="en"]) .poster-meta { flex-wrap:wrap; }
+  .language-control { display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:42px;
+    color:var(--paper); border:1px solid #47474f; border-radius:3px; padding-inline:8px; font-size:.88rem; font-weight:700; white-space:nowrap; }
+  .language-control:hover:not(:disabled) { background:var(--plate); border-color:var(--quiet); }
+  .language-options { display:grid; }
+  .language-option { display:flex; align-items:center; gap:10px; min-height:48px; padding:8px 12px;
+    text-align:left; border-bottom:1px solid var(--line); font-family:"Segoe UI","Yu Gothic UI","Malgun Gothic",Meiryo,sans-serif; }
+  .language-option strong { flex:1; }
+  .language-option span { color:var(--quiet); font-size:.875rem; }
+  .language-option[aria-pressed=true] { border-left:3px solid var(--red); background:var(--plate); }
+  .language-option[aria-pressed=true] svg { color:var(--gold); }
+  .language-option:hover:not(:disabled) { background:var(--plate); }
+  .source-language { font-size:.875rem; line-height:1.4; color:var(--quiet); }
+  .canonical-name { font-family:Barlow,"Segoe UI",sans-serif; color:inherit; font-size:.9em; overflow-wrap:anywhere; }
+  .dialog-content h2, .index-heading .display { min-width:0; overflow-wrap:anywhere; }
+}
+
+
+@layer components {
+  .source-disclosure { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 16px;
+    margin:0 0 16px; padding-bottom:8px; border-bottom:1px solid var(--line); color:var(--quiet); font-size:.875rem; line-height:1.4; }
+  .source-disclosure p { display:flex; align-items:flex-start; gap:8px; flex:1 1 260px; margin:0; }
+  .source-disclosure p svg { flex:none; margin-top:2px; }
+  .source-disclosure .text-button { margin-left:auto; min-width:0; }
+  .provenance-detail { color:var(--paper); margin-block:10px 6px; }
+  .provenance-group { margin:20px 0 2px; color:var(--paper); font-weight:700; font-size:1.05rem; }
+}
+
+
+/* Russian UI uses one normal-width system face for both scripts. Keep the
+   canonical wordmark and each game's artwork, palette and poster geometry. */
+.app[lang="ru"] :is(.display,.subhead,.section-heading h2,.sheet footer h2,.poster h1,.vc-inspector h2,.vc-inspector h3) {
+  font-family:var(--heading); font-style:normal; font-weight:700;
+  text-transform:none; letter-spacing:0; line-height:1.15;
+}
+.app[lang="ru"] .poster h1 { line-height:1.06; }
+.app[lang="ru"] .poster-meta .level { font-family:var(--heading); font-style:normal; font-weight:700; }
+.app[lang="ru"] .brand > span { font-family:"Barlow Condensed","Arial Narrow",sans-serif; }
+.app[lang="ru"] :is(.canonical-name,.vc-canonical,.search kbd) { font-family:inherit; }

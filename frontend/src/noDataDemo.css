@@ -1,0 +1,20 @@
+@layer components {
+  .no-data-demo { max-width: 62rem; margin-inline: auto; display: grid; gap: 14px; justify-items: start; padding: var(--space); background: var(--sheet); border-left: 4px solid var(--red); }
+  .no-data-demo p { min-width: 0; overflow-wrap: normal; }
+  .no-data-demo code { display: block; max-width: 100%; margin-top: 6px; padding: 8px; background: var(--ink); font-size: .88rem; overflow-wrap: anywhere; }
+  .no-data-demo > div { max-width: 100%; min-width: 0; }
+  .synthetic-demo { width: 100%; min-width: 0; display: grid; gap: 14px; border-top: 1px solid var(--line); padding-top: 14px; }
+  .synthetic-disclaimer { padding: 12px; background: var(--plate); border-left: 3px solid var(--gold); }
+  .synthetic-demo summary { cursor: pointer; min-height: 36px; }
+  .demo-tools { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 20rem),1fr)); gap: 16px; }
+  .demo-tool { display: grid; align-content: start; gap: 12px; padding: 12px; border: 1px solid var(--line); min-width: 0; }
+  .demo-tool select { width: 100%; }
+  .demo-tool .button { min-height: 44px; }
+  .demo-owned { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 8rem),1fr)); gap: 4px 8px; }
+  .demo-owned label { display: flex; align-items: center; gap: 7px; min-height: 36px; }
+  .demo-owned input { flex: 0 0 auto; }
+  .demo-fuse-result, .demo-plan-result { padding: 10px; background: var(--plate); border-left: 3px solid var(--gold); }
+  .demo-steps { list-style-position: outside; margin: 6px 0 0 1.4em; display: grid; gap: 4px; }
+  ul.demo-steps { list-style-type: disc; }
+  ol.demo-steps { list-style-type: decimal; }
+}

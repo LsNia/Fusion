@@ -1,0 +1,194 @@
+@layer components {
+  /* Royal's workbench: inputs and results on the left, its reference index on the right. */
+  .tool-head { display:flex; flex-wrap:wrap; align-items:center; gap:12px 20px; margin-bottom:18px; }
+  .tool-head h1 { margin-right:auto; }
+  .tool-head .choice { max-width:100%; min-width:min(16rem,100%); }
+  .work-columns { display:grid; grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr); border-block:1px solid var(--line); }
+  .work-columns > section { min-width:0; padding:var(--space) 0; }
+  .work-columns > section:first-child { padding-right:var(--space); }
+  .work-columns > section + section { padding-left:var(--space); border-left:1px solid var(--line); }
+  .work-columns .subhead { margin-bottom:16px; }
+  .ingredient, .identity, .recipe-list button, .skill-list > div, .choose-skill,
+  .loadout > div, .loadout button, .library-item, .tabs, .confirmation { display:flex; align-items:center; gap:10px; }
+  .ingredient > .choice, .identity strong, .recipe-list button > span, .choose-skill span,
+  .library-item .entry-name, .loadout button:first-child { flex:1; min-width:0; overflow-wrap:anywhere; }
+  .ingredient .number { width:49px; text-align:center; font:italic 800 2rem/1 var(--heading); color:var(--quiet); }
+  .outcome, .compare, .planner .stats, .planner .affinities, .planner .identity { margin-top:24px; }
+  .outcome, .compare { border-top:2px solid var(--red); padding-top:16px; }
+  .identity { width:100%; text-align:left; }
+  .recipe-list, .skill-list { margin-top:12px; max-height:min(65dvh,40rem); overflow:auto; overscroll-behavior:contain; }
+  .recipe-list button, .skill-list > div, .loadout > div, .series button, .library-item { border-bottom:1px solid var(--line); }
+  .recipe-list button, .choose-skill, .loadout button:first-child { width:100%; min-height:44px; padding:8px 6px; text-align:left; }
+  .recipe-list button small, .identity small, .choose-skill small, .entry-name small {
+    display:block; font-size:.875rem; line-height:1.35; color:var(--quiet); font-weight:500;
+  }
+  .choose-skill { flex:1; min-width:0; }
+  .choose-skill[aria-pressed=true] { border-left:3px solid var(--red); }
+  .choose-skill[aria-pressed=true] > svg:last-child { color:var(--gold); }
+  .work-columns :is(.identity,.recipe-list button,.choose-skill,.loadout button):hover:not(:disabled),
+  .dialog-content :is(.entry-name,.series button):hover { background:var(--plate); }
+  .loadout { margin-bottom:16px; }
+  .loadout button:first-child svg:last-child { margin-left:auto; }
+  .recipe-page-controls { display:grid; gap:6px; margin-block:8px; min-width:0; }
+  .recipe-page-controls p { font-size:.875rem; overflow-wrap:anywhere; }
+  .recipe-page-actions { display:flex; flex-wrap:wrap; gap:8px; }
+  .recipe-page-actions .button { flex:1 1 6rem; padding:8px 12px; min-height:44px; white-space:normal; overflow-wrap:anywhere; }
+  .current-level-fields { display:grid; gap:8px; border-left:3px solid var(--gold); padding-left:12px; }
+  .vc-selected-recipe { border-left:3px solid var(--gold); padding:8px 10px; overflow-wrap:anywhere; background:var(--ink); }
+  .build-route { border-top:2px solid var(--red); margin-top:24px; padding-top:16px; }
+  .build-route .subhead { margin-bottom:10px; }
+  .build-route-controls { display:grid; gap:10px; margin-block:12px; }
+  .build-route-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+  .build-route-actions .button { min-height:44px; white-space:normal; overflow-wrap:normal; word-break:normal; text-align:center; }
+  .build-route-result { display:grid; gap:10px; margin-top:14px; min-width:0; }
+  .build-route-status { border-left:3px solid var(--gold); padding-left:10px; font-size:1.1rem; font-weight:700; color:var(--paper); }
+  .build-route-result ul { list-style:disc; padding-left:18px; }
+  .build-route-result p, .build-route-result li, .build-route-result summary { overflow-wrap:normal; word-break:normal; }
+  .build-route-caveats { color:var(--quiet); font-size:.875rem; line-height:1.45; }
+  .build-route-steps { list-style:none; margin:0; padding:0; max-height:min(70dvh,45rem); overflow-y:auto; overscroll-behavior:contain; }
+  .build-route-step { padding:12px 6px; border-top:1px solid var(--line); display:grid; gap:7px; }
+  .build-route-step header { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; }
+  .build-route-step header strong { font-size:1.04rem; }
+  .build-route-step small, .build-route-step .muted, .build-route-result details { color:var(--quiet); font-size:.875rem; }
+  .build-route-step details, .build-route-result > details { border-left:2px solid var(--line); padding-left:10px; }
+  .build-route-result summary { cursor:pointer; padding-block:4px; font-weight:600; }
+  .build-route-sources a { color:var(--gold); text-decoration:underline; }
+  .build-route-sources svg { display:inline; vertical-align:middle; }
+  .build-route-step .build-route-raw { overflow-wrap:break-word; }
+  .build-route-inventory { max-height:min(45dvh,360px); overflow:auto; margin:12px 0; }
+  .build-route-inventory label { display:flex; align-items:center; gap:10px; padding:6px; min-height:44px; border-bottom:1px solid var(--line); cursor:pointer; }
+  .build-route-inventory label span { min-width:0; flex:1; overflow-wrap:normal; }
+  .build-route-inventory label small { flex:none; margin:0; }
+  .skill-search { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:8px; }
+  .planner .affinities dl { --affinity-limit:var(--affinity-compact,5); }
+  .snapshot { border-left:3px solid var(--gold); padding-left:12px; overflow-wrap:anywhere; }
+  dialog { position:fixed; margin:auto; inset:0; padding:0; width:min(32rem,calc(100% - 24px));
+    max-width:100%; max-height:calc(100dvh - 24px); overflow:auto; color:var(--paper); background:var(--sheet); border:1px solid var(--line); }
+  dialog::backdrop { background:#08080cc9; }
+  dialog.drawer { margin:0 0 0 auto; width:min(30rem,100%); height:100dvh; max-height:100dvh; }
+  .dialog-content { padding:clamp(16px,3vw,28px); }
+  .series + .series { margin-top:18px; }
+  .series h3 { font:italic 800 1.4rem/1.2 var(--heading); margin-bottom:4px; }
+  .series button { display:flex; align-items:center; gap:8px; width:100%; text-align:left; min-height:44px; }
+  .series strong { flex:1; }
+  .series small { color:var(--quiet); }
+  .series button[aria-current=true] svg { color:var(--gold); }
+  .tabs { gap:0; border-bottom:1px solid var(--line); }
+  .tabs button { flex:1; min-height:44px; border-bottom:3px solid transparent; }
+  .tabs button[aria-pressed=true] { border-color:var(--red); font-weight:700; }
+  .library-item { flex-wrap:wrap; padding-block:8px; gap:4px; }
+  .library-item .entry-name { text-align:left; min-height:44px; }
+  .confirmation { width:100%; flex-wrap:wrap; }
+  .confirmation span { margin-right:auto; }
+  .confirmation button { min-height:44px; padding-inline:8px; text-decoration:underline; }
+  .unavailable { max-width:48rem; padding:var(--space); border-left:4px solid var(--red); }
+  .unavailable > * + * { margin-top:16px; }
+  .unavailable.smt { border-left-style:double; }
+  .app[data-theme=velvet] { --ink:#15182c; --sheet:#1e233e; --plate:#2a3152; --line:#4e5672;
+    --red:#505d9e; --bright:#dcb970; --gold:#ffe2a0; --heading:Georgia,serif; }
+  .app[data-theme=velvet] :is(.masthead,.poster) { background-color:var(--sheet); }
+}
+
+/* The P2 card planner is a separate workflow, not a fusion recipe graph. */
+@layer components {
+  .summon-planner .tool-head { flex-wrap:wrap; }
+  .summon-planner .tool-head p { flex:1 1 270px; }
+  .summon-planner .work-columns > section { min-width:0; }
+  .summon-planner .skill-search { margin-block:14px; }
+  .summon-targets { overflow:auto; max-height:min(65dvh,600px); border:1px solid var(--line); }
+  .summon-target {
+    display:flex; align-items:center; gap:12px; width:100%; min-height:64px;
+    padding:8px 12px; text-align:left; border-bottom:1px solid var(--line); min-width:0;
+  }
+  .summon-target[aria-current] { border-left:4px solid var(--bright); background:var(--plate); }
+  .summon-target:hover { background:var(--sheet); }
+  .summon-target strong { min-width:0; overflow-wrap:anywhere; }
+  .summon-target small { display:block; font-size:.875rem; color:var(--quiet); font-weight:500; }
+  .summon-methods { display:grid; gap:8px; margin:16px 0; }
+  .summon-route, .summon-result { border:1px solid var(--line); background:var(--plate); padding:14px; min-width:0; }
+  .summon-route h3, .summon-result h3 { font-weight:700; margin-bottom:6px; color:var(--paper); font-size:1.05rem; }
+  .summon-route p + p { margin-top:5px; }
+  .summon-raw { color:var(--quiet); overflow-wrap:anywhere; }
+  .summon-holdings { margin-block:15px; }
+  .summon-holdings .subhead { margin-bottom:0; }
+  .summon-result { margin-block:12px; border-left:3px solid var(--gold); }
+  .summon-counts { margin-block:10px; }
+  .summon-counts > div { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:6px 12px; padding:7px 0; border-top:1px solid var(--line); }
+  .summon-counts dd { font-weight:700; }
+  @media (max-width:650px) {
+    .summon-targets { max-height:34dvh; }
+    .summon-planner .work-columns > section + section { padding-top:14px; }
+  }
+}
+
+/* Original Persona uses a separate Demon Spell Card calculator. */
+@layer components {
+  .spell-fusion .tool-head { flex-wrap:wrap; }
+  .spell-fusion .tool-head p { flex:1 1 270px; }
+  .spell-fusion .work-columns { margin-top:14px; }
+  .spell-fusion .work-columns > section { min-width:0; }
+  .spell-card-info { padding:8px 0 0; color:var(--quiet); min-width:0; font-size:.9rem; }
+  .spell-card-info summary { cursor:pointer; font-weight:600; }
+  .spell-card-info p { margin:5px 0; overflow-wrap:anywhere; }
+  .spell-result, .spell-totem-note { margin:13px 0; padding:12px; border:1px solid var(--line); background:var(--plate); min-width:0; }
+  .spell-result { border-left:3px solid var(--gold); }
+  .spell-result h3 { font-size:1.05rem; font-weight:700; color:var(--paper); }
+  .spell-result p + p { margin-top:5px; }
+  .spell-recipes .spell-recipe { display:block; text-align:left; width:100%; padding:11px 8px; border-bottom:1px solid var(--line); min-width:0; }
+  .spell-recipes .spell-recipe:hover { background:var(--plate); }
+  .spell-recipes .spell-recipe strong { display:block; overflow-wrap:anywhere; }
+  .spell-recipes .spell-recipe small { display:block; color:var(--quiet); margin-top:4px; overflow-wrap:anywhere; }
+  .spell-item-inventory { max-height:24dvh; }
+  @media (max-width:650px) {
+    .spell-fusion .work-columns > section + section { padding-top:14px; }
+  }
+}
+
+/* Strikers fixed target recipes and requirement-aware occurrence cascade. */
+@layer components {
+  .strikers-fusion .tool-head { flex-wrap:wrap; }
+  .strikers-fusion .tool-head p { flex:1 1 270px; }
+  .strikers-fusion .work-columns { margin-top:14px; }
+  .strikers-fusion .work-columns > section { min-width:0; }
+  .strikers-material { display:grid; gap:6px; min-width:0; }
+  .strikers-material > label { margin-left:6px; color:var(--quiet); font-size:.9rem; }
+  .strikers-results { margin-block:18px; min-width:0; }
+  .strikers-match { border:1px solid var(--line); background:var(--plate); padding:12px; margin-block:8px; min-width:0; }
+  .strikers-match .identity { margin-bottom:6px; }
+  .strikers-checks { list-style:none; margin:9px 0; padding:0; }
+  .strikers-checks li { padding:7px 0; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; gap:3px 12px; justify-content:space-between; }
+  .strikers-checks small { color:var(--quiet); font-size:.875rem; }
+  .strikers-recipe-list { max-height:min(65dvh,600px); overflow:auto; border:1px solid var(--line); margin-block:10px; }
+  .strikers-recipe { display:block; min-width:0; text-align:left; width:100%; padding:10px 12px; border-bottom:1px solid var(--line); }
+  .strikers-recipe:hover { background:var(--plate); }
+  .strikers-recipe ul { margin:0; padding-left:18px; }
+  .strikers-recipe li { overflow-wrap:normal; word-break:normal; hyphens:none; }
+  .strikers-recipe small { color:var(--quiet); display:block; margin-top:5px; overflow-wrap:anywhere; }
+  .strikers-cascade { margin-top:25px; padding-top:18px; border-top:1px solid var(--line); min-width:0; }
+  .strikers-cascade-controls { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px 16px; margin-block:12px; align-items:center; }
+  .strikers-cascade-controls > p { margin:0; }
+  .strikers-cascade-result { margin-top:16px; min-width:0; }
+  .strikers-branches, .strikers-branches ul { list-style:none; margin:0; padding:0; min-width:0; }
+  .strikers-branches ul { margin-left:clamp(8px,2vw,22px); padding-left:8px; border-left:1px solid var(--line); }
+  .strikers-branch { min-width:0; margin:8px 0; }
+  .strikers-branch > article { min-width:0; border:1px solid var(--line); background:var(--plate); padding:10px 12px; }
+  .strikers-branch > article header { display:flex; align-items:center; flex-wrap:wrap; gap:5px 12px; font-size:1rem; }
+  .strikers-branch > article header strong { min-width:0; overflow-wrap:normal; word-break:normal; hyphens:none; flex:1 1 auto; }
+  .strikers-branch > article header .square { margin-left:auto; }
+  .strikers-branch > article p { color:var(--quiet); font-size:.93rem; margin-top:4px; }
+  .strikers-branch[data-strikers-origin="acquire"] > article { border-left:3px solid var(--gold); }
+  .strikers-branch[data-strikers-origin="fusion"] > article { border-left:3px solid var(--bright); }
+  .strikers-inventory { overflow:auto; max-height:min(50dvh,420px); }
+  .strikers-inventory > div { padding:6px 0; border-bottom:1px solid var(--line); }
+  .strikers-held-level { display:block; padding:2px 8px 8px 27px; color:var(--quiet); font-size:.9rem; }
+  @media (prefers-reduced-motion:no-preference) {
+    .strikers-branch > article { animation:strikers-branch-enter 150ms ease-out both; }
+    @keyframes strikers-branch-enter { from {opacity:0;transform:translateY(-4px)} to {opacity:1;transform:translateY(0)} }
+  }
+  @media (max-width:650px) {
+    .strikers-fusion .work-columns > section+section { padding-top:14px; }
+    .strikers-cascade-controls { grid-template-columns:minmax(0,1fr); }
+    .strikers-branches ul { margin-left:5px; padding-left:5px; }
+    .strikers-branch > article { padding:8px; }
+  }
+}

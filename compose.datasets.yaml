@@ -1,0 +1,11 @@
+# Optional, user-supplied data. Set FUSION_DATASET_DIR to a local authorized
+# directory outside the repository. Mounting it does not automatically import it.
+services:
+  backend:
+    volumes:
+      - type: bind
+        source: ${FUSION_DATASET_DIR:?Set FUSION_DATASET_DIR to your authorized local dataset directory}
+        target: /datasets
+        read_only: true
+        bind:
+          create_host_path: false

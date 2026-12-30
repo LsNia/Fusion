@@ -1,0 +1,13 @@
+{
+  "LICENSE.md": "6b0382b16279f26ff69014300541967a356a666eb0b91b422f6862f6b7dad17e",
+  "comp-config.json": "699ee2c9f93dc48d455b8ba239d8d8dd827867369f24fbf5e220c60e3ff7d858",
+  "demon-data.json": "904657724254fa13d2e98c2837cd303ee36182fd11d9a7e6ae20ea912d0e6274",
+  "element-chart.json": "25afb718d86686316c6153dc72ba84306c0cd08d3ae7b077c42edd9a511abd8f",
+  "enemy-data.json": "3e8c9876ad52f63ae5bd13f72cf4955013f4c1bd30610e2f68686155a161e25f",
+  "fusion-chart.json": "0bfd98dba543ed612aac379de603696bca2d07ddc12ff86badd5bf8637fe079d",
+  "fusion-prereqs.json": "d3afa43ca7f975ad5dfe7fceef18cf010c5d70260ee3a8fb01f43dae287c9721",
+  "growth-types.json": "1a09d4be06856df747afb80b7debce3f4a4dcdcd4b420011fdd343eca1085127",
+  "party-affinity.json": "208ae07db0da71fcf3825a58cc6a60ce7bb5baf4d5767b60012b6b6895f64555",
+  "skill-data.json": "4b96847cff992e11fb108014297e34af7ebb9810f4c026fef12fbd0b52e2a0b8",
+  "special-recipes.json": "042189a7a8bdb9d43d800d30ed2a0aede54d778913cd9223db140d8f659980c4"
+}

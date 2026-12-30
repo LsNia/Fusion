@@ -1,0 +1,12 @@
+{
+  "comp-config.json": "b9cd935b02d88b733c859f0a9b01a93f26367059208288a7291c65456ac3d791",
+  "golden-demon-data.json": "f3ca7e760448fa17a6bd2c3bcf89d888739614681e074ec72ba4ede562736e34",
+  "skill-data.json": "44ca8151ca6d62c437e8ff244b3d17b908f9d260b758d5319fa60afee4390d9a",
+  "golden-skill-data.json": "947d1446fbafd789f90ab734fb2a53bcf4df5eab1727f1f2f47ea16ddb52c1bf",
+  "golden-fusion-chart.json": "11d403fc9241a5d9ebd2ceb0a72fc68f87a7db21b1ce430bbb3c08040c54a842",
+  "special-recipes.json": "9c1d53f1d2eeaa1a59c042778097ab3a585cdfdeb2d58faacda9e48d16bf50e5",
+  "inheritance-types.json": "a8417c26a3db58fdf3e427f1bacc87f26365b2d8a38f2d5d60660ea8da9a8f9c",
+  "golden-demon-unlocks.json": "c7a7fe9d495f164739ac572064241758bf9d882b6fc82841b90399b7fe35ca3b",
+  "skill-effects.json": "bdb2364219e7554b80d405ae0c8619d3da89b3d6257704858523a7784545d0d5",
+  "LICENSE.md": "6b0382b16279f26ff69014300541967a356a666eb0b91b422f6862f6b7dad17e"
+}
