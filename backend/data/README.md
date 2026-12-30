@@ -1,6 +1,6 @@
 # Local game reference data (not included in this repository)
 
-Velvet Compendium provides source code for 14 independently modeled game profiles: p1-ps1, p1-psp, p2-is, p2-ep, p3, p3-fes, p3p, p3r, p4, p4g, p5, p5r, p5s, smt3.
+Velvet Compendium provides source code for 18 independently modeled game profiles: p1-ps1, p1-psp, p2-is, p2-ep, p3, p3-fes, p3p, p3r, p4, p4g, p5, p5r, p5s, smt3, smt4, smt4a, smt5, smt5v.
 The public source release deliberately excludes all complete game datasets and upstream/raw or guide-derived reference data. A clean checkout is not a full game compendium. An edition becomes usable only after lawful local data has been supplied and explicitly imported. No data downloads or scraping happen automatically.
 
 ## Local data setup
@@ -21,6 +21,10 @@ Use only data you are legally authorized to obtain and use. Prepare a separate n
 - p5r.json
 - p5s.json
 - smt3.json
+- smt4.json
+- smt4a.json
+- smt5.json
+- smt5v.json
 
 Each file must identify the exact matching edition and conform to the corresponding snapshot schema. checksums_accepted_snapshots.json records SHA-256, sizes and counts for the locally validated data version (hashes are not the datasets and do not provide download access). A user already possessing the matching authorized snapshots can place or mount those flat files locally; do not commit them, their archives, source guide captures, or a populated database. The importer accepts game-specific data, not a general substitute from another game.
 
@@ -37,3 +41,9 @@ The edition importers are source code for the previously validated normalization
 skill_inheritance_reference.json is a limited project-authored model/evidence document: arithmetic fixtures, conservative threshold policy, aggregate audit metadata and a few individually cited controls. It is not a full guide or downloadable game dataset. The code validates selected conditions, does not certify every route in the game, and excludes unsupported mechanics. See NOTICE.md for source attribution and scope. No official game art, audio recordings or full third-party guide copies are included.
 
 Neither the presence of a public source URL nor a third-party software license guarantees permission for copying its entire database, another publisher's work, or game material. See NOTICE.md. If in doubt, keep game data local and consult the relevant rights holder.
+
+
+Original [SMT IV](SMT4_NOTICE.md) and [Apocalypse](SMT4A_NOTICE.md) use distinct state-aware APIs. The two normalized private data files and raw normalization work are not included. Supply only authorized matching snapshots; exact reviewed SHA-256 checks remain mandatory.
+
+
+Original [SMT V](SMT5_NOTICE.md) and [Vengeance](SMT5V_NOTICE.md) use distinct state-aware profiles including separate Essence and Miracle reference data. Supply only authorized matching data; the code repository contains none of the complete game datasets or raw source captures.

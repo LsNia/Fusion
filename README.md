@@ -4,9 +4,11 @@
 
 # Velvet Compendium
 
-**An edition-aware Persona compendium and fusion planning toolkit.**
+**An edition-aware Persona and Shin Megami Tensei compendium and fusion planning toolkit.**
 
-Search Personas, compare skills and affinities, explore documented recipes, and build routes that respect the rules of the selected game — never a borrowed calculation from another edition.
+**Status: active development / non-final preview.** All 18 profiles are implemented in the reference model, but further testing and improvements are planned.
+
+Search Personas and demons, compare skills and affinities, explore documented recipes, and build routes that respect the rules of the selected game — never a borrowed calculation from another edition.
 
 `React 19` · `TypeScript` · `FastAPI` · `SQLAlchemy` · `PostgreSQL / SQLite`
 
@@ -18,9 +20,11 @@ Search Personas, compare skills and affinities, explore documented recipes, and 
 <details>
 <summary>Кратко по-русски</summary>
 
-Velvet Compendium — справочник и планировщик по разным изданиям Persona. Каждое издание имеет собственные правила и отдельные данные. Интерфейс поддерживает русский, английский, японский и корейский языки.
+**Статус: проект в активной разработке, это не финальная версия.**
 
-В публичной версии репозитория содержится исходный код, а не содержимое игровых баз или личные данные. Тринадцать Persona-профилей доступны только после явной загрузки соответствующих законно полученных и проверенных снимков. Пять SMT пока зарезервированы. Без игровых данных можно запустить локальный интерфейс и нажать «Попробовать синтетический пример»: это отдельный калькулятор и маршрут с вымышленными материалами, не игровое издание.
+Velvet Compendium — справочник и планировщик по разным изданиям Persona и Shin Megami Tensei. Каждое издание имеет собственные правила и отдельные данные. Интерфейс поддерживает русский, английский, японский и корейский языки.
+
+В публичной версии репозитория содержится исходный код, а не содержимое игровых баз или личные данные. Поддерживаются все 18 профилей реестра: 13 изданий Persona, SMT III: Nocturne (общая основа Maniax/Chronicle), SMT IV, SMT IV: Apocalypse, SMT V и SMT V: Vengeance. Для расчётов необходима отдельная загрузка законно полученных и проверенных снимков соответствующего издания. Без игровых данных можно запустить локальный интерфейс и нажать «Попробовать синтетический пример»: это отдельный калькулятор и маршрут с вымышленными материалами, не игровое издание.
 
 Скопируйте `.env.example` в локальный `.env`, задайте собственный пароль БД и запустите `docker compose up --build`. Откройте `http://localhost:5173/`. Не добавляйте `.env`, рабочую БД, игровые файлы или сохранения в Git. Рецепты основаны на источниках: всегда перепроверяйте сочетания и требования в игре.
 
@@ -38,7 +42,7 @@ Velvet Compendium — справочник и планировщик по раз
 
 ## Edition support
 
-The project registry contains 18 edition profiles. Thirteen Persona profiles and one SMT III Nocturne shared-core profile have source-backed reference models. Four remaining SMT entries are reserved and unavailable. Availability depends on the appropriate edition snapshot being loaded; registry entries are not a promise of full data or feature coverage.
+The project registry contains 18 edition profiles. All 18 profiles have source-backed reference models: thirteen Persona profiles, SMT III Nocturne shared-core, original SMT IV, SMT IV: Apocalypse, original SMT V and SMT V: Vengeance. Availability depends on the appropriate edition snapshot being loaded; registry entries are not a promise of full data or feature coverage.
 
 | Game | Documented record rows | Mechanic and scope |
 | --- | ---: | --- |
@@ -56,10 +60,14 @@ The project registry contains 18 edition profiles. Thirteen Persona profiles and
 | Persona 5 Royal | 232 | Royal including documented DLC assumptions |
 | Persona 5 Strikers | 67 | Explicit target-selected recipes and individual minimum material levels |
 | SMT III: Nocturne | 183 | Maniax/Chronicle shared core: ordinary/conditional fusion, curse, Fiends, sacrifice, evolution, Mitama enhancement and bounded skill-aware routes |
+| SMT IV | 426 | Original 3DS: state-aware race/Element and fixed fusions, explicit story/DLC/NG+ gates, manual inheritance, evolution and Whisper |
+| SMT IV: Apocalypse | 413 | Separate 3DS/Final: state-aware race/Element and fixed fusions, skill potentials, inheritance, level-cap conditions, evolution and Whisper |
+| SMT V | 229 | Original 2021 Switch: state-aware fusion, Elements, Miracles, Essence skills and affinities, Sutras, bounded skill routes |
+| SMT V: Vengeance | 275 | Separate 2024 edition (patch 1.0.3): Canon of Creation/Vengeance, Godborn, Marici, innate and Magatsuhi reference, Essence and Sutra mechanics |
 
-Across the reference profiles: **2,280 entity rows, 3,797 skill/trait labels, and 480 provenance records**. These are counts of the documented development datasets, not contents of a user's save or necessarily files shipped in this public distribution. P2 IS/EP are two title references, not four independently verified ports. Persona 1 uses separate source-backed core overlays; neither is an exhaustive port recreation.
+Across the reference profiles: **3,623 entity rows, 5,322 skill/reference labels, and 702 provenance records**. These are counts of the documented development datasets, not contents of a user's save or necessarily files shipped in this public distribution. P2 IS/EP are two title references, not four independently verified ports. Persona 1 uses separate source-backed core overlays; neither is an exhaustive port recreation.
 
-**Reserved:** SMT IV, SMT IV Apocalypse, SMT V, SMT V: Vengeance. No synthetic aliases or recycled Persona rules are offered as support for these titles.
+**Registry coverage:** 18/18 independently modeled profiles. Availability still requires the matching authorized snapshot. No synthetic aliases or recycled rules.
 
 ## Getting started
 
@@ -174,6 +182,8 @@ These exercise synthetic fixtures, no-data registry/bootstrap behavior, security
 
 **Clean source-only backend check:** 104 passed, one operating-system symlink-permission skip and three explicitly deselected real-data cases, with one existing TestClient deprecation warning. A separate local no-data HTTP smoke verified 25 cases including all 18 unavailable registry entries, the synthetic API, account isolation and request/security boundaries. The source-only check does not exercise release data, console hardware or hosting security. A clean dependency install with lifecycle scripts disabled and a production TypeScript/Vite build succeeded (2,169 modules; no obsolete raster assets copied). The isolated no-data runtime passed 25 independent HTTP assertions and 37 real Edge assertions across all four locales and 390/517/1440 widths, including the synthetic calculator and planning paths, account boundaries and no external network requests. Docker Compose configuration (base and read-only data mount) was validated, but Docker runtime and Linux execution were not tested in this gate. A separate development run with authorized local data passed 350 Python tests and 5,020 subtests, with one operating-system symlink skip and an existing deprecation warning. The separate explicit all-13 import passed 31 HTTP and seven representative real Edge assertions, including edition-specific tools and record isolation. Unsafe source URLs did not become clickable links. This is not a publicly reproducible no-data test claim, and the complete historic game-browser suite was not rerun in this publication gate.
 
+**Non-final 18-profile publication check (2026-12-30):** a clean Linux source-only checkout passed all 105 selected data-free tests (three explicitly deselected real-data cases). All 18 authorized snapshots passed SHA-256 preflight, imported into a disposable SQLite database in one transaction, and returned matching entity, skill and source counts across all 18 catalogue APIs. The original IV/Apocalypse and V/Vengeance backend suite passed 73 tests; SMT III, IV/Apocalypse and V/Vengeance passed 33 headless Chromium journeys across all four locales. A separate tablet navigation regression checks all four locales at seven widths. A production TypeScript/Vite build succeeded. npm audit and OSV reported no known vulnerabilities in the checked locked dependencies at review time. The broader Linux backend regression passed 341 tests and 3,186 subtests. The 36 unsuccessful cases ended at missing independent reference/raw-source fixtures, rather than a mismatched runtime result. These fixtures are deliberately not included in the public repository or the normalized game-data archive. Across the complete browser regression and targeted rechecks, 246 distinct scenarios passed, including 12 visit-warning scenarios and four new tablet checks; six older browser reference comparisons require those local reference fixtures. This is a development checkpoint, not a production or in-game certification.
+
 **Dataset-dependent development tests are retained as source, not claimed to pass on a source-only checkout.** Full reference conformance and game-browser journeys require separately authorized matching snapshots and, for some tests/importers, the corresponding local reference and raw files. Those are deliberately not distributed. Do not run bare `pytest` or full `npm run test` expecting real game controls to pass without these inputs. Playwright starts its own disposable loopback API and frontend; install Chromium with `npx playwright install chromium` or select an existing channel via `FUSION_TEST_BROWSER_CHANNEL=msedge`. Use `FUSION_TEST_PYTHON` if Python is not in the repository `.venv`. Default test ports are 18641/18642; opt-in readability `npm run test:wrap` uses configurable private 18651/18652. Never configure a test to use your real account database. Run heavy groups sequentially if resources are limited. Earlier full-data development results are not a clean public data-free test claim.
 
 ## How it works
@@ -223,3 +233,20 @@ See [source attribution and rights](backend/data/NOTICE.md) for pinned upstream 
 ### SMT III stateful integration
 
 183 canonical demons, 252 native skills, 253 eligibility rules including Pierce, and 68 source records. Includes 12,181 ordinary pair recipes, 455 corroborated cursed race cells, nine Fiends, 24 evolution transitions and four Mitama enhancement profiles. The stateful tree tracks conditions independently per step; ordinary donor preparation can replay a selected conditional final fusion. Disputed cells and unverified outcomes remain explicit. See [SMT III source notice](backend/data/SMT3_NOTICE.md). The dataset is not included.
+
+
+### SMT IV and SMT IV Apocalypse
+
+Two independent original 3DS source models, 839 demon records and 574 skill labels. The state-aware engines require reported unlocks, protagonist level, Fusion Booster, DLC and NG+ conditions. State-free legacy Persona fusion endpoints are intentionally rejected. Forward/reverse and progression trees replay each fusion under the same state and bar cycles; skill planners use actual donor skills and explicit capacity. Evolution and Demon Whisper are separate event checks. Unknown or conflicting outcomes, random accidents and uncertain mutations are advisory rather than invented. See [SMT IV notice](backend/data/SMT4_NOTICE.md) and [Apocalypse notice](backend/data/SMT4A_NOTICE.md). Their game data remain separate and private.
+
+
+### SMT V and SMT V: Vengeance
+
+The original Switch game and patch-aware Vengeance are independently modeled, including 504 demon roster rows, 108 fixed recipes, 537 private Essence reference entries and separate Miracle state. Explicit unlock, DLC, NG+ and canon gates, Essence acquisition/consumption, skill transfer and affinity replacement, Sutra caps, and bounded replayable skill routes. Vengeance-only innate and Magatsuhi skills are reference labels, not ordinary transferable skills. Moral Transcendence levels up to 150 are tracked independently from Godborn; unsupported EXP/growth under level-changing Miracles and random events are advisory rather than fabricated. See [SMT V notice](backend/data/SMT5_NOTICE.md) and [Vengeance notice](backend/data/SMT5V_NOTICE.md). Game snapshots remain private. All 18 profiles are independent source-backed models, not hardware-certified or exhaustive combat simulators.
+
+
+### Complete registry validation (2026-12-30)
+
+Independent checksum and schema validation and a single atomic disposable SQLite import of all 18 authorized snapshots succeeded. All 18 profiles reported available, with 3,623 entity records, 5,322 skill/reference records, 702 source rows, 20,390 native learning links and 385 fixed recipe rows. The last two profiles passed 17 original-V and 11 Vengeance dedicated regression tests, 10 cross-edition HTTP tests, and 11 actual Edge browser scenarios across English, Russian, Japanese and Korean. The existing IV dual-profile 10-scenario Edge suite also passed after shared UI refactoring. The current source-only target suite passed 52 tests with 72 explicit data-required/OS skips; TypeScript/Vite production build succeeded. Full game hardware and real Internet deployment remain unverified.
+
+The full private backend regression run passed 374 tests and 5,018 subtests, with one operating-system skip. Two historical test fixtures had assumed SMT V was unregistered; they were updated to preserve the same negative validation using an actually absent profile and both rechecks passed (376 unique passes across the full run and rechecks, not a single uninterrupted green run). No production data was modified.

@@ -152,5 +152,49 @@
     },
     "edition": "smt3",
     "sha256": "6aebc1c87b7ff047bbbbe6a7b0d4e3b351a1aec36e1c770a09c3e39f90387999"
+  },
+  "smt4.json": {
+    "bytes": 737389,
+    "counts": {
+      "entities": 426,
+      "skills": 258,
+      "sources": 17,
+      "specials": 68
+    },
+    "edition": "smt4",
+    "sha256": "5f094650031fb6b2397aa8b2162d13486d3c405fd5e9336607e5d8bcd59b0d85"
+  },
+  "smt4a.json": {
+    "bytes": 1071473,
+    "counts": {
+      "entities": 413,
+      "skills": 316,
+      "sources": 78,
+      "specials": 45
+    },
+    "edition": "smt4a",
+    "sha256": "ed825e39f4fa8b6e7a7aa5f4d79ece66943e176855997d092f08aae35bd3c17e"
+  },
+  "smt5.json": {
+    "bytes": 522482,
+    "counts": {
+      "entities": 229,
+      "skills": 337,
+      "sources": 61,
+      "specials": 46
+    },
+    "edition": "smt5",
+    "sha256": "c6f15242e1bd769cce49640d191b0d3f208c3fe9c87c75500759c5212b313140"
+  },
+  "smt5v.json": {
+    "bytes": 1538183,
+    "counts": {
+      "entities": 275,
+      "skills": 614,
+      "sources": 20,
+      "specials": 62
+    },
+    "edition": "smt5v",
+    "sha256": "2da28d571979d6d014b2e24b89733668390726ca9f247ead3e6749fcf84cb54a"
   }
 }

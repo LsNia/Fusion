@@ -124,8 +124,8 @@ export function Compendium(props: PageData & { collection?: boolean; detail?: bo
           </Choice>
         </div>}
         {advanced && <div className="advanced">
-          <label>{t('catalog.minLevel')}<input type="number" value={minimum} placeholder="1" min={1} max={99} onChange={e => setMinimum(e.target.value)} /></label>
-          <label>{t('catalog.maxLevel')}<input type="number" value={maximum} placeholder="99" min={1} max={99} onChange={e => setMaximum(e.target.value)} /></label>
+          <label>{t('catalog.minLevel')}<input type="number" value={minimum} placeholder="1" min={1} max={props.game.id==='smt4a'?120:99} onChange={e => setMinimum(e.target.value)} /></label>
+          <label>{t('catalog.maxLevel')}<input type="number" value={maximum} placeholder={props.game.id==="smt4a"?"120":"99"} min={1} max={props.game.id==="smt4a"?120:99} onChange={e => setMaximum(e.target.value)} /></label>
           <Choice label={t('catalog.resistanceOrBetter')} value={element} onChange={setElement}>
             <option value="">{t('catalog.resistsOrBetter')}</option>{elements.map(e => <option key={e} value={e}>{spellCards && e === 'curse' ? t('p1.curseSchool') : spellCards && e === 'earth' ? t('p1.earthSchool') : elementLabel(e)}</option>)}
           </Choice>
@@ -263,11 +263,12 @@ export function Affinities({ entity, metadata, game, legend = true }: { entity: 
 
 export function Stats({ entity }: { entity: Entity }) {
   const { t } = useI18n()
-  const maximum = Math.min(99, Math.max(5, Math.ceil(Math.max(...entity.stats) / 5) * 5))
+  const smt4=entity.smt4a??entity.smt4, smt5=entity.smt5v??entity.smt5
+  const maximum = smt4||smt5?Math.max(5,Math.ceil(Math.max(...entity.stats)/10)*10):Math.min(99, Math.max(5, Math.ceil(Math.max(...entity.stats) / 5) * 5))
   return <section className="stats">
     <div className="section-heading"><h2>{t('catalog.baseStats')}</h2><span className="muted">{t('catalog.scale', { max: maximum })}</span></div>
-    {entity.smt3 && <p className="muted">HP {entity.smt3.hp} · MP {entity.smt3.mp}</p>}
-    <dl>{(entity.smt3 ? ['Strength','Magic','Vitality','Agility','Luck'] as const : entity.p2 || entity.p1 ? ['Strength', 'Vitality', 'Dexterity', 'Agility', 'Luck'] as const
+    {(entity.smt3||smt4||smt5) && <p className="muted">HP {(entity.smt3||smt4||smt5)?.hp} · MP {(entity.smt3||smt4||smt5)?.mp}</p>}
+    <dl>{(smt5 ? ['Strength','Vitality','Magic','Agility','Luck'] as const : smt4 ? ['Strength','Dexterity','Magic','Agility','Luck'] as const : entity.smt3 ? ['Strength','Magic','Vitality','Agility','Luck'] as const : entity.p2 || entity.p1 ? ['Strength', 'Vitality', 'Dexterity', 'Agility', 'Luck'] as const
       : ['Strength', 'Magic', 'Endurance', 'Agility', 'Luck'] as const).map((name, i) =>
       <div key={name}><dt>{t(`stat.${name}`)}</dt><dd>{entity.stats[i]}</dd><span aria-hidden="true" className="bar">
         <span style={{ width: entity.stats[i] * 100 / maximum + '%' }} />
@@ -417,6 +418,7 @@ function Dossier({ selected: entity, catalog, metadata, toggle, lookup, game }: 
       {spellCards ? <P1Affinities entity={entity} metadata={metadata} /> : <Affinities entity={entity} metadata={metadata} game={game.id} />}
       <div className="attributes">
         <Stats entity={entity} />
+
         <section className="skills">
           <div className="section-heading"><h2>{t('catalog.skills')}</h2><span className="muted">{t(ranked ? 'p2.learnedAtRank' : 'catalog.learnedAt')}</span></div>
           {skillRows.map(([name, level]) => {
@@ -428,6 +430,11 @@ function Dossier({ selected: entity, catalog, metadata, toggle, lookup, game }: 
           })}
         </section>
       </div>
+      {(entity.smt4a?.potentials??entity.smt5v?.potentials??entity.smt5?.potentials)&&<section className="stats smt4-potentials"><h2>{t('smt4.potentials')}</h2><dl>{Object.entries((entity.smt4a?.potentials??entity.smt5v?.potentials??entity.smt5?.potentials)!).map(([element,value])=><div key={element}><dt><ElementIcon element={element}/>{school(element)}</dt><dd>{value>0?'+'+value:value}</dd></div>)}</dl></section>}
+      {(entity.smt4a?.ailments??entity.smt5v?.ailments??entity.smt5?.ailments)&&<section className="stats smt4-potentials"><h2>{t('smt4.ailments')}</h2><dl>{Object.entries((entity.smt4a?.ailments??entity.smt5v?.ailments??entity.smt5?.ailments)!).map(([name,value])=><div key={name}><dt>{t(('smt4.ailment.'+name) as MessageKey)}</dt><dd>{value==='-'?'—':value==='wk'?t('affinity.weak'):value==='rs'?t('affinity.resistCompact'):value==='nu'?t('affinity.null'):value==='rp'?t('affinity.repel'):value==='ab'?t('affinity.drain'):value??t('smt3.unknown')}</dd></div>)}</dl></section>}
+      {entity.smt5v?.innate&&<section className="smt5-innate"><h2>{t('smt5.innate')}</h2><button className="text-button" disabled={!skills.has(entity.smt5v.innate)} onClick={()=>setInfo(skills.get(entity.smt5v!.innate!))}><Sparkles size={16}/>{entity.smt5v.innate}</button><p className="muted">{t('smt5.innateHint')}</p></section>}
+      {!!(entity.smt5v?.magatsuhi??entity.smt5?.magatsuhi)?.length&&<section className="smt5-innate"><h2>{t('smt5.magatsuhi')}</h2><p className="muted">{t('smt5.magatsuhiHint')}</p>{(entity.smt5v?.magatsuhi??entity.smt5?.magatsuhi??[]).map((row,i)=>{const name=typeof row==='string'?row:row.skill;return <div key={i} className="smt5-magatsuhi-row">{skills.has(name)?<button className="text-button" onClick={()=>setInfo(skills.get(name))}>{name}</button>:<span>{name}</span>}{typeof row!=='string'&&<small>{row.kind==='talisman'?t('smt5.talisman'):row.kind==='periapt'?t('smt5.periapt'):row.kind}{row.requirements!=null?' · '+(Array.isArray(row.requirements)?row.requirements.join(', '):typeof row.requirements==='string'?row.requirements:JSON.stringify(row.requirements)):''}</small>}</div>})}</section>}
+      {entity.smt4?.evolution&&<section className="acquire"><h2>{t('smt3.evolution')}</h2><button className="text-button" onClick={()=>navigate('compendium',entity.smt4!.evolution!.result)}>{entity.smt4.evolution.result} · {t('common.level',{level:entity.smt4.evolution.level})}</button></section>}
       {tarot && entity.p2 && <P2DetailFields entity={entity} />}
       {spellCards && entity.p1 && <P1DetailFields entity={entity} />}
       {strikers && !!entity.p5s?.combo_skills.length && <section className="skills strikers-combos">

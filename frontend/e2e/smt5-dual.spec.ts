@@ -1,0 +1,121 @@
+import {expect,test,type Page} from '@playwright/test'
+import {en} from '../src/i18n/en'
+import {ru} from '../src/i18n/ru'
+import {ja} from '../src/i18n/ja'
+import {ko} from '../src/i18n/ko'
+
+test.skip(process.env.FUSION_TEST_SMT5!=='1'&&process.env.FUSION_TEST_SMT5V!=='1'&&process.env.FUSION_TEST_SMT5_ORIGINAL!=='1','Authorized SMT V and Vengeance snapshots required.')
+
+async function choose(page:Page,label:string,value:string){
+ const trigger=page.getByRole('combobox',{name:label,exact:true})
+ await trigger.click()
+ const search=page.locator('.smt3-choice.is-open input[type=search]')
+ if(await search.count())await search.fill(value)
+ await page.getByRole('listbox',{name:label,exact:true}).locator('[data-choice-value="'+value+'"]').click()
+ await expect(trigger).toHaveAttribute('aria-expanded','false')
+}
+const cases={smt5:{a:'Pixie',b:'Mandrake',result:'Angel'},smt5v:{a:'Pixie',b:'Slime',result:'Neko Shogun'}} as const
+for(const [locale,m] of Object.entries({en,ru,ja,ko}))for(const [game,fixture] of Object.entries(cases)){
+ test(game+' catalogue and direct fusion '+locale,async({page,context,baseURL},testInfo)=>{
+  const errors:string[]=[]
+  page.on('pageerror',e=>errors.push(String(e)))
+  await context.route(/^https?:\/\//,r=>new URL(r.request().url()).origin===new URL(baseURL!).origin?r.continue():r.abort())
+  await context.addInitScript(l=>{localStorage.setItem('velvet-locale',l);localStorage.setItem('velvet-visit-warning-optout','1')},locale)
+  await page.setViewportSize({width:390,height:844})
+  await page.goto('/#/'+game+'/compendium/Pixie')
+  await expect(page.locator('.poster h1')).toBeVisible()
+  await expect(page.locator('.source-disclosure')).toContainText(m[game==='smt5'?'smt5.scope':'smt5v.scope'])
+  await expect(page.locator('.affinities .match')).toHaveCount(7)
+  await expect(page.locator('.smt4-potentials').first()).toContainText(m['smt4.potentials'])
+  if(game==='smt5v')await expect(page.locator('.smt5-innate').first()).toContainText(m['smt5.innate'])
+  await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true)
+  await page.goto('/#/'+game+'/fusion/'+fixture.result)
+  await page.getByLabel(m['smt3.protagonist'],{exact:true}).fill('30')
+  await choose(page,m['fusion.ingredient'].replace('{number}','1'),fixture.a)
+  await choose(page,m['fusion.ingredient'].replace('{number}','2'),fixture.b)
+  await page.getByRole('button',{name:m['fusion.calculate'],exact:true}).click()
+  await expect(page.locator('.smt3-result')).toContainText(fixture.result)
+  await expect(page.locator('.smt3-result')).toHaveAttribute('data-smt4-status','available')
+  await page.getByRole('button',{name:m['smt3.findRecipes'],exact:true}).click()
+  await expect(page.locator('.smt4-recipes')).toBeVisible()
+  await page.goto('/#/'+game+'/tree/'+fixture.result)
+  await expect(page.locator('.smt3-tree-scroll')).toBeVisible()
+  await page.goto('/#/'+game+'/build/'+fixture.result)
+  await expect(page.getByRole('heading',{name:m['nav.build'],exact:true})).toBeVisible()
+  await page.getByRole('button',{name:m['smt5.essence'],exact:true}).click()
+  await expect(page.getByRole('combobox',{name:m['smt5.essenceSelect'],exact:true})).toBeVisible()
+  await page.setViewportSize({width:1440,height:900})
+  await page.goto('/#/'+game+'/compendium/'+(game==='smt5v'?'Marici':'Shiva'))
+  await expect(page.locator('.poster h1')).toBeVisible()
+  await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true)
+  if(locale==='en')await page.screenshot({path:testInfo.outputPath('catalogue-desktop.png'),fullPage:true})
+  expect(errors).toEqual([])
+ })
+}
+test('SMT V actual Essence and final selected skills in visible controls',async({page,context})=>{
+ await context.addInitScript(()=>{localStorage.setItem('velvet-locale','en');localStorage.setItem('velvet-visit-warning-optout','1')})
+ await page.setViewportSize({width:1440,height:900})
+ await page.goto('/#/smt5/build/Pixie')
+ await page.getByLabel(en['smt5.skillSlots'],{exact:true}).fill('4')
+ await page.getByText(en['smt5.miracles'],{exact:true}).first().click()
+ await choose(page,en['smt5.essenceArts'],'0')
+ await page.getByRole('button',{name:en['smt5.essence'],exact:true}).click()
+ await choose(page,en['smt5.essenceSelect'],'Pixie')
+ await choose(page,en['smt5.recipient'],'Nahobino')
+ await choose(page,en['smt5.essenceOwned'],'yes')
+ const current=page.locator('.smt3-skill-picker').first()
+ await current.getByRole('checkbox',{name:'Agi',exact:true}).check()
+ const final=page.locator('.smt3-skill-picker').nth(1)
+ await final.getByRole('checkbox',{name:'Agi',exact:true}).check()
+ await final.getByRole('checkbox',{name:'Dia',exact:true}).check()
+ await page.getByRole('button',{name:en['smt5.essence'],exact:true}).last().click()
+ await expect(page.locator('.smt3-result')).toHaveAttribute('data-smt4-status','available')
+ await expect(page.locator('.smt3-result')).toContainText('Dia')
+})
+test('Vengeance route expansion, canon, and Godborn controls',async({page,context})=>{
+ await context.addInitScript(()=>{localStorage.setItem('velvet-locale','en');localStorage.setItem('velvet-visit-warning-optout','1')})
+ await page.goto('/#/smt5v/tree/Neko%20Shogun')
+ await page.getByLabel(en['smt3.protagonist'],{exact:true}).fill('30')
+ await page.getByText(en['smt3.ownedDonors']+' (0)',{exact:true}).click()
+ const picker=page.locator('.smt3-unlock-picker')
+ await picker.getByRole('checkbox',{name:/Pixie.*Lv. 2/}).check()
+ await picker.getByRole('checkbox',{name:/Slime.*Lv. 1/}).check()
+ await page.getByRole('button',{name:en['tree.optimize'],exact:true}).click()
+ await expect(page.locator('.smt3-result')).toHaveAttribute('data-smt4-status','found')
+ await expect(page.locator('.smt3-node-card')).toHaveCount(3)
+ await expect(page.getByLabel(en['smt5.godborn'],{exact:true})).toBeDisabled()
+ await expect(page.getByLabel(en['smt5.levelCap'],{exact:true})).toBeEnabled()
+ await page.getByLabel(en['smt3.newGamePlus'],{exact:true}).check()
+ await page.getByLabel(en['smt5.godborn'],{exact:true}).check()
+ await page.getByLabel(en['smt5.levelCap'],{exact:true}).check()
+ await page.getByLabel(en['smt3.protagonist'],{exact:true}).fill('150')
+ await page.getByLabel(en['smt3.newGamePlus'],{exact:true}).uncheck()
+ await expect(page.getByLabel(en['smt5.godborn'],{exact:true})).not.toBeChecked()
+ await expect(page.getByLabel(en['smt5.levelCap'],{exact:true})).toBeChecked()
+ await expect(page.getByLabel(en['smt3.protagonist'],{exact:true})).toHaveValue('150')
+ await page.getByLabel(en['smt5.levelCap'],{exact:true}).uncheck()
+ await expect(page.getByLabel(en['smt3.protagonist'],{exact:true})).toHaveValue('')
+})
+
+
+test('Sutra cap and reference Miracles on both editions',async({page,context})=>{
+ await context.addInitScript(()=>{localStorage.setItem('velvet-locale','en');localStorage.setItem('velvet-visit-warning-optout','1')})
+ for(const game of ['smt5','smt5v']){
+  await page.goto('/#/'+game+'/build/Pixie')
+  await page.getByText(en['smt5.miracles'],{exact:true}).first().click()
+  await page.getByRole('button',{name:en['smt5.miracles'],exact:true}).click()
+  await expect(page.locator('.smt5-essence-results')).toContainText('Rank Violation')
+  if(game==='smt5'){
+   await page.getByText(en['smt5.magatsuhiReference'],{exact:true}).first().click()
+   await page.getByRole('button',{name:en['smt5.magatsuhiReference'],exact:true}).click()
+   await expect(page.locator('.smt5-essence-results').last()).toContainText('Shield of God')
+  }
+  await page.getByRole('button',{name:en['smt5.potentialEnhance'],exact:true}).click()
+  await choose(page,en['smt5.demonPotential'],'healing')
+  await page.getByLabel(en['smt5.currentPotential'],{exact:true}).fill('4')
+  await page.getByLabel(en['smt5.sutras'],{exact:true}).fill('10')
+  await page.getByRole('button',{name:en['smt5.potentialEnhance'],exact:true}).last().click()
+  await expect(page.locator('.smt3-result')).toHaveAttribute('data-smt4-status','available')
+  await expect(page.locator('.smt3-result')).toContainText('+5')
+ }
+})

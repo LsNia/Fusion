@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { BookOpen, Check, ChevronDown, ChevronRight, GitFork, Globe, Layers, LibraryBig, Pin, Settings, Sparkles, Swords, UserRound, X } from 'lucide-react'
-import { api, ApiError, isSpellCardEdition, isStrikersEdition, isTarotEdition, message, resolveEditionMetadata, type Catalog, type EditionMetadata, type Entry, type Game, type Mark, type PlanMode, type Preferences, type Save, type User } from './api'
+import { api, ApiError, isSpellCardEdition, isStrikersEdition, isTarotEdition, isSmt4Edition, isSmt5Edition, message, resolveEditionMetadata, type Catalog, type EditionMetadata, type Entry, type Game, type Mark, type PlanMode, type Preferences, type Save, type User } from './api'
 import { Auth, Library, Profile } from './Account'
 import { Compendium } from './Compendium'
 import { DataSources, SourceDisclosure } from './Provenance'
@@ -12,6 +12,8 @@ import { SummoningPlanner } from './Summoning'
 import { SpellCardFusion } from './SpellCardFusion'
 import { StrikersFusion } from './StrikersFusion'
 import { Smt3Build, Smt3Fusion, Smt3TreeSwitch } from './Smt3Advanced'
+import { Smt4FusionView, Smt4TreeView, Smt4BuildView } from './Smt4Workbench'
+import { Smt5FusionView, Smt5TreeView, Smt5BuildView } from './Smt5Workbench'
 import { VisitWarning } from './VisitWarning'
 import { NoDataDemo } from './NoDataDemo'
 import { LocaleProvider, guestLocaleKey, isLocale, languageNames, localeTools, locales, msg, persistGuestLocale, readGuestLocale, type Locale, type MessageRef } from './i18n'
@@ -405,6 +407,16 @@ export default function App() {
     </div>
     const data = { game: version, catalog, metadata, selected, lookup, toggle }
     const key = [version.id, selected.name, route.record].join('/')
+    if (isSmt5Edition(version.id)) {
+      if (route.page==='fusion') return <Smt5FusionView key={key} {...data}/>
+      if (route.page==='tree') return <Smt5TreeView key={key} {...data} owned={owned} saved={saved} save={save} library={()=>setModal('saved')}/>
+      if (route.page==='build') return <Smt5BuildView key={key} {...data} saved={saved} save={save} library={()=>setModal('saved')}/>
+    }
+    if (isSmt4Edition(version.id)) {
+      if (route.page==='fusion') return <Smt4FusionView key={key} {...data}/>
+      if (route.page==='tree') return <Smt4TreeView key={key} {...data} owned={owned} saved={saved} save={save} library={()=>setModal('saved')}/>
+      if (route.page==='build') return <Smt4BuildView key={key} {...data} saved={saved} save={save} library={()=>setModal('saved')}/>
+    }
     switch (route.page) {
       case 'compendium': return <Compendium key={version.id} {...data} detail={!!route.name} />
       case 'collection': return <Compendium key={version.id + '-collection'} {...data} collection />

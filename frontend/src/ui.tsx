@@ -31,7 +31,7 @@ export function Choice({ value, label, onChange, children, icon }: {
   label: string; value: string; onChange: (value: string) => void; children: ReactNode; icon?: ReactNode
 }) {
   const game=useContext(EditionArtContext)
-  if(game==='smt3') {
+  if(game==='smt3'||game==='smt4'||game==='smt4a'||game==='smt5'||game==='smt5v') {
     const options:ChoiceOption[] = Children.toArray(children).flatMap(node=>{
       if(!isValidElement<{value?:string;children?:ReactNode;disabled?:boolean}>(node)||node.type!=='option')return []
       const title=Children.toArray(node.props.children).map(String).join('')
@@ -51,7 +51,7 @@ export function PersonaChoice({ entities, name, onChange, label, empty = false }
 }) {
   const { t, personaLabel, arcana } = useI18n()
   const game=useContext(EditionArtContext)
-  if(game==='smt3') {
+  if(game==='smt3'||game==='smt4'||game==='smt4a'||game==='smt5'||game==='smt5v') {
     const options:ChoiceOption[]=entities.map(entity=>({value:entity.name,title:personaLabel(entity),detail:arcana(entity.arcana),level:t('common.level',{level:entity.level}),search:(entity.name_ja??'')+' '+entity.arcana}))
     if(empty)options.unshift({value:'',title:t('common.selectPersona')})
     return <Smt3Select label={label??t('common.persona')} value={name} onChange={onChange} options={options} searchable showLabel/>
@@ -121,6 +121,10 @@ export function Portrait({ entity, large = false }: { entity: Entity; large?: bo
     <TvMinimal strokeWidth={1.5} /><span>{large ? arcana(entity.arcana) : entity.arcana.slice(0, 1)}</span>
   </span>
   if (game === 'smt3') return <span aria-hidden="true" className={'portrait neutral-mark nocturne-mark' + (large ? ' big' : '')}><Orbit strokeWidth={1.4}/><span>{large ? arcana(entity.arcana) : entity.arcana.slice(0,1)}</span></span>
+  if (game === 'smt4') return <span aria-hidden="true" className={'portrait neutral-mark smt4-sigil-mark'+(large?' big':'')}><Shield strokeWidth={1.4}/><span>{large?arcana(entity.arcana):entity.arcana.slice(0,1)}</span></span>
+  if (game === 'smt4a') return <span aria-hidden="true" className={'portrait neutral-mark smt4a-sigil-mark'+(large?' big':'')}><Crosshair strokeWidth={1.4}/><span>{large?arcana(entity.arcana):entity.arcana.slice(0,1)}</span></span>
+  if (game === 'smt5') return <span aria-hidden="true" className={'portrait neutral-mark smt5-sigil-mark'+(large?' big':'')}><Orbit strokeWidth={1.4}/><span>{large?arcana(entity.arcana):entity.arcana.slice(0,1)}</span></span>
+  if (game === 'smt5v') return <span aria-hidden="true" className={'portrait neutral-mark smt5v-sigil-mark'+(large?' big':'')}><Aperture strokeWidth={1.4}/><span>{large?arcana(entity.arcana):entity.arcana.slice(0,1)}</span></span>
   // Safe neutral fallback for an edition without its own visual profile.
   return <span aria-hidden="true" className={'portrait neutral-mark' + (large ? ' big' : '')}>
     <CircleDot strokeWidth={1.5} /><span>{large ? arcana(entity.arcana) : entity.arcana.slice(0, 1)}</span>
@@ -138,7 +142,7 @@ export function ElementIcon({ element, size = 18 }: { element: string; size?: nu
   const index = longElements[kind]
   const Icon = symbols[index] ?? ({
     slash: Sword, strike: Hammer, pierce: ArrowUpRight, light: Sun, dark: Skull, almighty: CircleDot,
-    healing: Heart, heal: Heart, recovery: Heart, passive: Shield, support: Sparkles, ailment: MoonStar, special: Asterisk,
+    healing: Heart, heal: Heart, recovery: Heart, passive: Shield, support: Sparkles, ailment: MoonStar, special: Asterisk, innate: Sparkles, magatsuhi: Sun,
     thrust: ArrowUpRight, attack: Swords, water: Droplets, earth: Mountain, nerve: Activity, mind: Brain, almighty_special: Sparkles,
     one_hand_sword: Sword, two_hand_sword: Swords, spear: ArrowUpRight, axe: Hammer, whip: Wind, thrown: ArrowUpRight, arrow: ArrowUpRight,
     fist: Hammer, handgun: Crosshair, machine_gun: Crosshair, shotgun: Crosshair, rifle: Crosshair, technique: Sparkles, rush: Swords,

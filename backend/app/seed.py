@@ -62,7 +62,8 @@ def check_snapshot(data: dict, edition: str = ROYAL_EDITION) -> None:
     spell_cards = capabilities is not None and capabilities.mechanics == "spell_card_fusion"
     strikers = capabilities is not None and capabilities.mechanics == "strikers_fusion"
     affinity_count = 10
-    learned_min, learned_max = (1, 8) if summoning or spell_cards else (0, 99)
+    learned_min, learned_max = (1, 8) if summoning or spell_cards else (0, 120 if edition == "smt4a" else 99)
+    max_base_level = 120 if edition == "smt4a" else 99
     affinity_codes = {"-", "wk", "rs", "nu", "rp", "ab"}
     if edition not in LEGACY_EDITION_IDS:
         metadata = validate_edition_metadata(
@@ -89,7 +90,7 @@ def check_snapshot(data: dict, edition: str = ROYAL_EDITION) -> None:
                 or any(not isinstance(code, str) or code not in affinity_codes for code in elems)
                 or not isinstance(learned, dict) or not learned.keys() <= skills
                 or not all(type(value) is int and learned_min <= value <= learned_max for value in learned.values())
-                or type(level) is not int or not 1 <= level <= 99):
+                or type(level) is not int or not 1 <= level <= max_base_level):
             raise ValueError(f"Invalid data for {entry['name']}")
         condition_sources = entry.get("condition_source_ids", [])
         if (not isinstance(condition_sources, list)

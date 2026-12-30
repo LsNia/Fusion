@@ -72,7 +72,7 @@ const schoolKeys: Record<string, string> = {
   phys: 'phys', physical: 'phys', gun: 'gun', fire: 'fire', ice: 'ice', elec: 'electric', electric: 'electric',
   wind: 'wind', psy: 'psy', psychic: 'psy', psychokinesis: 'psy', nuke: 'nuclear', nuclear: 'nuclear',
   bless: 'bless', curse: 'curse', almighty: 'almighty', healing: 'healing', heal: 'healing',
-  recovery: 'healing', ailment: 'ailment', passive: 'passive', support: 'support', trait: 'trait',
+  recovery: 'healing', ailment: 'ailment', passive: 'passive', support: 'support', trait: 'trait', innate:'innate', magatsuhi:'magatsuhi',
   slash: 'slash', strike: 'strike', pierce: 'pierce', light: 'light', dark: 'dark', special: 'special',
   force:'force', negotiation:'negotiation', thrust: 'thrust', attack: 'attack', water: 'water', earth: 'earth', nerve: 'nerve', mind: 'mind', almighty_special: 'almighty_special',
   one_hand_sword:'one_hand_sword', two_hand_sword:'two_hand_sword', spear:'spear', axe:'axe', whip:'whip', thrown:'thrown', arrow:'arrow', fist:'fist', handgun:'handgun', machine_gun:'machine_gun', shotgun:'shotgun', rifle:'rifle', technique:'technique', rush:'rush', blast:'blast', gravity:'gravity', expel:'expel', miracle:'miracle', death:'death', occult:'occult', prayer:'prayer', normal:'normal',
@@ -93,7 +93,7 @@ const nocturneLabels: Partial<Record<MessageKey,MessageKey>> = {
 }
 export function localeTools(locale: Locale, game?: string) {
   const t = (value: MessageKey | MessageRef, values?: Values) =>
-    translate(locale, game === 'smt3' && typeof value === 'string' ? nocturneLabels[value] ?? value : value, values)
+    translate(locale, (game==='smt4'||game==='smt4a'||game==='smt5'||game==='smt5v')&&value==='source.recordSources'?'smt4.recordSources':game?.startsWith('smt') && typeof value === 'string' ? nocturneLabels[value] ?? value : value, values)
   const term = (prefix: string, value: string) => {
     const key = (prefix + '.' + value) as MessageKey
     return Object.prototype.hasOwnProperty.call(en, key) ? t(key) : value

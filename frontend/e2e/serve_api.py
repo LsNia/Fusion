@@ -42,7 +42,17 @@ if __name__ == "__main__":
             # All calls must share this process and transaction: the SQLite
             # memory database cannot be initialized by a separate subprocess.
             seed(session, edition="p5r")
-            if os.getenv("FUSION_TEST_SMT3") == "1":
+            if os.getenv("FUSION_TEST_SMT5") == "1":
+                seed(session, edition="smt5")
+                seed(session, edition="smt5v")
+            elif os.getenv("FUSION_TEST_SMT5_ORIGINAL") == "1":
+                seed(session, edition="smt5")
+            elif os.getenv("FUSION_TEST_SMT5V") == "1":
+                seed(session, edition="smt5v")
+            elif os.getenv("FUSION_TEST_SMT4") == "1":
+                seed(session, edition="smt4")
+                seed(session, edition="smt4a")
+            elif os.getenv("FUSION_TEST_SMT3") == "1":
                 seed(session, edition="smt3")
             else:
                 seed(session, edition="p5")

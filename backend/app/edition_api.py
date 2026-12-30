@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from typing import Literal
 
 
-Mechanics = Literal["fusion", "tarot_summoning", "spell_card_fusion", "strikers_fusion"]
+Mechanics = Literal["fusion", "tarot_summoning", "spell_card_fusion", "strikers_fusion", "stateful_demon_fusion"]
 
 
 @dataclass(frozen=True, slots=True)
@@ -44,6 +44,10 @@ _EDITION_API_CAPABILITIES = {
     # minimum levels; its independent API does not expose standard fusion.
     "p5s": EditionApiCapabilities(0, False, False, False, "strikers_fusion"),
     "smt3": EditionApiCapabilities(2, False, False, False),
+    "smt4": EditionApiCapabilities(4, False, False, False, "stateful_demon_fusion"),
+    "smt4a": EditionApiCapabilities(4, False, False, False, "stateful_demon_fusion"),
+    "smt5": EditionApiCapabilities(4, False, False, False, "stateful_demon_fusion"),
+    "smt5v": EditionApiCapabilities(4, False, False, False, "stateful_demon_fusion"),
 }
 
 

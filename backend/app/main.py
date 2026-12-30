@@ -9,7 +9,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
-from . import auth, build_routes, catalog, demo, records, strikers_routes, smt3_routes
+from . import auth, build_routes, catalog, demo, records, strikers_routes, smt3_routes, smt4_routes, smt4a_routes, smt5_routes, smt5v_routes
 from .request_security import BodyLimitMiddleware, ProductionBoundaryMiddleware
 from .settings import settings
 from .db import get_db
@@ -28,6 +28,10 @@ app.include_router(catalog.router, prefix="/api")
 app.include_router(build_routes.router, prefix="/api")
 app.include_router(strikers_routes.router, prefix="/api")
 app.include_router(smt3_routes.router, prefix="/api")
+app.include_router(smt4_routes.router, prefix="/api")
+app.include_router(smt4a_routes.router, prefix="/api")
+app.include_router(smt5_routes.router, prefix="/api")
+app.include_router(smt5v_routes.router, prefix="/api")
 app.include_router(demo.router, prefix="/api")
 app.include_router(auth.router, prefix="/api")
 app.include_router(records.router, prefix="/api")
@@ -76,7 +80,7 @@ async def privacy_headers(request: Request, call_next):
         if request.scope.get("scheme") == "https":
             response.headers["Strict-Transport-Security"] = "max-age=31536000"
     if (request.url.path.startswith(("/api/auth", "/api/me", "/api/records"))
-            or request.url.path.startswith("/api/games/smt3/advanced/")
+            or request.url.path.startswith(("/api/games/smt3/advanced/", "/api/games/smt4/advanced/", "/api/games/smt4a/advanced/","/api/games/smt5/advanced/","/api/games/smt5v/advanced/"))
             or request.url.path.startswith("/api/games/") and request.url.path.endswith(("/optimize-build", "/summoning-plan", "/spell-fuse", "/strikers-fuse", "/strikers-plan"))):
         response.headers["Cache-Control"] = "no-store"
     return response

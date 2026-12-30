@@ -7,7 +7,7 @@ export const editionScope = (game: string) => game === 'p3-fes'
   ? 'common.fesJourneyScope' as const : game === 'p3p' ? 'common.portableScope' as const
   : game === 'p2-is' ? 'common.p2IsScope' as const : game === 'p2-ep' ? 'common.p2EpScope' as const
   : game === 'p1-ps1' ? 'common.p1Ps1Scope' as const : game === 'p1-psp' ? 'common.p1PspScope' as const
-  : game === 'p5s' ? 'common.p5sScope' as const : game === 'smt3' ? 'common.smt3Scope' as const : undefined
+  : game === 'p5s' ? 'common.p5sScope' as const : game === 'smt3' ? 'common.smt3Scope' as const : game === 'smt4' ? 'smt4.scopeIV' as const : game === 'smt4a' ? 'smt4.scopeA' as const : game === 'smt5' ? 'smt5.scope' as const : game==='smt5v'?'smt5v.scope' as const: undefined
 export type P2PartyGrade = 'x' | 'w' | '-' | 's' | 'n'
 export type P2ExtraSkill = { name: string; kind: 'mutation' | 'rumor' | 'fusion_spell'; source_id: string }
 export type P2Details = {
@@ -44,6 +44,10 @@ export type Entity = {
   p1?: P1Details
   p5s?: StrikersDetails
   smt3?: { hp: number; mp: number }
+  smt4?: { hp: number; mp: number; unlock_category?: string|null; alignment?: string; resist_values?: number[]; resist_flags?: number[]; ailments?: {value:number;flag:number}[]; evolution?: {result:string;level:number}|null }
+  smt4a?: { hp: number; mp: number; potentials?: Record<string,number>; ailments?: Record<string,string>; resist_modifiers?: Record<string,number>|null }
+  smt5?: { hp: number; mp: number; potentials?: Record<string,number>; ailments?: Record<string,string|null>; unlock_category?: string|null; magatsuhi?: (string|{kind:string;skill:string;requirements?:unknown})[]; essence?:unknown }
+  smt5v?: { hp: number; mp: number; potentials?: Record<string,number>; ailments?: Record<string,string|null>; unlock_category?: string|null; magatsuhi?: {kind:string;skill:string;requirements?:unknown}[]; innate?:string|null; essence?:unknown }
   condition_source_ids?: string[]
   source_id: string
 }
@@ -55,6 +59,10 @@ export type Skill = {
   source_id: string
   unique?: string
   transferable?: boolean
+  smt4?: { rank?: number; native_only?: boolean; demon_inheritable?: boolean; flynn_inheritable?: boolean; mutation_allowed?: boolean }
+  smt4a?: { rank?: number; native_only?: boolean; power?: number; min_hits?: number; max_hits?: number; accuracy?: number; critical?: number; smirk_effect?: unknown[] }
+  smt5?: {rank?:number;native_only?:boolean;magatsuhi?:boolean;nahobino_only?:boolean}
+  smt5v?: {rank?:number;native_only?:boolean;innate?:boolean;magatsuhi?:boolean;nahobino_only?:boolean}
 }
 export type Source = {
   id: string; url: string; status: string; imported: string; notes: string; conflicts: string
@@ -84,8 +92,12 @@ export type CatalogMetadata = {
   source_only: string[]
   max_ingredients?: number
   smt3_advanced?: 'stateful_v1'
+  smt4_advanced?: 'stateful_v1'
+  smt4a_advanced?: 'stateful_v1'
+  smt5_advanced?: 'stateful_v1'
+  smt5v_advanced?: 'stateful_v1'
   inheritance_scope: 'ordinary_native_donor' | 'native_rank_only' | 'native_level_only'
-  mechanics?: 'tarot_summoning' | 'spell_card_fusion' | 'strikers_fusion'
+  mechanics?: 'tarot_summoning' | 'spell_card_fusion' | 'strikers_fusion' | 'stateful_demon_fusion'
   spell_cards_per_fusion?: number
   strikers_max_ingredients?: number
   stat_elements?: string[]
@@ -104,6 +116,8 @@ export const isPersonaFive = (game: string) => game === 'p5' || game === 'p5r'
 export const isTarotEdition = (game: string) => game === 'p2-is' || game === 'p2-ep'
 export const isSpellCardEdition = (game: string) => game === 'p1-ps1' || game === 'p1-psp'
 export const isStrikersEdition = (game: string) => game === 'p5s'
+export const isSmt4Edition = (game: string) => game === 'smt4' || game === 'smt4a'
+export const isSmt5Edition=(game:string)=>game==='smt5'||game==='smt5v'
 type FusionCapabilities = { pagedRecipes: boolean; currentTripleLevels: boolean; maxIngredients: number }
 const exactFusionCapabilities = {
   p5:  { pagedRecipes: false, currentTripleLevels: false, maxIngredients: 6 },
@@ -334,6 +348,34 @@ export function resolveEditionMetadata(game: string, catalog: Catalog): EditionM
   if (game === 'p2-is' || game === 'p2-ep') return resolveTarotMetadata(game, catalog)
   if (game === 'p1-ps1' || game === 'p1-psp') return resolveSpellMetadata(game, catalog)
   if (game === 'p5s') return resolveStrikersMetadata(catalog)
+  if (isSmt5Edition(game)) {
+    const spec=catalog.metadata
+    const elements=['phys','fire','ice','electric','force','light','dark']
+    if(!spec||(game==='smt5'?spec.smt5_advanced:spec.smt5v_advanced)!=='stateful_v1'||spec.source_id!==game+'-metadata'
+      ||!catalog.sources.some(r=>r.id===spec.source_id)||!catalog.entities.some(e=>e.name===spec.default_persona)
+      ||!uniqueStrings(spec.affinity_elements)||!exactList(spec.affinity_elements,elements)||!uniqueStrings(spec.skill_elements)
+      ||Object.entries(p5AffinityCodes).some(([k,v])=>spec.affinity_codes[k]!==v)||featureKeys.some(k=>spec.features[k]!==false)
+      ||!uniqueStrings(spec.source_only)||!Number.isInteger(spec.max_ingredients)||(spec.max_ingredients??0)<2||(spec.max_ingredients??0)>12
+      ||catalog.entities.length!==(game==='smt5'?229:275)||new Set(catalog.entities.map(e=>e.name)).size!==catalog.entities.length
+      ||catalog.entities.some(e=>!Number.isInteger(e.level)||e.level<1||e.level>99||e.stats.length!==5||!e.stats.every(nonnegative)||e.elems.length!==elements.length||!e[game==='smt5'?'smt5':'smt5v']||e.elems.some(c=>!Object.prototype.hasOwnProperty.call(spec.affinity_codes,c)))
+      ||catalog.skills.some(r=>!spec.skill_elements.includes(r.element)))return undefined
+    return spec
+  }
+  if (isSmt4Edition(game)) {
+    const spec = catalog.metadata
+    const max = game==='smt4a'?120:99
+    const elements=['phys','gun','fire','ice','electric','force',...(game==='smt4'?['expel','death']:['light','dark'])]
+    if (!spec || (game==='smt4'?spec.smt4_advanced:spec.smt4a_advanced)!=='stateful_v1' || spec.source_id!==game+'-metadata' || !catalog.sources.some(r=>r.id===spec.source_id)
+        || !catalog.entities.some(e=>e.name===spec.default_persona) || !uniqueStrings(spec.affinity_elements)
+        || !exactList(spec.affinity_elements,elements) || !uniqueStrings(spec.skill_elements)
+        || Object.entries(p5AffinityCodes).some(([k,v])=>spec.affinity_codes[k]!==v)
+        || featureKeys.some(k=>spec.features[k]!==false) || !uniqueStrings(spec.source_only)
+        || !Number.isInteger(spec.max_ingredients) || (spec.max_ingredients??0)<2 || (spec.max_ingredients??0)>4
+        || new Set(catalog.entities.map(e=>e.name)).size!==catalog.entities.length
+        || catalog.entities.some(e=>!Number.isInteger(e.level)||e.level<1||e.level>max||e.stats.length!==5||!e.stats.every(nonnegative)||e.elems.length!==spec.affinity_elements.length||e.elems.some(c=>!Object.prototype.hasOwnProperty.call(spec.affinity_codes,c)))
+        || catalog.skills.some(r=>!spec.skill_elements.includes(r.element))) return undefined
+    return spec
+  }
   if (game === 'smt3') {
     const spec = catalog.metadata
     const elements = ['phys','fire','ice','electric','force','expel','death','mind','nerve','curse']

@@ -18,10 +18,10 @@ HEADERS = {"X-Velvet": "1"}
 
 def test_public_manifest_contains_only_sizes_and_hashes():
     expected = {"p5r", "p5", "p3r", "p4g", "p4", "p3", "p3-fes", "p3p",
-                "p2-is", "p2-ep", "p1-ps1", "p1-psp", "p5s", "smt3"}
+                "p2-is", "p2-ep", "p1-ps1", "p1-psp", "p5s", "smt3", "smt4", "smt4a", "smt5", "smt5v"}
     assert set(snapshot_manifest.VERIFIED_SNAPSHOTS) == expected
     for digest in snapshot_manifest.VERIFIED_SNAPSHOTS.values():
-        assert 0 < digest.size < 1_000_000
+        assert 0 < digest.size < 2_000_000  # exact read bound remains size + 1 for each profile
         assert re.fullmatch(r"[a-f0-9]{64}", digest.sha256)
 
 

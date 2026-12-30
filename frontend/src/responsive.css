@@ -25,6 +25,15 @@
     .collection .index-top { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
     .collection .index-top .filter-extra { grid-column:1/-1; }
   }
+  /* Tablet navigation must fit translated labels without clipping or splitting words. */
+  @media (min-width:651px) and (max-width:880px) {
+    .masthead nav { width:100%; min-width:0; flex-wrap:wrap; justify-content:center; gap:0; }
+    .masthead .nav-item {
+      flex:1 1 min-content; min-width:min-content; height:auto; flex-direction:column; gap:3px;
+      white-space:normal; overflow-wrap:normal; word-break:normal; hyphens:none; text-wrap:balance;
+      font-size:.875rem; line-height:1.15; padding:6px 5px; text-align:center;
+    }
+  }
   @media (max-width:650px) {
     .app { --gutter:12px; --space:14px; }
     .app .header-inner { grid-template-columns:auto minmax(0,1fr) auto; gap:0 6px; }

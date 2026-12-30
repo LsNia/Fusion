@@ -27,6 +27,10 @@ from .fusion_reload import ReloadFusion
 from .fusion_vanilla import VanillaFusion
 from .fusion_strikers import StrikersFusion
 from .fusion_smt3 import NocturneFusion
+from .fusion_smt4 import SMT4Fusion
+from .fusion_smt4a import SMT4AFusion
+from .fusion_smt5 import SMT5Fusion
+from .fusion_smt5v import SMT5VFusion
 from .p1_metadata import validate_p1_content, validate_p1_runtime_rules
 from .p2_metadata import validate_p2_content, validate_p2_runtime_rules
 from .p5s_metadata import validate_strikers_content, validate_strikers_runtime_rules
@@ -50,11 +54,19 @@ ENGINES = {
     # Strikers uses its own target-selected fixed minimum-level recipes.
     "p5s": StrikersFusion,
     "smt3": NocturneFusion,
+    "smt4": SMT4Fusion,
+    "smt4a": SMT4AFusion,
+    "smt5": SMT5Fusion,
+    "smt5v": SMT5VFusion,
 }
 
 
 class CatalogAdapter(Protocol):
     by_name: dict[str, dict]
+
+
+class StatefulDemonAdapter(CatalogAdapter, Protocol):
+    """State is mandatory for recipes; do not use the stateless Persona API."""
 
 
 class SummoningAdapter(CatalogAdapter, Protocol):
@@ -115,7 +127,7 @@ class Snapshot:
     public: dict
     # Historical member name retained for existing fusion clients/tests;
     # the explicit mechanics tag decides which contract may be used.
-    fusion: FusionAdapter | SummoningAdapter | SpellCardAdapter | StrikersAdapter
+    fusion: FusionAdapter | SummoningAdapter | SpellCardAdapter | StrikersAdapter | StatefulDemonAdapter
     mechanics: Mechanics = "fusion"
 
 
@@ -132,6 +144,8 @@ NOT_STRIKERS = "This edition does not use Strikers recipes."
 
 
 def require_fusion(data: Snapshot) -> FusionAdapter:
+    if data.mechanics == "stateful_demon_fusion":
+        raise HTTPException(422, "This edition requires the state-aware demon fusion API.")
     if data.mechanics == "strikers_fusion":
         raise HTTPException(422, STRIKERS_ONLY)
     if data.mechanics == "spell_card_fusion":
@@ -284,7 +298,7 @@ def read_snapshot(db: Session, game: str) -> Snapshot:
         try:
             adapter = ENGINES[edition.engine](ordered, skills, specials, rules.data)
         except (ValueError, KeyError, TypeError):
-            if game != "smt3":
+            if game not in {"smt3", "smt4", "smt4a", "smt5", "smt5v"}:
                 raise
             raise HTTPException(404, "This edition has no published dataset yet.") from None
     return Snapshot(public, adapter, capabilities.mechanics)
@@ -537,6 +551,18 @@ def validate_record(db: Session, game: str, kind: str, entity: str, payload: dic
     if entity not in data.fusion.by_name:
         raise HTTPException(422, "Unknown Persona in this edition.")
     if kind not in {"plan", "build"}:
+        return
+    if data.mechanics == "stateful_demon_fusion":
+        # Save only specifications, not a purported executable stateful route.
+        # The current game state is deliberately requested again on recalculation.
+        if kind == "plan" and not set(payload["owned"]) <= data.fusion.by_name.keys():
+            raise HTTPException(422, "Unknown ingredient.")
+        if kind == "build":
+            allowed = set(data.fusion.by_name[entity]["skills"]) | {
+                row["name"] for row in data.public["skills"] if row.get("transferable") is True
+            }
+            if not set(payload["skills"]) <= allowed:
+                raise HTTPException(422, "A skill is unavailable for this Persona.")
         return
     fusion = require_fusion(data)
     if kind == "build" and game == "smt3":

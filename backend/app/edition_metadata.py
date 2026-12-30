@@ -1,6 +1,10 @@
 """Strict edition-specific metadata and source-only boundaries."""
 
 from .smt3_metadata import validate_smt3_content, validate_smt3_metadata, validate_smt3_runtime_rules
+from .smt4_metadata import validate_smt4_content, validate_smt4_metadata, validate_smt4_runtime_rules
+from .smt4a_metadata import validate_smt4a_content, validate_smt4a_metadata, validate_smt4a_runtime_rules
+from .smt5_metadata import validate_smt5_content, validate_smt5_metadata, validate_smt5_runtime_rules
+from .smt5v_metadata import validate_smt5v_content, validate_smt5v_metadata, validate_smt5v_runtime_rules
 
 from .p5s_metadata import (
     validate_strikers_content, validate_strikers_metadata, validate_strikers_runtime_rules,
@@ -883,6 +887,10 @@ _METADATA_VALIDATORS = {
     "p1-psp": validate_psp_metadata,
     "p5s": validate_strikers_metadata,
     "smt3": validate_smt3_metadata,
+    "smt4": validate_smt4_metadata,
+    "smt4a": validate_smt4a_metadata,
+    "smt5": validate_smt5_metadata,
+    "smt5v": validate_smt5v_metadata,
 }
 _CONTENT_VALIDATORS = {
     RELOAD_EDITION: validate_reload_content,
@@ -897,6 +905,10 @@ _CONTENT_VALIDATORS = {
     "p1-psp": validate_psp_content,
     "p5s": validate_strikers_content,
     "smt3": validate_smt3_content,
+    "smt4": validate_smt4_content,
+    "smt4a": validate_smt4a_content,
+    "smt5": validate_smt5_content,
+    "smt5v": validate_smt5v_content,
 }
 
 
@@ -911,6 +923,10 @@ _RUNTIME_RULE_VALIDATORS = {
     "p1-psp": validate_psp_runtime_rules,
     "p5s": validate_strikers_runtime_rules,
     "smt3": validate_smt3_runtime_rules,
+    "smt4": validate_smt4_runtime_rules,
+    "smt4a": validate_smt4a_runtime_rules,
+    "smt5": validate_smt5_runtime_rules,
+    "smt5v": validate_smt5v_runtime_rules,
 }
 
 

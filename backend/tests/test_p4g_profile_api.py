@@ -163,9 +163,15 @@ def test_golden_gate_and_exact_validation_before_sql(tmp_path, monkeypatch):
 
     # Even a registered adapter cannot use the legacy positional schema if no
     # exact metadata/content profile is configured for its own edition.
-    monkeypatch.setitem(catalog.ENGINES, "smt5", FixtureGoldenAdapter)
-    with pytest.raises(ValueError, match="No metadata profile for edition smt5"):
-        seed(db, path, edition="smt5")
+    # All 18 registry profiles now have real metadata. Simulate an absent
+    # exact profile instead of relying on an edition remaining unimplemented.
+    from app import edition_metadata
+    with monkeypatch.context() as no_profile:
+        no_profile.setitem(catalog.ENGINES, "smt5", FixtureGoldenAdapter)
+        no_profile.delitem(edition_metadata._METADATA_VALIDATORS, "smt5")
+        no_profile.delitem(edition_metadata._CONTENT_VALIDATORS, "smt5")
+        with pytest.raises(ValueError, match="No metadata profile for edition smt5"):
+            seed(db, path, edition="smt5")
     assert db.mock_calls == []
 
     monkeypatch.setitem(catalog.ENGINES, "p4g", FixtureGoldenAdapter)

@@ -93,7 +93,7 @@ def test_cli_rejects_bad_selection_before_opening_transaction(monkeypatch, capsy
     monkeypatch.delitem(catalog.ENGINES, "p5", raising=False)
     for args, message in (
         (("--edition", "p5r", "--edition", "p5r"), "Specify each edition only once."),
-        (("--edition", "p5r", "--edition", "smt5"), "No registered adapter for edition smt5"),
+        (("--edition", "p5r", "--edition", "smt-future"), "No registered adapter for edition smt-future"),
         (("--edition", "p5r", "--edition", "p5"), "No registered adapter for edition p5"),
         (("--edition", "p5r", "--edition", "p5", "--path", "unused.json"),
          "--path requires exactly one edition."),

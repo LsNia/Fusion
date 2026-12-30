@@ -34,6 +34,7 @@ def test_exact_api_capabilities_and_registry_failclosed(monkeypatch):
                for game in ("p1-ps1", "p1-psp"))
     assert edition_api_capabilities("p5s") == EditionApiCapabilities(0, False, False, False, "strikers_fusion")
     assert edition_api_capabilities("smt3") == EditionApiCapabilities(2, False, False, False)
+    assert all(edition_api_capabilities(game) == EditionApiCapabilities(4, False, False, False, "stateful_demon_fusion") for game in ("smt4", "smt4a", "smt5", "smt5v"))
     assert edition_api_capabilities("p3-answer") is None
     assert edition_api_capabilities("p4-future") is None
     assert MAX_API_INGREDIENTS == 12
@@ -126,8 +127,8 @@ def test_paging_does_not_imply_vector_levels(monkeypatch):
     assert denied.value.status_code == 422
 
 
-def test_fourteen_editions_fit_bounded_cache_without_cross_bind_reuse(monkeypatch):
-    editions = ("p5r", "p5", "p3r", "p4g", "p4", "p3", "p3-fes", "p3p", "p2-is", "p2-ep", "p1-ps1", "p1-psp", "p5s", "smt3")
+def test_eighteen_editions_fit_bounded_cache_without_cross_bind_reuse(monkeypatch):
+    editions = ("p5r", "p5", "p3r", "p4g", "p4", "p3", "p3-fes", "p3p", "p2-is", "p2-ep", "p1-ps1", "p1-psp", "p5s", "smt3", "smt4", "smt4a", "smt5", "smt5v")
     assert SNAPSHOT_CACHE_CAPACITY == len(editions)
     one, two = make_engine("sqlite://"), make_engine("sqlite://")
     resolutions = []
@@ -142,10 +143,10 @@ def test_fourteen_editions_fit_bounded_cache_without_cross_bind_reuse(monkeypatc
         cached = {edition: catalog._published(one, edition) for edition in editions}
         assert all(catalog._published(one, edition) is cached[edition] for edition in editions)
         info = catalog._published.cache_info()
-        assert (info.hits, info.misses, info.currsize, info.maxsize) == (14, 14, 14, 14)
+        assert (info.hits, info.misses, info.currsize, info.maxsize) == (18, 18, 18, 18)
         assert [edition for _, edition in resolutions] == list(editions)
         assert catalog._published(two, "p4g") is not cached["p4g"]
-        assert catalog._published.cache_info().currsize == 14
+        assert catalog._published.cache_info().currsize == 18
     finally:
         catalog._published.cache_clear()
         one.dispose()
