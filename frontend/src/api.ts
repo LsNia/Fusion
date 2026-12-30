@@ -83,6 +83,7 @@ export type CatalogMetadata = {
   features: EditionFeatures
   source_only: string[]
   max_ingredients?: number
+  smt3_advanced?: 'stateful_v1'
   inheritance_scope: 'ordinary_native_donor' | 'native_rank_only' | 'native_level_only'
   mechanics?: 'tarot_summoning' | 'spell_card_fusion' | 'strikers_fusion'
   spell_cards_per_fusion?: number
@@ -338,6 +339,7 @@ export function resolveEditionMetadata(game: string, catalog: Catalog): EditionM
     const elements = ['phys','fire','ice','electric','force','expel','death','mind','nerve','curse']
     if (!spec || spec.default_persona !== 'Pixie' || spec.inheritance_scope !== 'native_level_only' ||
       spec.source_id !== 'smt3-metadata' || spec.max_ingredients !== 2 ||
+      (spec.smt3_advanced !== undefined && spec.smt3_advanced !== 'stateful_v1') ||
       !exactList(spec.affinity_elements,elements) || !exactList(spec.skill_elements,[...elements,'almighty','healing','support','special','passive','negotiation']) ||
       Object.keys(spec.affinity_codes).length !== 6 || Object.entries(p5AffinityCodes).some(([k,v])=>spec.affinity_codes[k]!==v) ||
       featureKeys.some(k=>spec.features[k]!==false) || spec.source_only.length!==0 ||

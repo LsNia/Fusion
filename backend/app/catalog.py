@@ -437,7 +437,11 @@ def preferred_recipe(game: str, data: Dataset, body: PreferredGoal) -> Preferred
 
 @router.get("/{game}/allowed-skills")
 def allowed_skills(data: Dataset, target: Target) -> list[str]:
-    return require_fusion(data).allowed[target]
+    engine = require_fusion(data)
+    if isinstance(engine, NocturneFusion) and data.public["metadata"].get("smt3_advanced") == "stateful_v1":
+        options = engine.inheritance_advanced.options(target)
+        return sorted({r["skill"] for r in options["native"] + options["possible"]}, key=str.casefold)
+    return engine.allowed[target]
 
 
 @router.post("/{game}/optimize")
@@ -536,7 +540,13 @@ def validate_record(db: Session, game: str, kind: str, entity: str, payload: dic
         return
     fusion = require_fusion(data)
     if kind == "build" and game == "smt3":
-        raise HTTPException(422, "This edition does not support skill build plans.")
+        if data.public["metadata"].get("smt3_advanced") != "stateful_v1":
+            raise HTTPException(422, "This edition does not support skill build plans.")
+        options = fusion.inheritance_advanced.options(entity)
+        allowed = {r["skill"] for r in options["native"] + options["possible"]}
+        if not set(payload["skills"]) <= allowed:
+            raise HTTPException(422, "A skill is unavailable for this Persona.")
+        return
     if kind == "plan" and not set(payload["owned"]) <= fusion.by_name.keys():
         raise HTTPException(422, "Unknown ingredient.")
     if kind == "build" and set(payload["skills"]).difference(fusion.allowed[entity]):

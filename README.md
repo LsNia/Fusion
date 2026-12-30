@@ -38,7 +38,7 @@ Velvet Compendium — справочник и планировщик по раз
 
 ## Edition support
 
-The project registry contains 18 edition profiles. Thirteen Persona profiles and one bounded SMT III Nocturne shared-core profile have source-backed reference models. Four remaining SMT entries are reserved and unavailable. Availability depends on the appropriate edition snapshot being loaded; registry entries are not a promise of full data or feature coverage.
+The project registry contains 18 edition profiles. Thirteen Persona profiles and one SMT III Nocturne shared-core profile have source-backed reference models. Four remaining SMT entries are reserved and unavailable. Availability depends on the appropriate edition snapshot being loaded; registry entries are not a promise of full data or feature coverage.
 
 | Game | Documented record rows | Mechanic and scope |
 | --- | ---: | --- |
@@ -55,7 +55,7 @@ The project registry contains 18 edition profiles. Thirteen Persona profiles and
 | Persona 5 | 210 | Original, not Royal |
 | Persona 5 Royal | 232 | Royal including documented DLC assumptions |
 | Persona 5 Strikers | 67 | Explicit target-selected recipes and individual minimum material levels |
-| SMT III: Nocturne | 183 | Maniax/Chronicle shared core, uncursed base-level pair/Element/Mitama calculations and three fixed pairs; conditional and inheritance mechanics source-only |
+| SMT III: Nocturne | 183 | Maniax/Chronicle shared core: ordinary/conditional fusion, curse, Fiends, sacrifice, evolution, Mitama enhancement and bounded skill-aware routes |
 
 Across the reference profiles: **2,280 entity rows, 3,797 skill/trait labels, and 480 provenance records**. These are counts of the documented development datasets, not contents of a user's save or necessarily files shipped in this public distribution. P2 IS/EP are two title references, not four independently verified ports. Persona 1 uses separate source-backed core overlays; neither is an exhaustive port recreation.
 
@@ -220,6 +220,6 @@ See the source notes for edition-specific caveats. Source and integration tests 
 Velvet Compendium is an independent fan reference and is not affiliated with or endorsed by ATLUS or SEGA. Persona and Shin Megami Tensei are their respective owners' properties.
 
 See [source attribution and rights](backend/data/NOTICE.md) for pinned upstream sources, exact Unlicense and Apache-2.0 notices, and edition-specific independent references. Those upstream licenses are not a blanket grant over underlying games, guide material or missing datasets. This distribution excludes bulk data, raw captures and proprietary game media. Barlow and Barlow Condensed use SIL Open Font License 1.1; exact notices are included in [frontend font licenses](frontend/public/licenses/). Dependencies retain their respective licenses. No project-wide code license is implied by public readability; consult any license explicitly supplied by the project owner.
-### SMT III bounded integration check
+### SMT III stateful integration
 
-The later Nocturne core profile contains 183 canonical demon names, 252 native skills and 12,181 modeled ordered-independent pair recipes. Two independent chart references agree on 459/465 cells; six disputed cells and ambiguous level boundaries are withheld. A disposable in-memory import verified all fourteen profiles independently available and loaded, and four browser tests passed (EN/RU/JA/KO, phone and desktop). Curse, sacrificial/Fiend fusion, evolution, Mitama enhancement and skill inheritance are not simulated. See [SMT III source notice](backend/data/SMT3_NOTICE.md). The dataset is not included.
+183 canonical demons, 252 native skills, 253 eligibility rules including Pierce, and 68 source records. Includes 12,181 ordinary pair recipes, 455 corroborated cursed race cells, nine Fiends, 24 evolution transitions and four Mitama enhancement profiles. The stateful tree tracks conditions independently per step; ordinary donor preparation can replay a selected conditional final fusion. Disputed cells and unverified outcomes remain explicit. See [SMT III source notice](backend/data/SMT3_NOTICE.md). The dataset is not included.

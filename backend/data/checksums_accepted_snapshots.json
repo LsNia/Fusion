@@ -143,14 +143,14 @@
     "sha256": "ad0224177cb400dbcf36a5c69b5022da9af1ca7623422f714849a81fc0d4d8fe"
   },
   "smt3.json": {
-    "bytes": 275745,
+    "bytes": 406150,
     "counts": {
       "entities": 183,
       "skills": 252,
-      "sources": 22,
+      "sources": 68,
       "specials": 3
     },
     "edition": "smt3",
-    "sha256": "b43e89d831c540a801280520cf5ba6d48a3274171fd9c4ebe01ff0dc571ba83d"
+    "sha256": "6aebc1c87b7ff047bbbbe6a7b0d4e3b351a1aec36e1c770a09c3e39f90387999"
   }
 }

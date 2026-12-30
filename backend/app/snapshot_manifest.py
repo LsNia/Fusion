@@ -36,7 +36,7 @@ VERIFIED_SNAPSHOTS: Mapping[str, SnapshotDigest] = MappingProxyType({
     "p1-ps1": SnapshotDigest(288740, "0b4815d4adad1f1bf8c271989f7569bc57a9f199728ffcf75f58f7c2854ccec2"),
     "p1-psp": SnapshotDigest(289371, "3fb122315b082a7e0210b9f28b468a6d673f7f92db37797781fbfde5fcabd875"),
     "p5s": SnapshotDigest(253630, "ad0224177cb400dbcf36a5c69b5022da9af1ca7623422f714849a81fc0d4d8fe"),
-    "smt3": SnapshotDigest(275745, "b43e89d831c540a801280520cf5ba6d48a3274171fd9c4ebe01ff0dc571ba83d"),
+    "smt3": SnapshotDigest(406150, "6aebc1c87b7ff047bbbbe6a7b0d4e3b351a1aec36e1c770a09c3e39f90387999"),
 })
 
 

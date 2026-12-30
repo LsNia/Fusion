@@ -31,6 +31,14 @@ class NocturneFusion:
             for recipe in recipes:
                 for name in recipe.ingredients:
                     self.consumers[name].append(recipe)
+        # New advanced rules remain separate from the historical base pair index.
+        if rules["metadata"].get("smt3_advanced") == "stateful_v1":
+            from .smt3_conditional import ConditionalFusion
+            from .smt3_evolution import EvolutionMitama
+            from .smt3_inheritance import NocturneInheritance
+            self.conditional = ConditionalFusion(self, rules["conditional"])
+            self.evolution_mitama = EvolutionMitama(self, rules["evolution_mitama"])
+            self.inheritance_advanced = NocturneInheritance(self, skills, rules["inheritance_advanced"])
 
     def fuse(self, ingredients, level=None):
         key = frozenset(ingredients)

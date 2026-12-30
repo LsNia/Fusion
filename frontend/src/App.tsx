@@ -11,6 +11,7 @@ import { BuildPlanner, Calculator } from './Tools'
 import { SummoningPlanner } from './Summoning'
 import { SpellCardFusion } from './SpellCardFusion'
 import { StrikersFusion } from './StrikersFusion'
+import { Smt3Build, Smt3Fusion, Smt3TreeSwitch } from './Smt3Advanced'
 import { VisitWarning } from './VisitWarning'
 import { NoDataDemo } from './NoDataDemo'
 import { LocaleProvider, guestLocaleKey, isLocale, languageNames, localeTools, locales, msg, persistGuestLocale, readGuestLocale, type Locale, type MessageRef } from './i18n'
@@ -374,7 +375,7 @@ export default function App() {
       <button className="button paper" onClick={() => setModal('games')}>{t('nav.chooseGame')}</button>
     </section>
     if (!version || !catalog || !metadata || loadingAccount) return <div className="empty" role="status">{t('nav.opening')}</div>
-    if (version.id === "smt3" && route.page === "build") return <div className="empty" role="status"><p>{t("smt3.buildUnsupported")}</p><button className="button primary" onClick={()=>navigate("tree",selected?.name??"")}>{t("catalog.fusionTree")}</button></div>
+    if (version.id === "smt3" && metadata.smt3_advanced !== "stateful_v1" && route.page === "build") return <div className="empty" role="status"><p>{t("smt3.buildUnsupported")}</p><button className="button primary" onClick={()=>navigate("tree",selected?.name??"")}>{t("catalog.fusionTree")}</button></div>
     if (isStrikersEdition(version.id) && !['compendium', 'fusion', 'collection'].includes(route.page)) return <div className="empty" role="status">
       <p>{t('p5s.unsupportedMechanic')}</p>
       <button className="button primary" onClick={() => navigate('fusion', selected?.name ?? '')}>{t('p5s.fusionTitle')}</button>
@@ -409,9 +410,9 @@ export default function App() {
       case 'collection': return <Compendium key={version.id + '-collection'} {...data} collection />
       case 'card-fusion': return <SpellCardFusion key={version.id} {...data} />
       case 'summon': return <SummoningPlanner key={version.id} {...data} />
-      case 'fusion': return isStrikersEdition(version.id) ? <StrikersFusion key={version.id} {...data} owned={owned} /> : <Calculator key={key} {...data} />
-      case 'build': return <BuildPlanner key={key} {...data} save={save} saved={saved} records={records} library={() => setModal('saved')} />
-      case 'tree': return <div className="tree-page">
+      case 'fusion': return isStrikersEdition(version.id) ? <StrikersFusion key={version.id} {...data} owned={owned} /> : version.id==='smt3' ? <Smt3Fusion key={version.id} {...data} owned={owned}><Calculator key={key} {...data}/></Smt3Fusion> : <Calculator key={key} {...data} />
+      case 'build': return version.id==='smt3' ? <Smt3Build key={key} {...data} save={save} saved={saved} library={()=>setModal('saved')}/> : <BuildPlanner key={key} {...data} save={save} saved={saved} records={records} library={() => setModal('saved')} />
+      case 'tree': return <Smt3TreeSwitch key={version.id} {...data} owned={saved?.payload.owned ?? owned}><div className="tree-page">
         <div className="tool-head">
           <h1 className="display">{t('catalog.fusionTree')}</h1>
           <PersonaChoice entities={catalog.entities} name={selected.name} onChange={name => navigate('tree', name)} label={t('tree.targetPersona')} />
@@ -427,7 +428,7 @@ export default function App() {
               setSnapshot({ owned: list, mode }); setPlanError(undefined); setModal('save-plan')
             }} />
         </Suspense>
-      </div>
+      </div></Smt3TreeSwitch>
     }
   }
   return <LocaleProvider locale={locale} game={route.game}><div className="app" lang={locale} data-theme={prefs.theme ?? 'game'} data-game={route.game}
@@ -442,7 +443,7 @@ export default function App() {
           <span>{version?.title ?? t('nav.chooseGame')}</span><ChevronDown size={16} />
         </button>
         <nav aria-label={t('nav.main')}>
-          {pagesForEdition(route.game).map(page => {
+          {pagesForEdition(route.game,metadata?.smt3_advanced==="stateful_v1").map(page => {
             const { label, Icon } = navigation[page]
             return <button key={page} className="nav-item" disabled={version && !version.available}
               aria-current={page === route.page ? 'page' : undefined}

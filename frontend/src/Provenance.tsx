@@ -8,7 +8,7 @@ const hasSourceNotes = (catalog: Catalog) => catalog.sources.some(source => sour
 
 export function SourceDisclosure({ catalog, game, onOpen }: { catalog: Catalog; game: string; onOpen: () => void }) {
   const { t } = useI18n()
-  const scope = editionScope(game)
+  const scope = game==="smt3" && catalog.metadata?.smt3_advanced==="stateful_v1" ? "smt3.advancedScope" : editionScope(game)
   return <aside className="source-disclosure" aria-label={t('catalog.dataSources')}>
     {scope
       ? <p><Info size={16} aria-hidden="true" /><span>{t(scope)} {hasSourceNotes(catalog) && t('source.coverageNotice')}</span></p>
@@ -40,7 +40,7 @@ export function DataSources({ game, catalog, sourceIds, onClose }: {
   game: Game; catalog: Catalog; sourceIds?: readonly (string | undefined)[]; onClose: () => void
 }) {
   const { locale, t } = useI18n()
-  const scope = editionScope(game.id)
+  const scope = game.id==="smt3" && catalog.metadata?.smt3_advanced==="stateful_v1" ? "smt3.advancedScope" : editionScope(game.id)
   const relevantIds = new Set(sourceIds ?? [])
   const relevant = catalog.sources.filter(source => relevantIds.has(source.id))
   const other = catalog.sources.filter(source => !relevantIds.has(source.id))

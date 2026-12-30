@@ -395,7 +395,7 @@ function Dossier({ selected: entity, catalog, metadata, toggle, lookup, game }: 
             ? <button className="button paper" onClick={() => navigate('summon', entity.name)}><Sparkles size={18} /> {t('p2.summonTitle')}</button>
             : <>
               <button className="button paper" onClick={() => navigate('tree', entity.name)}><GitFork size={18} /> {t('catalog.fusionTree')}</button>
-              {game.id !== 'smt3' && <button className="button black" onClick={() => navigate('build', entity.name)}><Swords size={17} /> {t('catalog.planBuild')}</button>}
+              {(game.id !== 'smt3'||metadata.smt3_advanced==='stateful_v1') && <button className="button black" onClick={() => navigate('build', entity.name)}><Swords size={17} /> {t('catalog.planBuild')}</button>}
             </>}
         </div>
       </div>

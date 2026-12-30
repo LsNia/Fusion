@@ -1046,3 +1046,70 @@
 .app[data-game="smt3"] .portrait.nocturne-mark.big {border-radius:50%;font-weight:700}
 .app[data-game="smt3"][data-theme="game"] .poster h1 {font-style:normal;text-transform:none;text-shadow:none}
 .app[data-game="smt3"][data-theme="game"] .persona-row.chosen {background:#32644d;border-left:4px solid var(--bright)}
+
+
+/* Nocturne advanced tools: scoped and fluid on phone and desktop. */
+.app[data-game="smt3"] .smt3-tabs {display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0 1.2rem}
+.app[data-game="smt3"] .smt3-tabs .button {white-space:normal;max-width:100%;text-align:center;min-height:40px}
+.smt3-workbench-section {min-width:0;margin-block:1rem}
+.smt3-columns {align-items:start;gap:1.15rem}
+.smt3-columns>section {min-width:0}
+.smt3-state,.smt3-donor-box,.smt3-result,.smt3-vector,.smt3-skill-picker,.smt3-step {
+  border:1px solid var(--line);background:var(--sheet);padding:clamp(.65rem,1.3vw,1.15rem);min-width:0;margin:0 0 .85rem;
+}
+.smt3-state legend,.smt3-donor-box legend,.smt3-vector legend {font-weight:700;color:var(--paper);padding:0 .4rem;max-width:100%;overflow-wrap:break-word}
+.smt3-fields {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));align-items:start;gap:.75rem}
+.smt3-field {display:flex;flex-direction:column;justify-content:start;gap:.3rem;min-width:0;font-size:.92rem;color:var(--quiet)}
+.smt3-field input,.smt3-multiple,.smt3-skill-picker input[type=search] {min-width:0;max-width:100%}
+.smt3-field input[type=number] {width:100%;background:var(--ink);border:1px solid var(--line);border-radius:0;color:var(--paper);padding:.65rem}
+.smt3-check {display:flex;align-items:flex-start;gap:.55rem;min-width:0;line-height:1.35;padding:.35rem 0;white-space:normal}
+.smt3-check input[type=checkbox] {flex:none;margin-top:.16rem;accent-color:var(--red)}
+.smt3-check-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.15rem .65rem}
+.smt3-details {margin:.65rem 0;border-top:1px solid var(--line);padding:.65rem 0 0;min-width:0}
+.smt3-details summary {font-weight:700;cursor:pointer;line-height:1.3;overflow-wrap:break-word}
+.smt3-details p,.smt3-result p,.smt3-step p {overflow-wrap:anywhere}
+.smt3-row {display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin:.45rem 0}
+.smt3-row .button {max-width:100%;white-space:normal}
+.smt3-multiple {width:100%;color:var(--paper);background:var(--ink);border:1px solid var(--line);padding:.4rem}
+.smt3-result {border-left:4px solid var(--bright);margin-top:.8rem}
+.smt3-result-header {display:flex;gap:.7rem;align-items:center;min-width:0;padding-bottom:.7rem;border-bottom:1px solid var(--line)}
+.smt3-result-header h3 {font-size:clamp(1.05rem,3vw,1.4rem);line-height:1.2;overflow-wrap:anywhere}
+.smt3-result-header .portrait {flex:none}
+.smt3-status {display:inline-flex;align-items:center;background:var(--plate);border:1px solid var(--line);padding:.2em .5em;font-size:.82rem;color:var(--bright);margin-top:.2em;line-height:1.2}
+.smt3-status.smt3-blocked,.smt3-status.smt3-no_recipe,.smt3-status.smt3-not_found {color:#ffd4d0;border-color:#a74b49;background:#58292a}
+.smt3-status.smt3-conditional,.smt3-status.smt3-unverified,.smt3-status.smt3-incomplete {color:var(--gold);border-color:#9c7854}
+.smt3-condition-list {margin:.7rem 0}
+.smt3-condition-list h4 {font-size:.92rem;font-weight:700;color:var(--quiet)}
+.smt3-condition-list ul,.smt3-result ul {padding-inline-start:1.1rem;list-style:disc;line-height:1.45;overflow-wrap:anywhere}
+.smt3-metrics {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:.45rem;margin:.75rem 0}
+.smt3-metrics span {background:var(--ink);border:1px solid var(--line);padding:.55rem;overflow-wrap:anywhere;font-size:.86rem}
+.smt3-vector {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,6rem),1fr));gap:.55rem}
+.smt3-stat-results {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7rem),1fr));gap:.5rem}
+.smt3-stat-results>div {border:1px solid var(--line);background:var(--ink);padding:.5rem;overflow-wrap:break-word}
+.smt3-stat-results dd {font-weight:700;color:var(--bright);margin:.3rem 0 0}
+.smt3-selected-skills {display:flex;flex-wrap:wrap;gap:.35rem;margin:.45rem 0}
+.smt3-selected-skills .button {font-size:.82rem;max-width:100%;white-space:normal;padding:.35rem .5rem}
+.smt3-skill-picker h3 {font-weight:700;line-height:1.3}
+.smt3-skill-options {max-height:14rem;overflow:auto;overscroll-behavior:contain}
+.smt3-skill-options label {border-bottom:1px solid var(--line)}
+.smt3-donor-box {margin-block:.65rem;display:grid;gap:.5rem}
+.smt3-step header {display:flex;gap:.5rem;align-items:center}
+.smt3-step header>span {background:var(--ink);border:1px solid var(--line);padding:.25rem .4rem}
+.smt3-step header small,.smt3-route-order small {display:block;color:var(--muted);font-size:.85rem}
+.smt3-step p {margin-top:.4rem}
+.smt3-tree-scroll {max-width:100%;overflow:auto;border:1px solid var(--line);background:var(--ink);padding:1rem;margin:1rem 0}
+.smt3-tree-root,.smt3-node-children {list-style:none;padding-inline-start:0;margin:0;min-width:0}
+.smt3-tree-root {display:flex;justify-content:flex-start}
+.smt3-tree-node {display:flex;flex-direction:column;align-items:center;flex:0 0 auto;min-width:12rem;position:relative}
+.smt3-node-card {width:clamp(12rem,22vw,17rem);background:var(--sheet);border:1px solid var(--line);margin:.5rem;min-width:0}
+.smt3-node-card.selected {outline:2px solid var(--bright);outline-offset:1px}
+.smt3-node-card.owned {border-color:var(--gold)}
+.smt3-node-focus {display:flex;align-items:center;gap:.5rem;padding:.65rem;width:100%;text-align:left;background:none}
+.smt3-node-focus span {display:flex;flex-direction:column;min-width:0}
+.smt3-node-focus small {color:var(--muted);font-size:.82rem}
+.smt3-node-meta {border-top:1px solid var(--line);padding:.4rem;display:flex;flex-direction:column;gap:.3rem;min-width:0}
+.smt3-node-meta small {overflow-wrap:anywhere}
+.smt3-node-children {display:flex;gap:1rem;border-top:1px solid var(--line);padding-top:.5rem}
+.smt3-budget {align-self:center;font-weight:700;color:var(--bright)}
+.smt3-route-order ol {list-style:decimal;padding-inline-start:1.8rem;line-height:1.6}
+@media (max-width:650px){.smt3-columns {grid-template-columns:minmax(0,1fr)}.smt3-state,.smt3-result,.smt3-donor-box{padding:.75rem}.smt3-fields{grid-template-columns:minmax(0,1fr)}.smt3-vector{grid-template-columns:repeat(2,minmax(0,1fr))}}
